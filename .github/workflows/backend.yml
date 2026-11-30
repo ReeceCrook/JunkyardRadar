@@ -2,8 +2,7 @@ name: Backend
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: ["**"]  # every branch: milestones are reviewed as branches, not PRs
   workflow_dispatch:
 
 concurrency:
