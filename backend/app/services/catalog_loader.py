@@ -2,18 +2,22 @@
 
 - Makes, models, platforms, body styles and engines are upserted by natural key (slug or
   code) and never deleted: yard vehicles and wanted parts reference them by ID.
+- A make or model that disappears from the YAML (e.g. renamed) is marked `retired_at`,
+  which removes it from name resolution, so an orphaned row can't keep claiming yard
+  listings that now belong to its replacement. Reappearing in the YAML un-retires it.
 - Generations and aliases are replaced wholesale on every load; nothing references them
   by ID, so the YAML stays the single source of truth.
 """
 
 import re
 from collections import defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any
 
 import yaml
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.models.catalog import (
@@ -146,7 +150,10 @@ class CatalogSpec(_Strict):
                 for sa in model.scoped_aliases:
                     key = normalize_key(sa.name)
                     for other_years, other_model in scoped[key]:
-                        if other_years.overlaps(sa.years) and other_model != model.name:
+                        # Any overlap is an error, even within one model: the DB requires
+                        # (make, alias, year_start) to be unique, so a duplicate would
+                        # fail at load time instead of here.
+                        if other_years.overlaps(sa.years):
                             raise ValueError(
                                 f"{make.name}: scoped alias {key!r} overlaps for "
                                 f"{other_model} and {model.name}"
@@ -193,13 +200,17 @@ def load_catalog(db: Session, spec: CatalogSpec | None = None) -> dict[str, int]
     db.execute(delete(ModelGeneration))
 
     model_count = 0
+    live_make_ids: set[int] = set()
+    live_model_ids: set[int] = set()
     for ms in spec.makes:
         make = db.scalar(select(Make).where(Make.slug == slugify(ms.name))) or Make(
             slug=slugify(ms.name)
         )
         make.name = ms.name
+        make.retired_at = None
         db.add(make)
         db.flush()
+        live_make_ids.add(make.id)
 
         for alias in {normalize_key(a) for a in ms.aliases} - {normalize_key(ms.name)}:
             db.add(MakeAlias(alias=alias, make_id=make.id))
@@ -210,8 +221,10 @@ def load_catalog(db: Session, spec: CatalogSpec | None = None) -> dict[str, int]
                 select(Model).where(Model.make_id == make.id, Model.slug == slug)
             ) or Model(make_id=make.id, slug=slug)
             model.name = mds.name
+            model.retired_at = None
             db.add(model)
             db.flush()
+            live_model_ids.add(model.id)
             model_count += 1
 
             for g in mds.generations:
@@ -237,6 +250,18 @@ def load_catalog(db: Session, spec: CatalogSpec | None = None) -> dict[str, int]
                         year_end=sa.years.end,
                     )
                 )
+
+    retired = datetime.now(UTC)
+    db.execute(
+        update(Make)
+        .where(Make.id.not_in(live_make_ids), Make.retired_at.is_(None))
+        .values(retired_at=retired)
+    )
+    db.execute(
+        update(Model)
+        .where(Model.id.not_in(live_model_ids), Model.retired_at.is_(None))
+        .values(retired_at=retired)
+    )
 
     db.commit()
     return {

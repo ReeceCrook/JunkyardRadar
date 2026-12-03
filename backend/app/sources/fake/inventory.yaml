@@ -174,4 +174,12 @@ vehicles:
   - { make: [KIA], model: [SOUL], years: [2010, 2016], weight: 1.5, bodies: [HATCHBACK] }
   - { make: [KIA], model: [FORTE], years: [2010, 2016], weight: 1.5, bodies: [4DR SEDAN] }
 
+# Yards lay rows out in sections (domestic makes grouped, imports together). Every raw
+# make spelling above must appear in exactly one section; a test enforces it.
+row_sections:
+  - { name: GM, rows: [1, 18], makes: [CHEVROLET, CHEVY, CHEV, PONTIAC, PONT, OLDSMOBILE, OLDS, BUICK, GMC, CADILLAC, SATURN] }
+  - { name: Ford, rows: [19, 30], makes: [FORD, MERCURY, MERC, LINCOLN] }
+  - { name: Mopar, rows: [31, 40], makes: [DODGE, PLYMOUTH, PLYM, CHRYSLER, JEEP, AMC, AMERICAN MOTORS] }
+  - { name: Import, rows: [41, 60], makes: [TOYOTA, HONDA, NISSAN, DATSUN, MAZDA, VOLKSWAGEN, VW, SUBARU, HYUNDAI, KIA] }
+
 colors: [WHITE, BLACK, SILVER, GRAY, RED, BLUE, GREEN, MAROON, TAN, GOLD, BROWN, YELLOW, ORANGE]

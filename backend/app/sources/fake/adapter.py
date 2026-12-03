@@ -55,11 +55,36 @@ class InventoryEntry(BaseModel):
     unresolvable: bool = False
 
 
+class RowSection(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    name: str
+    rows: tuple[int, int]
+    makes: list[Str] = Field(min_length=1)
+
+
 class InventoryData(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     vehicles: list[InventoryEntry]
+    row_sections: list[RowSection]
     colors: list[str]
+
+    @model_validator(mode="after")
+    def _every_make_has_one_section(self) -> "InventoryData":
+        sections: dict[str, str] = {}
+        for section in self.row_sections:
+            for make in section.makes:
+                if sections.setdefault(make, section.name) != section.name:
+                    raise ValueError(f"make {make!r} is in two row sections")
+        missing = {m for e in self.vehicles for m in e.make} - sections.keys()
+        if missing:
+            raise ValueError(f"makes with no row section: {sorted(missing)}")
+        return self
+
+    @cached_property
+    def rows_by_make(self) -> dict[str, tuple[int, int]]:
+        return {make: s.rows for s in self.row_sections for make in s.makes}
 
 
 @lru_cache
@@ -90,22 +115,6 @@ class _Simulated:
     arrival_day: float  # days since epoch
     leave_day: float
     vehicle: SourceVehicle
-
-
-# Row numbers grouped like a real yard lays them out: domestic makes in their own sections.
-_ROW_RANGES: dict[str, tuple[int, int]] = {
-    "GM": (1, 18),
-    "FORD": (19, 30),
-    "MOPAR": (31, 40),
-    "IMPORT": (41, 60),
-}
-_MAKE_GROUP = {
-    **dict.fromkeys(["CHEVROLET", "CHEVY", "CHEV", "PONTIAC", "PONT", "OLDSMOBILE", "OLDS",
-                     "BUICK", "GMC", "CADILLAC", "SATURN"], "GM"),
-    **dict.fromkeys(["FORD", "MERCURY", "MERC", "LINCOLN"], "FORD"),
-    **dict.fromkeys(["DODGE", "PLYMOUTH", "PLYM", "CHRYSLER", "JEEP", "AMC",
-                     "AMERICAN MOTORS"], "MOPAR"),
-}  # fmt: skip
 
 
 class FakeYardAdapter:
@@ -149,7 +158,7 @@ class FakeYardAdapter:
             bisect.bisect_left(self._cum_weights, rng.random() * self._cum_weights[-1])
         ]
         make = rng.choice(entry.make)
-        lo, hi = _ROW_RANGES[_MAKE_GROUP.get(make, "IMPORT")]
+        lo, hi = self.data.rows_by_make[make]
 
         vehicle = SourceVehicle(
             external_id=f"{cfg.stock_prefix}-{i:06d}",

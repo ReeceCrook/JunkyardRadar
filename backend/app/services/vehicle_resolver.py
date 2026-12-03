@@ -58,12 +58,13 @@ class VehicleResolver:
     @classmethod
     def load(cls, db: Session) -> "VehicleResolver":
         r = cls()
-        for make in db.scalars(select(Make)):
+        # Retired rows (gone from catalog.yaml) are skipped: see catalog_loader.
+        for make in db.scalars(select(Make).where(Make.retired_at.is_(None))):
             r.make_by_key[normalize_key(make.name)] = make.id
             r.make_by_key[normalize_key(make.slug)] = make.id
         for alias in db.scalars(select(MakeAlias)):
             r.make_by_key[alias.alias] = alias.make_id
-        for model in db.scalars(select(Model)):
+        for model in db.scalars(select(Model).where(Model.retired_at.is_(None))):
             r.model_by_name[(model.make_id, normalize_key(model.name))] = model.id
         for ma in db.scalars(select(ModelAlias)):
             key = (ma.make_id, ma.alias)

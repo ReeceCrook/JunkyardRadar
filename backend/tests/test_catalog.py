@@ -1,6 +1,7 @@
 """Catalog data integrity and vehicle resolution."""
 
 import pytest
+import yaml
 from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -195,3 +196,58 @@ def test_catalog_rejects_ambiguous_aliases() -> None:
         CatalogSpec.model_validate(
             with_models({"name": "Alpha", "generations": [{**gen[0], "platform": "NOPE"}]})
         )
+
+
+def test_duplicate_scoped_alias_on_one_model_is_rejected() -> None:
+    """Review finding: this passed validation and then crashed the loader on startup."""
+    raw = read_catalog().model_dump(mode="json")
+    gen = [{"years": {"start": 1964, "end": 1977}}]
+    dupes = [
+        {"name": "MALIBU", "years": {"start": 1964, "end": 1977}},
+        {"name": "Malibu", "years": {"start": 1964, "end": 1972}},
+    ]
+    with pytest.raises(ValidationError, match="overlaps"):
+        CatalogSpec.model_validate(
+            {
+                **raw,
+                "makes": [
+                    {
+                        "name": "Testmake",
+                        "models": [{"name": "Alpha", "scoped_aliases": dupes, "generations": gen}],
+                    }
+                ],
+            }
+        )
+
+
+def test_a_model_removed_from_the_yaml_is_retired_and_stops_resolving(db: Session) -> None:
+    """Review finding: a renamed model's old row kept capturing yard listings."""
+    raw = read_catalog().model_dump(mode="json")
+    chevy = next(m for m in raw["makes"] if m["name"] == "Chevrolet")
+    chevelle = next(m for m in chevy["models"] if m["name"] == "Chevelle")
+    # Rename: "Chevelle" becomes "Chevelle Malibu" (new slug), keeping CHEVELLE as an alias.
+    renamed = {**chevelle, "name": "Chevelle Malibu", "aliases": ["CHEVELLE"], "scoped_aliases": []}
+    chevy["models"] = [renamed if m is chevelle else m for m in chevy["models"]]
+    load_catalog(db, CatalogSpec.model_validate(raw))
+
+    old = db.scalar(
+        select(Model).join(Make).where(Make.name == "Chevrolet", Model.name == "Chevelle")
+    )
+    assert old is not None and old.retired_at is not None
+    resolver = VehicleResolver.load(db)
+    res = resolver.resolve(raw_make="CHEVY", raw_model="CHEVELLE", year=1970, raw_body=None)
+    assert res.model_id == _model(db, "Chevrolet", "Chevelle Malibu")
+
+    load_catalog(db)  # restore the real catalog: the old row comes back to life
+    db.refresh(old)
+    assert old.retired_at is None
+
+
+def test_fake_inventory_requires_a_row_section_for_every_make() -> None:
+    """Review finding: make strings were hardcoded in the adapter; now they're data."""
+    from app.sources.fake.adapter import INVENTORY_PATH, InventoryData
+
+    raw = yaml.safe_load(INVENTORY_PATH.read_text())
+    raw["row_sections"] = [s for s in raw["row_sections"] if s["name"] != "Ford"]
+    with pytest.raises(ValidationError, match="no row section"):
+        InventoryData.model_validate(raw)
