@@ -10,6 +10,7 @@ from fastapi.routing import APIRoute
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
+from app.core.logging import configure_logging
 
 API_PREFIX = "/api/v1"
 
@@ -20,6 +21,7 @@ def _operation_id(route: APIRoute) -> str:
 
 
 def create_app() -> FastAPI:
+    configure_logging()
     settings = get_settings()
     app = FastAPI(
         title=settings.app_name,

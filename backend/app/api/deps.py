@@ -1,5 +1,6 @@
 """Shared FastAPI dependencies."""
 
+import logging
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, status
@@ -9,6 +10,8 @@ from sqlalchemy.orm import Session
 from app.core.security import InvalidTokenError, decode_access_token
 from app.db.session import get_db
 from app.models.user import User
+
+logger = logging.getLogger(__name__)
 
 DbSession = Annotated[Session, Depends(get_db)]
 
@@ -30,10 +33,13 @@ def get_current_user(
         raise _UNAUTHORIZED
     try:
         user_id = decode_access_token(creds.credentials)
-    except InvalidTokenError:
+    except InvalidTokenError as exc:
+        # Log why (never the token itself) so auth failures are debuggable.
+        logger.info("rejected access token: %s", exc)
         raise _UNAUTHORIZED from None
     user = db.get(User, user_id)
     if user is None:  # deleted after the token was issued
+        logger.info("access token for missing user %s", user_id)
         raise _UNAUTHORIZED
     return user
 
