@@ -54,6 +54,35 @@ frontend/   React + Vite + TS strict, React Router, TanStack Query, Tailwind v4,
 
 `uv` installs to `~/.local/bin` if it isn't on PATH.
 
+**After changing backend or frontend dependencies, rebuild:** `docker compose up --build -d`.
+Source is bind-mounted, but installed packages live in the image (`/opt/venv`,
+`node_modules`), so new deps don't appear until the image is rebuilt.
+
+ZIP centroids load automatically on backend start (`scripts/load_zip_codes.py`, idempotent).
+To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_data.py`.
+
+## Auth (how it fits together)
+
+- `POST /auth/login|register` → a 15-min access JWT in the body, plus a refresh token in an
+  httpOnly, SameSite=Lax cookie scoped to `Path=/api/v1/auth`.
+- Refresh tokens **rotate** on every `/auth/refresh`. Replaying a rotated token revokes all of
+  the user's sessions (theft detection). Only SHA-256 hashes are stored.
+- Frontend: the access token lives in memory (`src/auth/tokenStore.ts`). `src/api/client.ts`
+  attaches it, and on a 401 refreshes once and replays the request. Refresh is single-flight
+  per tab and serialized across tabs with Web Locks; **never call `/auth/refresh` directly**
+  from components (two concurrent refreshes would trip theft detection).
+- `get_current_user` (`app/api/deps.py`) / `CurrentUser` protects endpoints and logs why a
+  token was rejected.
+
+## Testing
+
+- Backend DB tests use a real `<db>_test` PostGIS database on the same server (created and
+  migrated once per session by `tests/conftest.py`). Each test runs in a rolled-back transaction;
+  services' `commit()` becomes a savepoint. Fixtures: `db`, `api` (TestClient on that session),
+  `user`, `make_user`, `auth_headers`, `zips`. The compose `db` must be running locally.
+- Frontend tests use MSW. `src/test/mockBackend.ts` is a small stateful fake of auth + `/me`
+  for whole-flow tests; `renderRoute(path)` mounts the real route tree.
+
 ## Conventions
 
 - **Services own logic.** API routes and Celery tasks call `app.services.*`. Tests target
@@ -78,11 +107,17 @@ frontend/   React + Vite + TS strict, React Router, TanStack Query, Tailwind v4,
 - MSW 3 uses `onUnhandledFrame` (not `onUnhandledRequest`).
 - `api` client passes `fetch: (r) => globalThis.fetch(r)` so MSW's patched fetch is used.
 - Mailpit replaces MailHog (unmaintained); same SMTP port 1025.
+- `@types/react` 19.3 deprecates `FormEvent`; use `SubmitEvent<HTMLFormElement>` for forms.
+- Alembic autogenerate only compares tables in our metadata (`include_name` in `env.py`),
+  because the PostGIS image puts TIGER geocoder tables on the search_path. Write `DROP TABLE`
+  by hand when removing a model. CI runs `alembic check`.
+- Browser testing: system Chromium libs aren't installed in WSL; run Playwright via
+  `docker run --rm --network host mcr.microsoft.com/playwright:v1.65.2-noble …`.
 
 ## Milestones
 
 - [x] M1 scaffold: compose, CI, health check, frontend shell
-- [ ] M2 auth + users + location
+- [x] M2 auth + users + location
 - [ ] M3 yards + vehicles + FakeYardAdapter + ingestion
 - [ ] M4 wanted list CRUD
 - [ ] M5 matching + alerts + email
