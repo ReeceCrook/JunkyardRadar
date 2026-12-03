@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { mockBackend, newUser, PASSWORD } from '@/test/mockBackend';
@@ -54,8 +54,9 @@ describe('auth flows', () => {
 
     expect(await screen.findByRole('heading', { name: /garage/ })).toBeInTheDocument();
 
-    // Trying to skip onboarding redirects back.
-    await userEvent.click(screen.getByRole('link', { name: 'Map' }));
+    // No nav to escape through during onboarding, and deep links redirect back.
+    expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument();
+    await act(() => router.navigate('/map'));
     expect(router.state.location.pathname).toBe('/onboarding');
 
     // Unknown ZIP shows the server's message.
@@ -69,6 +70,7 @@ describe('auth flows', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Start watching yards' }));
 
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
     expect(backend.user).toMatchObject({ home_zip: '80921', search_radius_miles: 150 });
   });
 

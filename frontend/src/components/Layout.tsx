@@ -1,5 +1,7 @@
 import { NavLink, Outlet } from 'react-router';
 
+import { useMe } from '@/api/me';
+
 import { HealthBadge } from './HealthBadge';
 import { UserMenu } from './UserMenu';
 
@@ -12,25 +14,32 @@ const NAV = [
 ] as const;
 
 export function Layout() {
+  // Until a home location is set, every page redirects to onboarding, so nav links would
+  // only bounce the user back. Hide them rather than offer dead ends.
+  const { data: user } = useMe();
+  const showNav = user?.has_location === true;
+
   return (
     <div className="min-h-screen">
       <header className="bg-stone-900 text-stone-100">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <span className="font-bold tracking-tight">Junkyard Radar</span>
-          <nav className="flex flex-wrap gap-4 text-sm" aria-label="Main">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={'end' in item}
-                className={({ isActive }) =>
-                  isActive ? 'text-amber-400' : 'text-stone-300 hover:text-white'
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+          {showNav && (
+            <nav className="flex flex-wrap gap-4 text-sm" aria-label="Main">
+              {NAV.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={'end' in item}
+                  className={({ isActive }) =>
+                    isActive ? 'text-amber-400' : 'text-stone-300 hover:text-white'
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          )}
           <div className="ml-auto flex items-center gap-4">
             <HealthBadge />
             <UserMenu />
