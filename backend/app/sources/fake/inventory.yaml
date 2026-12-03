@@ -1,0 +1,177 @@
+# What FakeYardAdapter puts in its yards. `weight` is relative frequency.
+#
+# Mostly 1990s–2010s daily drivers (what self-service yards actually hold), with a thin
+# tail of classics so demos produce interesting matches. Spellings are deliberately messy
+# ("CHEVY", "CHEV", "F150", "CROWN VIC") to exercise the resolver; every spelling must
+# resolve via data/catalog.yaml, which a test enforces, except entries marked
+# `unresolvable`, which exist to exercise the "unknown vehicle" path.
+
+vehicles:
+  # ---- GM classics
+  - { make: [CHEVROLET, CHEVY], model: [CHEVELLE, MALIBU, CHEVELLE MALIBU], years: [1968, 1972], weight: 0.6, bodies: [2DR HT, 4DR SEDAN, WAGON] }
+  - { make: [CHEVROLET, CHEVY], model: [CHEVELLE, MALIBU], years: [1973, 1977], weight: 0.5, bodies: [2DR, 4DR SEDAN] }
+  - { make: [CHEVROLET, CHEVY], model: [EL CAMINO], years: [1968, 1987], weight: 0.6, bodies: [UTILITY] }
+  - { make: [CHEVROLET, CHEVY], model: [MONTE CARLO], years: [1970, 1988], weight: 1.0, bodies: [2DR HT, COUPE] }
+  - { make: [CHEVROLET, CHEVY], model: [CAMARO], years: [1970, 2002], weight: 1.2, bodies: [COUPE, HATCHBACK] }
+  - { make: [CHEVROLET, CHEVY], model: [NOVA], years: [1968, 1979], weight: 0.5, bodies: [2DR, 4DR SEDAN] }
+  - { make: [CHEVROLET, CHEVY], model: [CHEVY II], years: [1962, 1967], weight: 0.1, bodies: [2DR, 4DR SEDAN] }
+  - { make: [CHEVROLET, CHEVY], model: [IMPALA], years: [1965, 1985], weight: 0.6, bodies: [4DR SEDAN, 2DR HT] }
+  - { make: [CHEVROLET, CHEVY], model: [CAPRICE], years: [1977, 1996], weight: 1.2, bodies: [4DR SEDAN, WAGON] }
+  - { make: [CHEVROLET, CHEVY, CHEV], model: [C10, C-10, K10], years: [1967, 1987], weight: 1.5, bodies: [PICKUP] }
+  - { make: [CHEVROLET, CHEVY], model: [BLAZER, K5 BLAZER], years: [1973, 1991], weight: 0.5, bodies: [SUV] }
+  - { make: [PONTIAC, PONT], model: [GTO], years: [1966, 1972], weight: 0.15, bodies: [2DR HT] }
+  - { make: [PONTIAC], model: [LEMANS, LE MANS], years: [1968, 1977], weight: 0.3, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [PONTIAC], model: [FIREBIRD, TRANS AM], years: [1970, 2002], weight: 0.9, bodies: [COUPE, HATCHBACK] }
+  - { make: [PONTIAC], model: [GRAND PRIX], years: [1969, 1987], weight: 0.6, bodies: [2DR HT, COUPE] }
+  - { make: [OLDSMOBILE, OLDS], model: [CUTLASS], years: [1968, 1977], weight: 0.6, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [OLDSMOBILE, OLDS], model: [442, 4-4-2], years: [1968, 1971], weight: 0.05, bodies: [2DR HT] }
+  - { make: [OLDSMOBILE, OLDS], model: [CUTLASS SUPREME], years: [1978, 1988], weight: 1.2, bodies: [COUPE, 4DR SEDAN] }
+  - { make: [BUICK], model: [SKYLARK, GS], years: [1968, 1972], weight: 0.2, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [BUICK], model: [REGAL], years: [1978, 1987], weight: 0.8, bodies: [COUPE] }
+
+  # ---- GM moderns
+  - { make: [CHEVROLET, CHEVY], model: [C1500, K1500, SILVERADO], years: [1988, 1998], weight: 3, bodies: [PICKUP, EXT CAB] }
+  - { make: [CHEVROLET, CHEVY], model: [SILVERADO 1500, SILVERADO], years: [1999, 2013], weight: 5, bodies: [PICKUP, EXT CAB, CREW CAB] }
+  - { make: [CHEVROLET, CHEVY], model: [IMPALA], years: [2000, 2013], weight: 5, bodies: [4DR SEDAN] }
+  - { make: [CHEVROLET, CHEVY], model: [MALIBU], years: [1997, 2015], weight: 5, bodies: [4DR SEDAN] }
+  - { make: [CHEVROLET, CHEVY], model: [CAVALIER], years: [1995, 2005], weight: 4, bodies: [COUPE, 4DR SEDAN] }
+  - { make: [CHEVROLET, CHEVY], model: [TAHOE], years: [1995, 2014], weight: 3, bodies: [SUV] }
+  - { make: [CHEVROLET, CHEVY], model: [TRAILBLAZER, TRAIL BLAZER], years: [2002, 2009], weight: 3, bodies: [SUV] }
+  - { make: [CHEVROLET, CHEVY], model: [S10, S-10], years: [1985, 2004], weight: 2.5, bodies: [PICKUP, EXT CAB] }
+  - { make: [CHEVROLET, CHEVY], model: [BLAZER, S10 BLAZER], years: [1995, 2005], weight: 2, bodies: [SUV] }
+  - { make: [CHEVROLET], model: [EQUINOX], years: [2005, 2016], weight: 3, bodies: [SUV] }
+  - { make: [CHEVROLET], model: [COBALT], years: [2005, 2010], weight: 2.5, bodies: [COUPE, 4DR SEDAN] }
+  - { make: [PONTIAC], model: [GRAND AM], years: [1992, 2005], weight: 3, bodies: [COUPE, 4DR SEDAN] }
+  - { make: [PONTIAC], model: [BONNEVILLE], years: [1992, 2005], weight: 1.2, bodies: [4DR SEDAN] }
+  - { make: [PONTIAC], model: [GRAND PRIX], years: [1997, 2008], weight: 2, bodies: [4DR SEDAN] }
+  - { make: [PONTIAC], model: [SUNFIRE], years: [1995, 2005], weight: 1.5, bodies: [COUPE] }
+  - { make: [PONTIAC], model: [G6], years: [2005, 2010], weight: 1.5, bodies: [4DR SEDAN] }
+  - { make: [PONTIAC], model: [MONTANA], years: [1999, 2009], weight: 1, bodies: [MINIVAN], unresolvable: true }
+  - { make: [OLDSMOBILE, OLDS], model: [CUTLASS CIERA, CIERA], years: [1985, 1996], weight: 1.2, bodies: [4DR SEDAN, WAGON] }
+  - { make: [OLDSMOBILE, OLDS], model: [DELTA 88, 88], years: [1980, 1999], weight: 1, bodies: [4DR SEDAN] }
+  - { make: [OLDSMOBILE], model: [ALERO], years: [1999, 2004], weight: 1.2, bodies: [4DR SEDAN] }
+  - { make: [BUICK], model: [LESABRE, LE SABRE], years: [1986, 2005], weight: 2.5, bodies: [4DR SEDAN] }
+  - { make: [BUICK], model: [CENTURY], years: [1997, 2005], weight: 2, bodies: [4DR SEDAN] }
+  - { make: [BUICK], model: [LACROSSE], years: [2005, 2016], weight: 1, bodies: [4DR SEDAN] }
+  - { make: [GMC], model: [SIERRA 1500, SIERRA], years: [1988, 2013], weight: 3, bodies: [PICKUP, EXT CAB] }
+  - { make: [GMC], model: [YUKON], years: [1995, 2014], weight: 1.5, bodies: [SUV] }
+  - { make: [CADILLAC], model: [DEVILLE], years: [1990, 2005], weight: 1, bodies: [4DR SEDAN] }
+  - { make: [SATURN], model: [ION], years: [2003, 2007], weight: 1.5, bodies: [4DR SEDAN], unresolvable: true }
+
+  # ---- Ford family
+  - { make: [FORD], model: [MUSTANG], years: [1965, 1973], weight: 0.4, bodies: [2DR HT, FASTBACK, CONVERTIBLE] }
+  - { make: [FORD], model: [MUSTANG], years: [1979, 1993], weight: 2, bodies: [HATCHBACK, COUPE, CONVERTIBLE] }
+  - { make: [FORD], model: [MUSTANG], years: [1994, 2014], weight: 3, bodies: [COUPE, CONVERTIBLE] }
+  - { make: [FORD], model: [TORINO, GRAN TORINO], years: [1968, 1976], weight: 0.25, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [FORD], model: [GALAXIE, GALAXIE 500], years: [1962, 1974], weight: 0.25, bodies: [4DR SEDAN, 2DR HT] }
+  - { make: [FORD], model: [FAIRMONT], years: [1978, 1983], weight: 0.3, bodies: [4DR SEDAN, WAGON] }
+  - { make: [FORD], model: [F100, F-100], years: [1967, 1983], weight: 1, bodies: [PICKUP] }
+  - { make: [FORD], model: [F150, F-150], years: [1980, 1996], weight: 3, bodies: [PICKUP, SUPERCAB] }
+  - { make: [FORD], model: [F150, F-150], years: [1997, 2014], weight: 6, bodies: [PICKUP, SUPERCAB, SUPERCREW] }
+  - { make: [FORD], model: [BRONCO], years: [1978, 1996], weight: 0.6, bodies: [SUV] }
+  - { make: [FORD], model: [RANGER], years: [1983, 2011], weight: 4, bodies: [PICKUP, SUPERCAB] }
+  - { make: [FORD], model: [EXPLORER], years: [1991, 2015], weight: 5, bodies: [SUV] }
+  - { make: [FORD], model: [EXPEDITION], years: [1997, 2014], weight: 2, bodies: [SUV] }
+  - { make: [FORD], model: [TAURUS], years: [1996, 2019], weight: 5, bodies: [4DR SEDAN, WAGON] }
+  - { make: [FORD], model: [FOCUS], years: [2000, 2018], weight: 5, bodies: [4DR SEDAN, HATCHBACK] }
+  - { make: [FORD], model: [ESCAPE], years: [2001, 2015], weight: 3, bodies: [SUV] }
+  - { make: [FORD], model: [FUSION], years: [2006, 2016], weight: 3, bodies: [4DR SEDAN] }
+  - { make: [FORD], model: [CROWN VICTORIA, CROWN VIC], years: [1992, 2011], weight: 3, bodies: [4DR SEDAN] }
+  - { make: [FORD], model: [LTD CROWN VICTORIA], years: [1983, 1991], weight: 0.8, bodies: [4DR SEDAN, WAGON] }
+  - { make: [FORD], model: [THUNDERBIRD, T-BIRD], years: [1980, 1997], weight: 1, bodies: [COUPE] }
+  - { make: [MERCURY, MERC], model: [GRAND MARQUIS], years: [1983, 2011], weight: 2, bodies: [4DR SEDAN] }
+  - { make: [MERCURY], model: [COUGAR, COUGAR XR7], years: [1980, 1997], weight: 0.7, bodies: [COUPE] }
+  - { make: [MERCURY], model: [CAPRI], years: [1979, 1986], weight: 0.15, bodies: [HATCHBACK] }
+  - { make: [MERCURY], model: [SABLE], years: [1990, 2005], weight: 1.5, bodies: [4DR SEDAN, WAGON] }
+  - { make: [LINCOLN], model: [TOWN CAR, TOWNCAR], years: [1990, 2011], weight: 1.5, bodies: [4DR SEDAN] }
+
+  # ---- Chrysler family
+  - { make: [DODGE], model: [CHARGER], years: [1968, 1974], weight: 0.15, bodies: [2DR HT] }
+  - { make: [DODGE], model: [CORONET], years: [1968, 1974], weight: 0.2, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [DODGE], model: [SUPER BEE], years: [1968, 1971], weight: 0.04, bodies: [2DR HT] }
+  - { make: [DODGE], model: [CHALLENGER], years: [1970, 1974], weight: 0.08, bodies: [2DR HT] }
+  - { make: [DODGE], model: [DART], years: [1967, 1976], weight: 0.4, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [DODGE], model: [D150, RAM 150, RAM], years: [1981, 1993], weight: 1, bodies: [PICKUP] }
+  - { make: [DODGE], model: [RAM 1500, RAM], years: [1994, 2010], weight: 5, bodies: [PICKUP, QUAD CAB] }
+  - { make: [DODGE], model: [CHARGER], years: [2006, 2016], weight: 3, bodies: [4DR SEDAN] }
+  - { make: [DODGE], model: [DAKOTA], years: [1991, 2011], weight: 3, bodies: [PICKUP, CLUB CAB] }
+  - { make: [DODGE], model: [CARAVAN, GRAND CARAVAN], years: [1996, 2016], weight: 6, bodies: [MINIVAN] }
+  - { make: [DODGE], model: [NEON], years: [1995, 2005], weight: 3, bodies: [4DR SEDAN] }
+  - { make: [DODGE], model: [INTREPID], years: [1993, 2004], weight: 2, bodies: [4DR SEDAN] }
+  - { make: [DODGE], model: [DURANGO], years: [1998, 2015], weight: 2.5, bodies: [SUV] }
+  - { make: [PLYMOUTH, PLYM], model: [ROAD RUNNER, ROADRUNNER], years: [1968, 1975], weight: 0.12, bodies: [2DR HT] }
+  - { make: [PLYMOUTH], model: [SATELLITE], years: [1968, 1974], weight: 0.25, bodies: [2DR HT, 4DR SEDAN] }
+  - { make: [PLYMOUTH], model: [DUSTER], years: [1970, 1976], weight: 0.35, bodies: [COUPE] }
+  - { make: [PLYMOUTH], model: [VALIANT], years: [1967, 1976], weight: 0.35, bodies: [4DR SEDAN] }
+  - { make: [PLYMOUTH], model: [BARRACUDA, CUDA], years: [1967, 1974], weight: 0.06, bodies: [2DR HT, FASTBACK] }
+  - { make: [PLYMOUTH], model: [VOYAGER, GRAND VOYAGER], years: [1990, 2000], weight: 2, bodies: [MINIVAN] }
+  - { make: [PLYMOUTH], model: [NEON], years: [1995, 2001], weight: 1.5, bodies: [4DR SEDAN] }
+  - { make: [CHRYSLER], model: [300, 300C], years: [2005, 2016], weight: 2.5, bodies: [4DR SEDAN] }
+  - { make: [CHRYSLER], model: [TOWN & COUNTRY, TOWN AND COUNTRY], years: [1996, 2016], weight: 4, bodies: [MINIVAN] }
+  - { make: [CHRYSLER], model: [PT CRUISER], years: [2001, 2010], weight: 3, bodies: [HATCHBACK] }
+  - { make: [CHRYSLER], model: [SEBRING], years: [1996, 2010], weight: 3, bodies: [4DR SEDAN, CONVERTIBLE] }
+  - { make: [JEEP], model: [CHEROKEE], years: [1984, 2001], weight: 3, bodies: [SUV] }
+  - { make: [JEEP], model: [GRAND CHEROKEE], years: [1993, 2015], weight: 5, bodies: [SUV] }
+  # No 1996 Wrangler: the YJ ended with 1995 and the TJ began as a 1997.
+  - { make: [JEEP], model: [WRANGLER], years: [1987, 1995], weight: 0.6, bodies: [SUV] }
+  - { make: [JEEP], model: [WRANGLER], years: [1997, 2018], weight: 1.2, bodies: [SUV] }
+  - { make: [JEEP], model: [LIBERTY], years: [2002, 2012], weight: 3, bodies: [SUV] }
+  - { make: [JEEP], model: [CJ-7, CJ7], years: [1976, 1986], weight: 0.25, bodies: [SUV] }
+  - { make: [AMC, AMERICAN MOTORS], model: [HORNET], years: [1970, 1977], weight: 0.12, bodies: [2DR, 4DR SEDAN] }
+  - { make: [AMC], model: [GREMLIN], years: [1970, 1978], weight: 0.12, bodies: [2DR] }
+  - { make: [AMC], model: [EAGLE], years: [1980, 1988], weight: 0.2, bodies: [WAGON, 4DR SEDAN] }
+  - { make: [AMC], model: [JAVELIN], years: [1968, 1974], weight: 0.04, bodies: [2DR HT] }
+
+  # ---- Imports
+  - { make: [TOYOTA], model: [CAMRY], years: [1992, 2017], weight: 7, bodies: [4DR SEDAN] }
+  - { make: [TOYOTA], model: [COROLLA], years: [1993, 2018], weight: 7, bodies: [4DR SEDAN] }
+  - { make: [TOYOTA], model: [TACOMA], years: [1995, 2015], weight: 3, bodies: [PICKUP, ACCESS CAB, DOUBLE CAB] }
+  - { make: [TOYOTA], model: [PICKUP, TRUCK], years: [1979, 1995], weight: 1.5, bodies: [PICKUP] }
+  - { make: [TOYOTA], model: [4RUNNER, 4 RUNNER], years: [1990, 2009], weight: 2, bodies: [SUV] }
+  - { make: [TOYOTA], model: [RAV4], years: [1996, 2015], weight: 2.5, bodies: [SUV] }
+  - { make: [TOYOTA], model: [SIENNA], years: [1998, 2015], weight: 2.5, bodies: [MINIVAN] }
+  - { make: [TOYOTA], model: [TUNDRA], years: [2000, 2013], weight: 1.5, bodies: [PICKUP, CREW CAB] }
+  - { make: [TOYOTA], model: [CELICA], years: [1980, 2005], weight: 0.5, bodies: [COUPE, LIFTBACK] }
+  - { make: [HONDA], model: [CIVIC], years: [1992, 2015], weight: 8, bodies: [4DR SEDAN, COUPE, HATCHBACK] }
+  - { make: [HONDA], model: [ACCORD], years: [1990, 2015], weight: 8, bodies: [4DR SEDAN, COUPE] }
+  - { make: [HONDA], model: [CR-V, CRV], years: [1997, 2014], weight: 3, bodies: [SUV] }
+  - { make: [HONDA], model: [ODYSSEY], years: [1999, 2015], weight: 3, bodies: [MINIVAN] }
+  - { make: [HONDA], model: [PRELUDE], years: [1984, 2001], weight: 0.3, bodies: [COUPE] }
+  - { make: [NISSAN], model: [ALTIMA], years: [1993, 2015], weight: 6, bodies: [4DR SEDAN] }
+  - { make: [NISSAN], model: [SENTRA], years: [1991, 2015], weight: 4, bodies: [4DR SEDAN] }
+  - { make: [NISSAN], model: [MAXIMA], years: [1989, 2014], weight: 3, bodies: [4DR SEDAN] }
+  - { make: [NISSAN], model: [FRONTIER], years: [1998, 2015], weight: 2, bodies: [PICKUP, KING CAB, CREW CAB] }
+  - { make: [NISSAN], model: [PICKUP, HARDBODY], years: [1986, 1997], weight: 1, bodies: [PICKUP, KING CAB] }
+  - { make: [NISSAN], model: [PATHFINDER], years: [1990, 2012], weight: 2, bodies: [SUV] }
+  - { make: [NISSAN], model: [XTERRA], years: [2000, 2015], weight: 1.5, bodies: [SUV] }
+  - { make: [NISSAN], model: [240SX], years: [1989, 1998], weight: 0.15, bodies: [COUPE, HATCHBACK] }
+  - { make: [DATSUN], model: ["510"], years: [1968, 1973], weight: 0.04, bodies: [2DR, 4DR SEDAN] }
+  - { make: [DATSUN], model: ["620", PICKUP], years: [1972, 1979], weight: 0.08, bodies: [PICKUP] }
+  - { make: [DATSUN], model: [280ZX], years: [1979, 1983], weight: 0.06, bodies: [HATCHBACK] }
+  - { make: [MAZDA], model: [PROTEGE], years: [1990, 2003], weight: 1.5, bodies: [4DR SEDAN] }
+  - { make: [MAZDA], model: [MAZDA3, "3"], years: [2004, 2015], weight: 2, bodies: [4DR SEDAN, HATCHBACK] }
+  # No US-market 1998 Miata: the NA ended with 1997 and the NB began as a 1999.
+  - { make: [MAZDA], model: [MIATA, MX-5, MX5], years: [1990, 1997], weight: 0.3, bodies: [CONVERTIBLE] }
+  - { make: [MAZDA], model: [MIATA, MX-5, MX5], years: [1999, 2005], weight: 0.25, bodies: [CONVERTIBLE] }
+  - { make: [MAZDA], model: [TRIBUTE], years: [2001, 2011], weight: 1, bodies: [SUV] }
+  - { make: [MAZDA], model: [RX-7, RX7], years: [1979, 1992], weight: 0.08, bodies: [HATCHBACK] }
+  - { make: [VOLKSWAGEN, VW], model: [JETTA], years: [1993, 2015], weight: 4, bodies: [4DR SEDAN] }
+  - { make: [VOLKSWAGEN, VW], model: [PASSAT], years: [1998, 2015], weight: 2, bodies: [4DR SEDAN, WAGON] }
+  - { make: [VOLKSWAGEN, VW], model: [BEETLE, BUG], years: [1960, 1979], weight: 0.25, bodies: [2DR, CONVERTIBLE] }
+  - { make: [VOLKSWAGEN, VW], model: [NEW BEETLE], years: [1998, 2010], weight: 1.5, bodies: [HATCHBACK, CONVERTIBLE] }
+  - { make: [VOLKSWAGEN, VW], model: [GOLF], years: [1993, 2014], weight: 1, bodies: [HATCHBACK] }
+  - { make: [SUBARU], model: [OUTBACK], years: [2000, 2015], weight: 2, bodies: [WAGON] }
+  - { make: [SUBARU], model: [FORESTER], years: [1998, 2015], weight: 2, bodies: [SUV] }
+  - { make: [SUBARU], model: [IMPREZA], years: [1995, 2015], weight: 1.5, bodies: [4DR SEDAN, WAGON] }
+  - { make: [SUBARU], model: [LEGACY], years: [1995, 2014], weight: 1.5, bodies: [4DR SEDAN, WAGON] }
+  - { make: [HYUNDAI], model: [ELANTRA], years: [2001, 2016], weight: 4, bodies: [4DR SEDAN] }
+  - { make: [HYUNDAI], model: [SONATA], years: [2001, 2016], weight: 4, bodies: [4DR SEDAN] }
+  - { make: [HYUNDAI], model: [SANTA FE], years: [2001, 2012], weight: 2, bodies: [SUV] }
+  - { make: [HYUNDAI], model: [ACCENT], years: [2000, 2016], weight: 2, bodies: [4DR SEDAN, HATCHBACK] }
+  - { make: [KIA], model: [OPTIMA], years: [2001, 2016], weight: 2.5, bodies: [4DR SEDAN] }
+  - { make: [KIA], model: [SORENTO], years: [2003, 2015], weight: 2, bodies: [SUV] }
+  - { make: [KIA], model: [SEDONA], years: [2002, 2014], weight: 1.5, bodies: [MINIVAN] }
+  - { make: [KIA], model: [SOUL], years: [2010, 2016], weight: 1.5, bodies: [HATCHBACK] }
+  - { make: [KIA], model: [FORTE], years: [2010, 2016], weight: 1.5, bodies: [4DR SEDAN] }
+
+colors: [WHITE, BLACK, SILVER, GRAY, RED, BLUE, GREEN, MAROON, TAN, GOLD, BROWN, YELLOW, ORANGE]
