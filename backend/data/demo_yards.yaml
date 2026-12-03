@@ -1,0 +1,68 @@
+# Demo yards. ALL FICTIONAL: invented names and street addresses, placed at town-level
+# coordinates around the Front Range so distances from ZIP 80921 are realistic.
+# Every yard uses the fake inventory source; no real yard is contacted.
+#
+# Straight-line distance from ZIP 80921 (N. Colorado Springs), measured with PostGIS:
+#   Rusty Acres 15.3 mi, Gearhead Gulch 21.6, Busted Knuckle 26.9,
+#   Old Ranch Road 51.9, Tumbleweed 54.7, High Plains ~68 (outside a 60-mile radius)
+
+yards:
+  - name: Rusty Acres U-Pull
+    slug: rusty-acres-u-pull
+    address: 1200 Salvage Row
+    city: Colorado Springs
+    state: CO
+    postal_code: "80915"
+    lat: 38.8536
+    lng: -104.7180
+    source: { seed: rusty-acres, stock_prefix: RA, arrivals_per_day: 8 }
+
+  - name: Busted Knuckle Parts Yard
+    slug: busted-knuckle-parts-yard
+    address: 88 Torque Wrench Ln
+    city: Fountain
+    state: CO
+    postal_code: "80817"
+    lat: 38.6822
+    lng: -104.7008
+    source: { seed: busted-knuckle, stock_prefix: BK, arrivals_per_day: 5 }
+
+  - name: Gearhead Gulch Self-Service
+    slug: gearhead-gulch-self-service
+    address: 455 Big Block Blvd
+    city: Castle Rock
+    state: CO
+    postal_code: "80104"
+    lat: 39.3722
+    lng: -104.8561
+    source: { seed: gearhead-gulch, stock_prefix: GG, arrivals_per_day: 6 }
+
+  - name: Old Ranch Road Wreckers
+    slug: old-ranch-road-wreckers
+    address: 7 Rust Belt Way
+    city: Commerce City
+    state: CO
+    postal_code: "80022"
+    lat: 39.8083
+    lng: -104.9339
+    source: { seed: old-ranch-road, stock_prefix: OR, arrivals_per_day: 9 }
+
+  - name: Tumbleweed Auto Salvage
+    slug: tumbleweed-auto-salvage
+    address: 3100 Junkyard Dog Dr
+    city: Pueblo
+    state: CO
+    postal_code: "81001"
+    lat: 38.2900
+    lng: -104.5800
+    source: { seed: tumbleweed, stock_prefix: TW, arrivals_per_day: 6 }
+
+  - name: High Plains Wrench-It
+    slug: high-plains-wrench-it
+    address: 50 Prairie Parts Rd
+    city: Limon
+    state: CO
+    postal_code: "80828"
+    lat: 39.2639
+    lng: -103.6922
+    source: { seed: high-plains, stock_prefix: HP, arrivals_per_day: 3 }
