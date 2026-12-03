@@ -1,0 +1,51 @@
+name: Backend
+
+on:
+  push:
+    branches: ["**"]  # every branch: milestones are reviewed as branches, not PRs
+  workflow_dispatch:
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      # Real PostGIS: geo queries and ON CONFLICT behavior aren't faithfully mockable.
+      db:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: radar
+          POSTGRES_PASSWORD: radar
+          POSTGRES_DB: radar
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U radar -d radar"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      ENV: test
+      DATABASE_URL: postgresql+psycopg://radar:radar@localhost:5432/radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv python install 3.12
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Type-check
+        run: uv run mypy
+      - name: Migrations apply cleanly
+        run: uv run alembic upgrade head
+      - name: Test
+        run: uv run pytest --cov=app --cov-report=term-missing

@@ -1,0 +1,108 @@
+# Local development stack. `docker compose up` brings up everything.
+#   API:       http://localhost:8000/api/v1/docs
+#   Frontend:  http://localhost:5173
+#   Mail UI:   http://localhost:8025
+
+x-backend: &backend
+  build: ./backend
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+psycopg://radar:radar@db:5432/radar
+    REDIS_URL: redis://redis:6379/0
+    SMTP_HOST: mail
+    SMTP_PORT: "1025"
+  volumes:
+    # Source is bind-mounted for live reload; the venv lives at /opt/venv in the
+    # image, so the mount doesn't hide installed packages.
+    - ./backend:/app
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: radar
+      POSTGRES_DB: radar
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar -d radar"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    <<: *backend
+    # Migrate on start so a fresh clone is usable immediately. Only the API runs
+    # migrations; worker and beat wait for it to be healthy.
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/ready')"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    <<: *backend
+    command: celery -A app.worker.celery_app worker -l info
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  beat:
+    <<: *backend
+    # Schedule state goes to /tmp so it isn't written into the bind-mounted source.
+    command: celery -A app.worker.celery_app beat -l info -s /tmp/celerybeat-schedule
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      # Anonymous volume keeps the image's Linux node_modules instead of the host's.
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  mail:
+    # Mailpit: maintained drop-in replacement for MailHog (same SMTP :1025, UI :8025).
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  db-data:
