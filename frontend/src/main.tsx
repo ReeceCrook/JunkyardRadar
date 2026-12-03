@@ -5,6 +5,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
+import { AuthProvider } from './auth/AuthProvider';
 import { routes } from './routes';
 
 const queryClient = new QueryClient({
@@ -18,7 +19,9 @@ if (!rootEl) throw new Error('#root element missing from index.html');
 createRoot(rootEl).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
 );
