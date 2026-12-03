@@ -68,6 +68,7 @@ def test_set_location_by_coordinates_clears_zip(
         {"lat": 38.9, "radius_miles": 50},  # lat without lng
         {"zip": "8092", "radius_miles": 50},  # malformed zip
         {"zip": "80921", "radius_miles": 0},
+        {"zip": "80921", "radius_miles": 0.0001},  # review finding: rounded to 0 m → 500
         {"zip": "80921", "radius_miles": 501},
         {"lat": 91, "lng": 0, "radius_miles": 50},
     ],

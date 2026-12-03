@@ -90,6 +90,17 @@
             "title": "Unresolved",
             "type": "integer"
           },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          },
           "yard_id": {
             "title": "Yard Id",
             "type": "integer"
@@ -103,7 +114,8 @@
           "new",
           "removed",
           "unresolved",
-          "error"
+          "error",
+          "warning"
         ],
         "title": "IngestionResultOut",
         "type": "object"
@@ -138,8 +150,8 @@
             "title": "Lng"
           },
           "radius_miles": {
-            "exclusiveMinimum": 0.0,
             "maximum": 500.0,
+            "minimum": 1.0,
             "title": "Radius Miles",
             "type": "number"
           },
@@ -784,7 +796,7 @@
   "paths": {
     "/api/v1/admin/yards/{slug}/ingest": {
       "post": {
-        "description": "Run ingestion for one yard immediately instead of waiting for the schedule.",
+        "description": "Run ingestion for one yard now. `force` applies the feed even if a safety guard\ntrips (e.g. the yard really did clear out half its lot).",
         "operationId": "ingest_yard_now",
         "parameters": [
           {
@@ -794,6 +806,16 @@
             "schema": {
               "title": "Slug",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "force",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Force",
+              "type": "boolean"
             }
           }
         ],
@@ -1195,8 +1217,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0,
                   "maximum": 500,
+                  "minimum": 1,
                   "type": "number"
                 },
                 {

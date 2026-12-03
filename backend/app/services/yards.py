@@ -57,7 +57,10 @@ def get_yard(
         .where(YardVehicle.yard_id == Yard.id, YardVehicle.removed_at.is_(None))
         .scalar_subquery()
     )
-    row = db.execute(select(Yard, active, distance).where(Yard.slug == slug)).first()
+    # Inactive yards aren't ingested, so their inventory is stale: don't serve them.
+    row = db.execute(
+        select(Yard, active, distance).where(Yard.slug == slug, Yard.is_active)
+    ).first()
     if row is None:
         return None
     yard, n, dist = row

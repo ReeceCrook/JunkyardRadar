@@ -48,7 +48,8 @@ class LocationUpdate(BaseModel):
     zip: str | None = Field(default=None, pattern=r"^\d{5}$")
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)
-    radius_miles: float = Field(gt=0, le=MAX_RADIUS_MILES)
+    # ge=1: fractions of a mile would round to 0 m and violate the DB's CHECK (radius > 0).
+    radius_miles: float = Field(ge=1, le=MAX_RADIUS_MILES)
 
     @model_validator(mode="after")
     def _exactly_one_source(self) -> Self:

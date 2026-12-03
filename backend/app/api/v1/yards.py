@@ -21,7 +21,7 @@ def list_yards(
     db: DbSession,
     radius_miles: Annotated[
         float | None,
-        Query(gt=0, le=MAX_RADIUS_MILES, description="Defaults to the user's search radius"),
+        Query(ge=1, le=MAX_RADIUS_MILES, description="Defaults to the user's search radius"),
     ] = None,
 ) -> list[YardSummary]:
     """Yards within the radius of the user's home, nearest first."""

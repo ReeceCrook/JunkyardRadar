@@ -15,7 +15,8 @@ export interface paths {
     put?: never;
     /**
      * Ingest Yard Now
-     * @description Run ingestion for one yard immediately instead of waiting for the schedule.
+     * @description Run ingestion for one yard now. `force` applies the feed even if a safety guard
+     *     trips (e.g. the yard really did clear out half its lot).
      */
     post: operations['ingest_yard_now'];
     delete?: never;
@@ -259,6 +260,8 @@ export interface components {
       status: 'succeeded' | 'failed' | 'skipped';
       /** Unresolved */
       unresolved: number;
+      /** Warning */
+      warning: string | null;
       /** Yard Id */
       yard_id: number;
     };
@@ -480,7 +483,9 @@ export type $defs = Record<string, never>;
 export interface operations {
   ingest_yard_now: {
     parameters: {
-      query?: never;
+      query?: {
+        force?: boolean;
+      };
       header?: never;
       path: {
         slug: string;

@@ -86,6 +86,19 @@ def test_yard_detail_with_distance_and_counts(
     assert body["address"] and body["postal_code"] == "80915"
 
 
+@pytest.mark.usefixtures("located_user")
+def test_inactive_yard_is_not_served(
+    api: TestClient, auth_headers: dict[str, str], db: Session, make_yard: YardFactory
+) -> None:
+    """Review finding: deactivated yards were still served with stale "active" cars."""
+    yard = make_yard()
+    ingest_yard(db, yard.id, now=NOW)
+    yard.is_active = False
+    db.commit()
+    assert api.get(f"/api/v1/yards/{yard.slug}", headers=auth_headers).status_code == 404
+    assert api.get(f"/api/v1/yards/{yard.slug}/vehicles", headers=auth_headers).status_code == 404
+
+
 def test_unknown_yard_is_404(api: TestClient, auth_headers: dict[str, str]) -> None:
     assert api.get("/api/v1/yards/nope", headers=auth_headers).status_code == 404
     assert api.get("/api/v1/yards/nope/vehicles", headers=auth_headers).status_code == 404
