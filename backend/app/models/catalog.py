@@ -11,7 +11,18 @@ A platform spans makes (the GM A-body covers Chevelle, GTO, Cutlass and Skylark)
 is why wanted-part criteria can target a platform instead of listing every model.
 """
 
-from sqlalchemy import CheckConstraint, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from datetime import datetime
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -24,6 +35,9 @@ class Make(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(60), unique=True, nullable=False)
     slug: Mapped[str] = mapped_column(String(60), unique=True, nullable=False)
+    # Set when the make disappears from catalog.yaml. Kept (yard vehicles may reference it)
+    # but excluded from name resolution.
+    retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     models: Mapped[list["Model"]] = relationship(back_populates="make")
 
@@ -35,6 +49,7 @@ class Model(Base):
     make_id: Mapped[int] = mapped_column(ForeignKey("makes.id", ondelete="CASCADE"), nullable=False)
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     slug: Mapped[str] = mapped_column(String(80), nullable=False)
+    retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # see Make
 
     make: Mapped[Make] = relationship(back_populates="models")
     generations: Mapped[list["ModelGeneration"]] = relationship(back_populates="model")

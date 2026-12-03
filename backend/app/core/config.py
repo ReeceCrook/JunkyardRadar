@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     ingest_guard_min_ratio: float = 0.5
     # …but only once a yard has at least this many active (small yards swing a lot).
     ingest_guard_min_active: int = 20
+    # A tripped guard is accepted once this many consecutive runs have tripped it: a drop
+    # that persists (~45 min at the default interval) is real, not a source hiccup.
+    ingest_guard_confirm_runs: int = 3
 
     @property
     def cors_origin_list(self) -> list[str]:

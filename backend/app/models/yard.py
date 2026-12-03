@@ -10,7 +10,6 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
-    UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import JSONB
@@ -50,6 +49,11 @@ class YardVehicle(Base):
     """One car sitting in one yard. Rows are never deleted: `removed_at` marks departure.
 
     - `first_seen_at` / `last_seen_at` / `removed_at` are what *we* observed.
+    - `last_seen_run_id` is the ingestion run that last saw the car. Departures are "active
+      but not seen by this run", which (unlike comparing timestamps) can't be fooled by
+      clock differences between containers.
+    - `superseded_at` is set when the yard reuses this stock number for a different car:
+      this row is retired and a new row takes over the stock number.
     - `arrived_on` is what the yard claims (often the "date set" in the yard).
     - `raw_*` keep the source's original text even after resolving to catalog IDs.
     """
@@ -79,6 +83,10 @@ class YardVehicle(Base):
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_seen_run_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ingestion_runs.id", ondelete="SET NULL")
+    )
 
     yard: Mapped[Yard] = relationship()
     make: Mapped[Make | None] = relationship()
@@ -87,7 +95,14 @@ class YardVehicle(Base):
 
     __table_args__ = (
         # Idempotent ingestion: re-reading the same feed upserts instead of duplicating.
-        UniqueConstraint("yard_id", "external_id"),
+        # Partial, so a superseded row (stock number reused for another car) steps aside.
+        Index(
+            "uq_yard_vehicles_current_stock",
+            "yard_id",
+            "external_id",
+            unique=True,
+            postgresql_where="superseded_at IS NULL",
+        ),
         # Partial indexes: matching and browsing only care about cars still in the yard.
         Index(
             "ix_yard_vehicles_active_make_model_year",
@@ -112,7 +127,7 @@ class IngestionRun(Base):
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    status: Mapped[str] = mapped_column(String(20), nullable=False)  # running|succeeded|failed
+    status: Mapped[str] = mapped_column(String(20), nullable=False)  # succeeded|failed|skipped
     seen_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     new_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     removed_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

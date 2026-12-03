@@ -257,3 +257,114 @@ def test_fake_yard_over_a_week(db: Session, make_yard: YardFactory) -> None:
 def test_missing_yard_raises(db: Session) -> None:
     with pytest.raises(ValueError, match="does not exist"):
         ingest_yard(db, 999_999, now=NOW)
+
+
+# --- regression tests from the code review ---------------------------------------------
+
+
+def test_reused_stock_number_for_a_different_car_is_a_new_arrival(
+    db: Session, make_yard: YardFactory
+) -> None:
+    """Review finding: a recycled stock number used to silently become the new car."""
+    yard = make_yard()
+    first = ingest_yard(
+        db, yard.id, now=NOW, adapter=StaticAdapter([car("A", 1970, "CHEVY", "CHEVELLE")])
+    )
+    later = NOW + timedelta(days=30)
+    result = ingest_yard(
+        db, yard.id, now=later, adapter=StaticAdapter([car("A", 2008, "FORD", "TAURUS")])
+    )
+
+    assert (result.new, result.removed) == (1, 1)
+    old = db.get(YardVehicle, first.new_vehicle_ids[0])
+    new = db.get(YardVehicle, result.new_vehicle_ids[0])
+    assert old is not None and new is not None and old.id != new.id
+    assert old.superseded_at == later and old.removed_at == later and old.year == 1970
+    assert new.year == 2008 and new.first_seen_at == later and new.removed_at is None
+    assert active(db, yard) == {"A"}
+
+
+def test_respelling_the_same_car_is_not_a_new_arrival(db: Session, make_yard: YardFactory) -> None:
+    yard = make_yard()
+    ingest_yard(db, yard.id, now=NOW, adapter=StaticAdapter([car("A", 1970, "CHEVY", "CHEVELLE")]))
+    result = ingest_yard(
+        db, yard.id, now=NOW + timedelta(hours=1),
+        adapter=StaticAdapter([car("A", 1970, "CHEVROLET", "Chevelle")]),
+    )  # fmt: skip
+    assert (result.new, result.removed) == (0, 0)
+
+
+def test_departures_are_detected_despite_clock_skew(db: Session, make_yard: YardFactory) -> None:
+    """Review finding: a run with an earlier clock than the previous run missed departures."""
+    yard = make_yard()
+    ingest_yard(
+        db, yard.id, now=NOW + timedelta(seconds=5), adapter=StaticAdapter([car("A"), car("X")])
+    )
+    # Next run's container clock is 10 s behind the previous one's.
+    result = ingest_yard(
+        db, yard.id, now=NOW - timedelta(seconds=5), adapter=StaticAdapter([car("A")])
+    )
+    assert result.removed == 1
+    assert active(db, yard) == {"A"}
+
+
+def test_a_persistent_drop_is_accepted_after_consecutive_guard_failures(
+    db: Session, make_yard: YardFactory
+) -> None:
+    """Review finding: a yard that really shrank used to fail ingestion forever."""
+    yard = make_yard()
+    full = [car(f"S{i}") for i in range(40)]
+    ingest_yard(db, yard.id, now=NOW, adapter=StaticAdapter(full))
+
+    shrunk = StaticAdapter(full[:10])
+    for i in range(1, 4):  # INGEST_GUARD_CONFIRM_RUNS = 3
+        r = ingest_yard(db, yard.id, now=NOW + timedelta(minutes=15 * i), adapter=shrunk)
+        assert r.status == "failed"
+    applied = ingest_yard(db, yard.id, now=NOW + timedelta(hours=1), adapter=shrunk)
+
+    assert applied.status == "succeeded" and applied.removed == 30
+    assert applied.warning is not None and "last 3 runs" in applied.warning
+    assert len(active(db, yard)) == 10
+
+
+def test_a_one_off_glitch_does_not_count_toward_confirmation(
+    db: Session, make_yard: YardFactory
+) -> None:
+    yard = make_yard()
+    full = [car(f"S{i}") for i in range(40)]
+    shrunk = StaticAdapter(full[:10])
+    ingest_yard(db, yard.id, now=NOW, adapter=StaticAdapter(full))
+    ingest_yard(db, yard.id, now=NOW + timedelta(minutes=15), adapter=shrunk)  # guard
+    ingest_yard(db, yard.id, now=NOW + timedelta(minutes=30), adapter=shrunk)  # guard
+    ingest_yard(db, yard.id, now=NOW + timedelta(minutes=45), adapter=StaticAdapter(full))  # ok
+    r = ingest_yard(db, yard.id, now=NOW + timedelta(hours=1), adapter=shrunk)
+    assert r.status == "failed"  # the streak was broken, so the guard still holds
+
+
+def test_force_overrides_the_guard(db: Session, make_yard: YardFactory) -> None:
+    yard = make_yard()
+    full = [car(f"S{i}") for i in range(40)]
+    ingest_yard(db, yard.id, now=NOW, adapter=StaticAdapter(full))
+    r = ingest_yard(
+        db, yard.id, now=NOW + timedelta(hours=1), adapter=StaticAdapter(full[:5]), force=True
+    )
+    assert r.status == "succeeded" and r.removed == 35
+    assert r.warning is not None and "force" in r.warning
+
+
+def test_skipped_runs_are_recorded(db: Session, engine: Engine, make_yard: YardFactory) -> None:
+    """Review finding: CLAUDE.md promised every attempt is recorded; skips weren't."""
+    yard = make_yard()
+    with engine.connect() as other:
+        other.execute(
+            text("SELECT pg_advisory_lock(:ns, :id)"), {"ns": INGEST_LOCK_NAMESPACE, "id": yard.id}
+        )
+        try:
+            result = ingest_yard(db, yard.id, now=NOW, adapter=StaticAdapter([car("A")]))
+        finally:
+            other.execute(
+                text("SELECT pg_advisory_unlock(:ns, :id)"),
+                {"ns": INGEST_LOCK_NAMESPACE, "id": yard.id},
+            )
+    run = db.get(IngestionRun, result.run_id)
+    assert run is not None and run.status == "skipped"

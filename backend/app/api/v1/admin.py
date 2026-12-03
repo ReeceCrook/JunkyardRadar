@@ -12,9 +12,12 @@ router = APIRouter(prefix="/admin", tags=["admin (dev only)"])
 
 
 @router.post("/yards/{slug}/ingest")
-def ingest_yard_now(slug: str, _user: CurrentUser, db: DbSession) -> IngestionResultOut:
-    """Run ingestion for one yard immediately instead of waiting for the schedule."""
+def ingest_yard_now(
+    slug: str, _user: CurrentUser, db: DbSession, force: bool = False
+) -> IngestionResultOut:
+    """Run ingestion for one yard now. `force` applies the feed even if a safety guard
+    trips (e.g. the yard really did clear out half its lot)."""
     yard_id = db.scalar(select(Yard.id).where(Yard.slug == slug))
     if yard_id is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Yard not found")
-    return IngestionResultOut.from_result(ingestion.ingest_yard(db, yard_id))
+    return IngestionResultOut.from_result(ingestion.ingest_yard(db, yard_id, force=force))

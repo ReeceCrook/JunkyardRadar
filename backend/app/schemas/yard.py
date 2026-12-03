@@ -107,6 +107,7 @@ class IngestionResultOut(BaseModel):
     removed: int
     unresolved: int
     error: str | None
+    warning: str | None
 
     @classmethod
     def from_result(cls, r: IngestionResult) -> Self:
@@ -119,4 +120,5 @@ class IngestionResultOut(BaseModel):
             removed=r.removed,
             unresolved=r.unresolved,
             error=r.error,
+            warning=r.warning,
         )

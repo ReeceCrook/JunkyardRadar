@@ -39,7 +39,10 @@ def ingest_all_yards() -> int:
 def ingest_yard(yard_id: int) -> dict[str, Any]:
     with get_sessionmaker()() as db:
         result = ingestion.ingest_yard(db, yard_id)
-    # M5: when result.new_vehicle_ids is non-empty, enqueue matching for them here.
+    # M5: do NOT hand result.new_vehicle_ids to matching. Ingestion has already committed,
+    # and with acks_late a crash here means redelivery, which sees no "new" cars, so those
+    # IDs would be lost. Matching instead processes vehicles not yet matched (a DB marker),
+    # so it can always catch up. This task only nudges it to run sooner.
     summary = asdict(result)
     summary["new_vehicle_ids"] = len(result.new_vehicle_ids)  # keep the result payload small
     return summary
