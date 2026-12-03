@@ -47,5 +47,8 @@ jobs:
         run: uv run mypy
       - name: Migrations apply cleanly
         run: uv run alembic upgrade head
+      - name: Models and migrations agree
+        # Fails if a model changed without a matching migration.
+        run: uv run alembic check
       - name: Test
         run: uv run pytest --cov=app --cov-report=term-missing

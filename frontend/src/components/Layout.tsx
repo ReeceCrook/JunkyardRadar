@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router';
 
 import { HealthBadge } from './HealthBadge';
+import { UserMenu } from './UserMenu';
 
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
@@ -30,8 +31,9 @@ export function Layout() {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-4">
             <HealthBadge />
+            <UserMenu />
           </div>
         </div>
       </header>
