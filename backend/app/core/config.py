@@ -4,9 +4,12 @@ Every tunable lives here so the rest of the code never reads `os.environ` direct
 """
 
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Self
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEV_JWT_SECRET = "dev-insecure-secret-change-me-in-production"
 
 
 class Settings(BaseSettings):
@@ -21,9 +24,24 @@ class Settings(BaseSettings):
     # Comma-separated list in the env var, e.g. "http://localhost:5173,http://127.0.0.1:5173"
     cors_origins: str = "http://localhost:5173"
 
+    # --- Auth ---------------------------------------------------------------------------
+    jwt_secret: str = DEV_JWT_SECRET
+    jwt_algorithm: str = "HS256"
+    access_token_ttl_minutes: int = 15
+    refresh_token_ttl_days: int = 30
+    # Secure cookies are only sent over HTTPS, so they must be off for http://localhost.
+    cookie_secure: bool = False
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @model_validator(mode="after")
+    def _refuse_insecure_prod(self) -> Self:
+        # Fail fast at startup rather than silently signing prod tokens with a known key.
+        if self.env == "prod" and (self.jwt_secret == DEV_JWT_SECRET or not self.cookie_secure):
+            raise ValueError("In prod, JWT_SECRET must be set and COOKIE_SECURE must be true")
+        return self
 
 
 @lru_cache
