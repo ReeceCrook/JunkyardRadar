@@ -73,6 +73,8 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
   that changed meaning over time (1964–77 "MALIBU" → Chevelle).
 - Platforms follow enthusiast usage (G-body = 1978–88); differences are in `notes`.
 - Engines are reference data only: raw engine text isn't resolved yet ("350" needs the make).
+- Removing or renaming a make/model in the YAML marks the old row `retired_at` (kept for
+  existing references, excluded from resolution). Adding it back un-retires it.
 - Tests enforce that every fake-inventory spelling resolves and every fake year is a real
   production year (this caught the nonexistent 1996 Wrangler and US-market 1998 Miata).
 
@@ -87,6 +89,8 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
   Resolution, idempotency, arrival and departure detection, and guards are central. Register new
   adapters in `sources/registry.py`. **Only `FakeYardAdapter` exists; real sources need the
   owner's ToS sign-off.**
+- Raw make strings for the fake's row layout live in `inventory.yaml` (`row_sections`), not
+  in code. Same rule as the catalog: no make/model strings in logic.
 - `FakeYardAdapter` is stateless and deterministic: vehicle i of a seed always has the same
   arrival, stay and identity, so `fetch(now)` is reproducible for any `now`.
 - `ingest_yard` owns its transaction (commit/rollback); call it with a clean session.
@@ -95,7 +99,18 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
   New vehicle IDs are what matching (M5) will consume.
 - Guards: an empty feed, or one below 50% of active (once ≥20 active), fails the run instead
   of marking cars removed. Every attempt writes an `ingestion_runs` row.
-- `POST /api/v1/admin/yards/{slug}/ingest` exists only when `ENV=dev`.
+- Reused stock numbers: if a stock number now describes a different car (year, or
+  make/model), the old row gets `superseded_at` + `removed_at` and a new row is inserted
+  (counts as new). Uniqueness is a partial index `WHERE superseded_at IS NULL`.
+- Departures are "active and not stamped with this run's `last_seen_run_id`" (not a
+  timestamp comparison, so clock skew between containers can't hide them).
+- A guard that trips `INGEST_GUARD_CONFIRM_RUNS` (3) runs in a row is accepted as a real
+  drop; the admin endpoint also takes `?force=true`. Skipped runs are recorded too.
+- Inactive yards aren't ingested, listed or served (`GET /yards/{slug}` → 404).
+- `POST /api/v1/admin/yards/{slug}/ingest[?force=true]` exists only when `ENV=dev`.
+- **M5 design constraint:** matching must be driven by DB state (e.g. a `matched_at IS NULL`
+  marker on yard_vehicles), never by the `new_vehicle_ids` an already-committed ingestion
+  returned. Otherwise a crash between commit and enqueue loses alerts on redelivery.
 
 ## Auth (how it fits together)
 
