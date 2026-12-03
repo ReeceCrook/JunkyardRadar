@@ -1,0 +1,979 @@
+# Vehicle catalog seed data: the single source of truth for make/model/platform spelling.
+# Loaded idempotently by `scripts/load_catalog.py` (runs on backend start).
+#
+# Conventions
+# - years: [start, end]; end null = still in production. Model years, not calendar years.
+# - Platform codes follow enthusiast usage where it differs from the factory's (see notes).
+# - `aliases`: other spellings yards use. Matching ignores case, spaces and punctuation,
+#   so "F-150", "F150" and "f 150" are already the same and need no alias.
+# - `scoped_aliases`: a name that means this model only within a year range
+#   (e.g. a 1970 "MALIBU" is a Chevelle Malibu).
+
+platforms:
+  - code: GM-A
+    name: GM A-body (RWD)
+    group: GM
+    notes: >-
+      RWD intermediates, 1964–1977. 1968–72 two-doors use a 112 in. wheelbase, four-doors
+      116 in.; 1973–77 are the "Colonnade" cars. Enthusiasts call the 1978–88 cars G-body
+      even though GM kept the A-body name until 1982.
+  - code: GM-G
+    name: GM G-body
+    group: GM
+    notes: RWD intermediates, 1978–1988 (officially A-body until 1982).
+  - code: GM-F
+    name: GM F-body
+    group: GM
+    notes: Camaro and Firebird, 1967–2002.
+  - code: GM-X
+    name: GM X-body (RWD)
+    group: GM
+    notes: RWD compacts, 1968–1979 (Nova, Ventura, Omega, Apollo/Skylark).
+  - code: GM-B
+    name: GM B-body
+    group: GM
+    notes: RWD full-size, 1959–1996.
+  - code: GM-A-FWD
+    name: GM A-body (FWD)
+    group: GM
+    notes: FWD midsize, 1982–1996. Unrelated to the RWD A-body.
+  - code: GM-W
+    name: GM W-body
+    group: GM
+    notes: FWD midsize/full-size, 1988–2016.
+  - code: GM-J
+    name: GM J-body
+    group: GM
+    notes: FWD compacts, 1982–2005.
+  - code: GM-SQ
+    name: GM "Square body" C/K
+    group: GM
+    notes: Rounded Line trucks and SUVs, 1973–1987 pickups (K5 Blazer and Suburban to 1991).
+  - code: GMT400
+    name: GM GMT400
+    group: GM
+    notes: Full-size trucks and SUVs, 1988–2000.
+  - code: GMT800
+    name: GM GMT800
+    group: GM
+    notes: Full-size trucks and SUVs, 1999–2007.
+  - code: GMT900
+    name: GM GMT900
+    group: GM
+    notes: Full-size trucks and SUVs, 2007–2014.
+  - code: FORD-FOX
+    name: Ford Fox platform
+    group: Ford
+    notes: RWD, 1978–1993 (Mustang through 1993).
+  - code: FORD-SN95
+    name: Ford SN95
+    group: Ford
+    notes: Mustang, 1994–2004 (1999–2004 "New Edge").
+  - code: FORD-S197
+    name: Ford S197
+    group: Ford
+    notes: Mustang, 2005–2014.
+  - code: FORD-PANTHER
+    name: Ford Panther
+    group: Ford
+    notes: RWD body-on-frame full-size, 1979–2011.
+  - code: FORD-MN12
+    name: Ford MN12
+    group: Ford
+    notes: Thunderbird and Cougar, 1989–1997.
+  - code: MOPAR-A
+    name: Chrysler A-body
+    group: Chrysler
+    notes: RWD compacts, 1960–1976.
+  - code: MOPAR-B
+    name: Chrysler B-body
+    group: Chrysler
+    notes: RWD intermediates, 1962–1979.
+  - code: MOPAR-E
+    name: Chrysler E-body
+    group: Chrysler
+    notes: Challenger and Barracuda, 1970–1974.
+  - code: MOPAR-LX
+    name: Chrysler LX
+    group: Chrysler
+    notes: RWD sedans, 2005–2023.
+  - code: MOPAR-LC
+    name: Chrysler LC
+    group: Chrysler
+    notes: Challenger, 2008–2023; derived from LX.
+
+makes:
+  # ---------------------------------------------------------------- GM
+  - name: Chevrolet
+    aliases: [CHEVY, CHEV, CHEVROLET TRUCK]
+    models:
+      - name: Chevelle
+        generations:
+          - { years: [1964, 1967], platform: GM-A, name: First generation }
+          - { years: [1968, 1972], platform: GM-A, name: Second generation }
+          - { years: [1973, 1977], platform: GM-A, name: Colonnade }
+        scoped_aliases:
+          - { name: MALIBU, years: [1964, 1977] }
+          - { name: CHEVELLE MALIBU, years: [1964, 1977] }
+      - name: El Camino
+        generations:
+          - { years: [1964, 1977], platform: GM-A }
+          - { years: [1978, 1987], platform: GM-G }
+      - name: Monte Carlo
+        generations:
+          - { years: [1970, 1977], platform: GM-A }
+          - { years: [1978, 1988], platform: GM-G }
+          - { years: [1995, 2007], platform: GM-W }
+      - name: Malibu
+        generations:
+          - { years: [1978, 1983], platform: GM-G }
+          - { years: [1997, null] }
+      - name: Camaro
+        generations:
+          - { years: [1967, 1969], platform: GM-F, name: First generation }
+          - { years: [1970, 1981], platform: GM-F, name: Second generation }
+          - { years: [1982, 1992], platform: GM-F, name: Third generation }
+          - { years: [1993, 2002], platform: GM-F, name: Fourth generation }
+          - { years: [2010, 2024] }
+      - name: Nova
+        aliases: [CHEVY II, CHEVY 2, CHEVY II NOVA]
+        generations:
+          - { years: [1962, 1967], name: Chevy II }
+          - { years: [1968, 1979], platform: GM-X }
+      - name: Impala
+        generations:
+          - { years: [1958, 1958] }
+          - { years: [1959, 1985], platform: GM-B }
+          - { years: [1994, 1996], platform: GM-B, name: Impala SS }
+          - { years: [2000, 2013], platform: GM-W }
+          - { years: [2014, 2020] }
+      - name: Caprice
+        generations:
+          - { years: [1965, 1996], platform: GM-B }
+      - name: C10
+        aliases: [C-10, K10, K-10, C/K 10]
+        generations:
+          - { years: [1960, 1966] }
+          - { years: [1967, 1972], name: Action Line }
+          - { years: [1973, 1987], platform: GM-SQ, name: Square body }
+      - name: C/K 1500
+        aliases: [C1500, K1500, C/K1500, CK1500]
+        scoped_aliases:
+          - { name: SILVERADO, years: [1988, 1998] }
+          - { name: SILVERADO 1500, years: [1988, 1998] }
+        generations:
+          - { years: [1988, 1999], platform: GMT400, name: OBS }
+      - name: Silverado 1500
+        aliases: [SILVERADO]
+        generations:
+          - { years: [1999, 2007], platform: GMT800 }
+          - { years: [2007, 2013], platform: GMT900 }
+          - { years: [2014, null] }
+      - name: Blazer
+        aliases: [K5, K5 BLAZER, K-5 BLAZER]
+        generations:
+          - { years: [1969, 1972], name: K5 }
+          - { years: [1973, 1991], platform: GM-SQ, name: K5 square body }
+          - { years: [2019, null] }
+      - name: S-10 Blazer
+        aliases: [S10 BLAZER]
+        scoped_aliases:
+          - { name: BLAZER, years: [1995, 2005] }
+        generations:
+          - { years: [1983, 2005] }
+      - name: S-10
+        aliases: [S10 PICKUP]
+        generations:
+          - { years: [1982, 2004] }
+      - name: Tahoe
+        generations:
+          - { years: [1995, 1999], platform: GMT400 }
+          - { years: [2000, 2006], platform: GMT800 }
+          - { years: [2007, 2014], platform: GMT900 }
+          - { years: [2015, null] }
+      - name: Suburban
+        generations:
+          - { years: [1973, 1991], platform: GM-SQ }
+          - { years: [1992, 1999], platform: GMT400 }
+          - { years: [2000, 2006], platform: GMT800 }
+          - { years: [2007, 2014], platform: GMT900 }
+          - { years: [2015, null] }
+      - name: Cavalier
+        generations:
+          - { years: [1982, 2005], platform: GM-J }
+      - name: Cobalt
+        generations:
+          - { years: [2005, 2010] }
+      - name: Equinox
+        generations:
+          - { years: [2005, null] }
+      - name: TrailBlazer
+        aliases: [TRAIL BLAZER]
+        generations:
+          - { years: [2002, 2009] }
+      - name: Corvette
+        generations:
+          - { years: [1953, 1962], name: C1 }
+          - { years: [1963, 1967], name: C2 }
+          - { years: [1968, 1982], name: C3 }
+          - { years: [1984, 1996], name: C4 }
+          - { years: [1997, 2004], name: C5 }
+          - { years: [2005, 2013], name: C6 }
+          - { years: [2014, 2019], name: C7 }
+          - { years: [2020, null], name: C8 }
+
+  - name: Pontiac
+    aliases: [PONT]
+    models:
+      - name: GTO
+        generations:
+          - { years: [1964, 1973], platform: GM-A }
+          - { years: [1974, 1974], platform: GM-X, notes: Ventura-based }
+          - { years: [2004, 2006] }
+      - name: LeMans
+        aliases: [LE MANS]
+        generations:
+          - { years: [1964, 1977], platform: GM-A }
+          - { years: [1978, 1981], platform: GM-G }
+      - name: Tempest
+        generations:
+          - { years: [1961, 1963] }
+          - { years: [1964, 1970], platform: GM-A }
+      - name: Firebird
+        aliases: [TRANS AM, TRANSAM, FIREBIRD TRANS AM, FORMULA]
+        generations:
+          - { years: [1967, 1969], platform: GM-F, name: First generation }
+          - { years: [1970, 1981], platform: GM-F, name: Second generation }
+          - { years: [1982, 1992], platform: GM-F, name: Third generation }
+          - { years: [1993, 2002], platform: GM-F, name: Fourth generation }
+      - name: Grand Prix
+        generations:
+          - { years: [1962, 1968] }
+          - years: [1969, 1972]
+            platform: GM-A
+            notes: Pontiac called these "G" cars; built on a long-wheelbase A-body.
+          - { years: [1973, 1977], platform: GM-A }
+          - { years: [1978, 1987], platform: GM-G }
+          - { years: [1988, 2008], platform: GM-W }
+      - name: Catalina
+        generations:
+          - { years: [1959, 1981], platform: GM-B }
+      - name: Bonneville
+        generations:
+          - { years: [1959, 1981], platform: GM-B }
+          - { years: [1987, 2005] }
+      - name: Grand Am
+        aliases: [GRANDAM]
+        generations:
+          - { years: [1973, 1975], platform: GM-A }
+          - { years: [1978, 1980], platform: GM-G }
+          - { years: [1985, 2005] }
+      - name: Ventura
+        generations:
+          - { years: [1971, 1977], platform: GM-X }
+      - name: Sunfire
+        generations:
+          - { years: [1995, 2005], platform: GM-J }
+      - name: G6
+        generations:
+          - { years: [2005, 2010] }
+      - name: Vibe
+        generations:
+          - { years: [2003, 2010] }
+      - name: Aztek
+        generations:
+          - { years: [2001, 2005] }
+
+  - name: Oldsmobile
+    aliases: [OLDS]
+    models:
+      - name: Cutlass
+        generations:
+          - { years: [1964, 1977], platform: GM-A }
+      - name: "442"
+        aliases: [4-4-2, CUTLASS 442]
+        generations:
+          - { years: [1964, 1971], platform: GM-A }
+      - name: Cutlass Supreme
+        generations:
+          - { years: [1966, 1977], platform: GM-A }
+          - { years: [1978, 1988], platform: GM-G }
+          - { years: [1988, 1997], platform: GM-W }
+      - name: Cutlass Ciera
+        aliases: [CIERA]
+        generations:
+          - { years: [1982, 1996], platform: GM-A-FWD }
+      - name: Delta 88
+        aliases: [DELTA EIGHTY-EIGHT, DELTA 88 ROYALE, "88"]
+        generations:
+          - { years: [1965, 1985], platform: GM-B }
+          - { years: [1986, 1999] }
+      - name: Omega
+        generations:
+          - { years: [1973, 1979], platform: GM-X }
+      - name: Alero
+        generations:
+          - { years: [1999, 2004] }
+      - name: Intrigue
+        generations:
+          - { years: [1998, 2002] }
+      - name: Aurora
+        generations:
+          - { years: [1995, 2003] }
+
+  - name: Buick
+    models:
+      - name: Skylark
+        scoped_aliases:
+          - { name: GS, years: [1965, 1972] }
+          - { name: GRAN SPORT, years: [1965, 1972] }
+          - { name: GSX, years: [1970, 1972] }
+        generations:
+          - { years: [1964, 1972], platform: GM-A }
+          - { years: [1975, 1979], platform: GM-X }
+          - { years: [1980, 1998] }
+      - name: Century
+        generations:
+          - { years: [1973, 1977], platform: GM-A }
+          - { years: [1978, 1981], platform: GM-G }
+          - { years: [1982, 1996], platform: GM-A-FWD }
+          - { years: [1997, 2005], platform: GM-W }
+      - name: Regal
+        scoped_aliases:
+          - { name: GRAND NATIONAL, years: [1982, 1987] }
+          - { name: GNX, years: [1987, 1987] }
+        generations:
+          - { years: [1973, 1977], platform: GM-A }
+          - { years: [1978, 1987], platform: GM-G }
+          - { years: [1988, 2004], platform: GM-W }
+          - { years: [2011, 2020] }
+      - name: LeSabre
+        aliases: [LE SABRE]
+        generations:
+          - { years: [1959, 1985], platform: GM-B }
+          - { years: [1986, 2005] }
+      - name: Apollo
+        generations:
+          - { years: [1973, 1975], platform: GM-X }
+      - name: LaCrosse
+        generations:
+          - { years: [2005, 2019] }
+
+  - name: Cadillac
+    aliases: [CADDY]
+    models:
+      - name: DeVille
+        aliases: [DE VILLE, COUPE DEVILLE, SEDAN DEVILLE]
+        generations:
+          - { years: [1959, 2005] }
+      - name: Escalade
+        generations:
+          - { years: [1999, 2000], platform: GMT400 }
+          - { years: [2002, 2006], platform: GMT800 }
+          - { years: [2007, 2014], platform: GMT900 }
+          - { years: [2015, null] }
+      - name: CTS
+        generations:
+          - { years: [2003, 2019] }
+
+  - name: GMC
+    models:
+      - name: Sierra 1500
+        aliases: [SIERRA, C1500, K1500]
+        generations:
+          - { years: [1988, 1998], platform: GMT400 }
+          - { years: [1999, 2006], platform: GMT800 }
+          - { years: [2007, 2013], platform: GMT900 }
+          - { years: [2014, null] }
+      - name: Yukon
+        generations:
+          - { years: [1992, 1999], platform: GMT400 }
+          - { years: [2000, 2006], platform: GMT800 }
+          - { years: [2007, 2014], platform: GMT900 }
+          - { years: [2015, null] }
+      - name: Jimmy
+        generations:
+          - { years: [1970, 1991], name: Full-size }
+          - { years: [1992, 2005], name: S-15 / compact }
+
+  # ---------------------------------------------------------------- Ford
+  - name: Ford
+    models:
+      - name: Mustang
+        generations:
+          - years: [1964, 1973]
+            name: First generation
+            notes: The 1965 model year began in April 1964 ("1964½").
+          - { years: [1974, 1978], name: Mustang II }
+          - { years: [1979, 1993], platform: FORD-FOX, name: Fox body }
+          - { years: [1994, 2004], platform: FORD-SN95 }
+          - { years: [2005, 2014], platform: FORD-S197 }
+          - { years: [2015, null] }
+      - name: Fairmont
+        generations:
+          - { years: [1978, 1983], platform: FORD-FOX }
+      - name: Thunderbird
+        aliases: [T-BIRD, TBIRD]
+        generations:
+          - { years: [1955, 1979] }
+          - { years: [1980, 1988], platform: FORD-FOX }
+          - { years: [1989, 1997], platform: FORD-MN12 }
+          - { years: [2002, 2005] }
+      - name: LTD
+        generations:
+          - { years: [1965, 1978] }
+          - { years: [1979, 1982], platform: FORD-PANTHER }
+          - { years: [1983, 1986], platform: FORD-FOX }
+      - name: Crown Victoria
+        aliases: [CROWN VIC, LTD CROWN VICTORIA, LTD CROWN VIC, CROWN VICTORIA POLICE]
+        generations:
+          - { years: [1983, 1991], platform: FORD-PANTHER, name: LTD Crown Victoria }
+          - { years: [1992, 2011], platform: FORD-PANTHER }
+      - name: Falcon
+        generations:
+          - { years: [1960, 1970] }
+      - name: Fairlane
+        generations:
+          - { years: [1962, 1970] }
+      - name: Torino
+        aliases: [GRAN TORINO]
+        generations:
+          - { years: [1968, 1976] }
+      - name: Galaxie
+        aliases: [GALAXIE 500]
+        generations:
+          - { years: [1959, 1974] }
+      - name: F-100
+        generations:
+          - { years: [1953, 1966] }
+          - { years: [1967, 1972], name: Bumpside }
+          - { years: [1973, 1979], name: Dentside }
+          - { years: [1980, 1983], name: Bullnose }
+      - name: F-150
+        generations:
+          - { years: [1975, 1979], name: Dentside }
+          - { years: [1980, 1986], name: Bullnose }
+          - { years: [1987, 1991], name: OBS (8th gen) }
+          - { years: [1992, 1996], name: OBS (9th gen) }
+          - { years: [1997, 2003] }
+          - { years: [2004, 2008] }
+          - { years: [2009, 2014] }
+          - { years: [2015, null] }
+      - name: F-250
+        generations:
+          - { years: [1953, null] }
+      - name: Bronco
+        generations:
+          - { years: [1966, 1977], name: Early Bronco }
+          - { years: [1978, 1996], name: Full-size }
+          - { years: [2021, null] }
+      - name: Ranger
+        generations:
+          - { years: [1983, 2012] }
+          - { years: [2019, null] }
+      - name: Explorer
+        generations:
+          - { years: [1991, null] }
+      - name: Expedition
+        generations:
+          - { years: [1997, null] }
+      - name: Taurus
+        generations:
+          - { years: [1986, 2019] }
+      - name: Focus
+        generations:
+          - { years: [2000, 2018] }
+      - name: Escape
+        generations:
+          - { years: [2001, null] }
+      - name: Fusion
+        generations:
+          - { years: [2006, 2020] }
+
+  - name: Mercury
+    aliases: [MERC]
+    models:
+      - name: Cougar
+        aliases: [COUGAR XR7, XR7]
+        generations:
+          - { years: [1967, 1973], notes: Mustang-based }
+          - { years: [1974, 1979] }
+          - { years: [1980, 1988], platform: FORD-FOX }
+          - { years: [1989, 1997], platform: FORD-MN12 }
+          - { years: [1999, 2002] }
+      - name: Capri
+        generations:
+          - { years: [1979, 1986], platform: FORD-FOX }
+      - name: Zephyr
+        generations:
+          - { years: [1978, 1983], platform: FORD-FOX }
+      - name: Grand Marquis
+        aliases: [MARQUIS]
+        generations:
+          - { years: [1979, 2011], platform: FORD-PANTHER }
+      - name: Sable
+        generations:
+          - { years: [1986, 2009] }
+      - name: Mountaineer
+        generations:
+          - { years: [1997, 2010] }
+
+  - name: Lincoln
+    models:
+      - name: Town Car
+        aliases: [TOWNCAR]
+        generations:
+          - { years: [1981, 2011], platform: FORD-PANTHER }
+      - name: Navigator
+        generations:
+          - { years: [1998, null] }
+
+  # ---------------------------------------------------------------- Chrysler
+  - name: Dodge
+    models:
+      - name: Charger
+        generations:
+          - { years: [1966, 1967], platform: MOPAR-B }
+          - { years: [1968, 1970], platform: MOPAR-B }
+          - { years: [1971, 1974], platform: MOPAR-B }
+          - { years: [1975, 1978], platform: MOPAR-B }
+          - { years: [2006, 2023], platform: MOPAR-LX }
+      - name: Coronet
+        generations:
+          - { years: [1965, 1976], platform: MOPAR-B }
+      - name: Super Bee
+        aliases: [SUPERBEE]
+        generations:
+          - { years: [1968, 1971], platform: MOPAR-B }
+      - name: Challenger
+        generations:
+          - { years: [1970, 1974], platform: MOPAR-E }
+          - { years: [2008, 2023], platform: MOPAR-LC }
+      - name: Dart
+        generations:
+          - { years: [1963, 1976], platform: MOPAR-A }
+          - { years: [2013, 2016] }
+      - name: Demon
+        generations:
+          - { years: [1971, 1972], platform: MOPAR-A }
+      - name: D150
+        aliases: [D-150, RAM 150, W150]
+        scoped_aliases:
+          - { name: RAM, years: [1981, 1993] }
+        generations:
+          - { years: [1972, 1993] }
+      - name: Ram 1500
+        scoped_aliases:
+          - { name: RAM, years: [1994, 2010] }
+        generations:
+          - { years: [1994, 2001] }
+          - { years: [2002, 2008] }
+          - { years: [2009, 2010] }
+      - name: Dakota
+        generations:
+          - { years: [1987, 2011] }
+      - name: Durango
+        generations:
+          - { years: [1998, null] }
+      - name: Caravan
+        aliases: [GRAND CARAVAN]
+        generations:
+          - { years: [1984, 2020] }
+      - name: Neon
+        generations:
+          - { years: [1995, 2005] }
+      - name: Intrepid
+        generations:
+          - { years: [1993, 2004] }
+      - name: Stratus
+        generations:
+          - { years: [1995, 2006] }
+
+  - name: Ram
+    aliases: [RAM TRUCKS]
+    models:
+      - name: "1500"
+        aliases: [RAM 1500]
+        generations:
+          - { years: [2011, null] }
+
+  - name: Plymouth
+    aliases: [PLYM]
+    models:
+      - name: Road Runner
+        aliases: [ROADRUNNER]
+        generations:
+          - { years: [1968, 1975], platform: MOPAR-B }
+      - name: GTX
+        generations:
+          - { years: [1967, 1971], platform: MOPAR-B }
+      - name: Satellite
+        generations:
+          - { years: [1965, 1974], platform: MOPAR-B }
+      - name: Barracuda
+        aliases: [CUDA, "'CUDA"]
+        generations:
+          - { years: [1964, 1969], platform: MOPAR-A }
+          - { years: [1970, 1974], platform: MOPAR-E }
+      - name: Duster
+        generations:
+          - { years: [1970, 1976], platform: MOPAR-A }
+      - name: Valiant
+        generations:
+          - { years: [1960, 1976], platform: MOPAR-A }
+      - name: Neon
+        generations:
+          - { years: [1995, 2001] }
+      - name: Voyager
+        aliases: [GRAND VOYAGER]
+        generations:
+          - { years: [1984, 2000] }
+
+  - name: Chrysler
+    models:
+      - name: "300"
+        aliases: [300C, 300 C, 300S]
+        generations:
+          - { years: [2005, 2023], platform: MOPAR-LX }
+      - name: Town & Country
+        aliases: [TOWN AND COUNTRY, TOWN COUNTRY]
+        generations:
+          - { years: [1990, 2016] }
+      - name: PT Cruiser
+        generations:
+          - { years: [2001, 2010] }
+      - name: Sebring
+        generations:
+          - { years: [1995, 2010] }
+
+  - name: Jeep
+    models:
+      - name: Wrangler
+        generations:
+          - { years: [1987, 1995], name: YJ }
+          - { years: [1997, 2006], name: TJ }
+          - { years: [2007, 2018], name: JK }
+          - { years: [2018, null], name: JL }
+      - name: Cherokee
+        generations:
+          - { years: [1984, 2001], name: XJ }
+          - { years: [2014, 2023], name: KL }
+      - name: Grand Cherokee
+        generations:
+          - { years: [1993, 1998], name: ZJ }
+          - { years: [1999, 2004], name: WJ }
+          - { years: [2005, 2010], name: WK }
+          - { years: [2011, 2021], name: WK2 }
+          - { years: [2022, null] }
+      - name: CJ-7
+        generations:
+          - { years: [1976, 1986] }
+      - name: CJ-5
+        generations:
+          - { years: [1955, 1983] }
+      - name: Liberty
+        generations:
+          - { years: [2002, 2012] }
+
+  - name: AMC
+    aliases: [AMERICAN MOTORS]
+    models:
+      - name: Javelin
+        generations:
+          - { years: [1968, 1974] }
+      - name: AMX
+        generations:
+          - { years: [1968, 1970] }
+      - name: Hornet
+        generations:
+          - { years: [1970, 1977] }
+      - name: Gremlin
+        generations:
+          - { years: [1970, 1978] }
+      - name: Pacer
+        generations:
+          - { years: [1975, 1980] }
+      - name: Eagle
+        generations:
+          - { years: [1980, 1988] }
+
+  # ---------------------------------------------------------------- Imports
+  - name: Toyota
+    models:
+      - name: Pickup
+        aliases: [TRUCK, HILUX, HI-LUX, TOYOTA PICKUP]
+        generations:
+          - { years: [1969, 1995] }
+      - name: Tacoma
+        generations:
+          - { years: [1995, null] }
+      - name: Tundra
+        generations:
+          - { years: [2000, null] }
+      - name: 4Runner
+        aliases: [4 RUNNER, FOURRUNNER]
+        generations:
+          - { years: [1984, null] }
+      - name: Camry
+        generations:
+          - { years: [1983, null] }
+      - name: Corolla
+        generations:
+          - { years: [1968, null] }
+      - name: RAV4
+        generations:
+          - { years: [1996, null] }
+      - name: Sienna
+        generations:
+          - { years: [1998, null] }
+      - name: Highlander
+        generations:
+          - { years: [2001, null] }
+      - name: Prius
+        generations:
+          - { years: [2001, null] }
+      - name: Celica
+        generations:
+          - { years: [1971, 2005] }
+      - name: Supra
+        generations:
+          - { years: [1979, 1985], name: Celica Supra }
+          - { years: [1986, 1992], name: Mk3 }
+          - { years: [1993, 2002], name: Mk4 }
+          - { years: [2020, null], name: Mk5 }
+
+  - name: Honda
+    models:
+      - name: Civic
+        generations:
+          - { years: [1973, null] }
+      - name: Accord
+        generations:
+          - { years: [1976, null] }
+      - name: CR-V
+        generations:
+          - { years: [1997, null] }
+      - name: Odyssey
+        generations:
+          - { years: [1995, null] }
+      - name: Pilot
+        generations:
+          - { years: [2003, null] }
+      - name: Prelude
+        generations:
+          - { years: [1979, 2001] }
+
+  - name: Nissan
+    models:
+      - name: Altima
+        generations:
+          - { years: [1993, null] }
+      - name: Sentra
+        generations:
+          - { years: [1982, null] }
+      - name: Maxima
+        generations:
+          - { years: [1985, null] }
+      - name: Frontier
+        generations:
+          - { years: [1998, null] }
+      - name: Pickup
+        aliases: [HARDBODY, D21, TRUCK]
+        generations:
+          - { years: [1986, 1997], name: Hardbody (D21) }
+      - name: Pathfinder
+        generations:
+          - { years: [1986, null] }
+      - name: Xterra
+        generations:
+          - { years: [2000, 2015] }
+      - name: Titan
+        generations:
+          - { years: [2004, null] }
+      - name: Murano
+        generations:
+          - { years: [2003, null] }
+      - name: Rogue
+        generations:
+          - { years: [2008, null] }
+      - name: 240SX
+        generations:
+          - { years: [1989, 1998] }
+      - name: 300ZX
+        generations:
+          - { years: [1984, 1989], name: Z31 }
+          - { years: [1990, 1996], name: Z32 }
+
+  - name: Datsun
+    models:
+      - name: "510"
+        generations:
+          - { years: [1968, 1973] }
+      - name: 240Z
+        generations:
+          - { years: [1970, 1973] }
+      - name: 280Z
+        generations:
+          - { years: [1975, 1978] }
+      - name: 280ZX
+        generations:
+          - { years: [1979, 1983] }
+      - name: "620"
+        aliases: [620 PICKUP]
+        scoped_aliases:
+          - { name: PICKUP, years: [1972, 1979] }
+        generations:
+          - { years: [1972, 1979] }
+
+  - name: Mazda
+    models:
+      - name: MX-5 Miata
+        aliases: [MIATA, MX5, MX-5]
+        generations:
+          - { years: [1990, 1997], name: NA }
+          - { years: [1999, 2005], name: NB }
+          - { years: [2006, 2015], name: NC }
+          - { years: [2016, null], name: ND }
+      - name: RX-7
+        generations:
+          - { years: [1979, 1985], name: FB }
+          - { years: [1986, 1992], name: FC }
+          - { years: [1993, 1995], name: FD, notes: US-market years }
+      - name: Mazda3
+        aliases: ["3", MAZDA 3]
+        generations:
+          - { years: [2004, null] }
+      - name: Mazda6
+        aliases: ["6", MAZDA 6]
+        generations:
+          - { years: [2003, 2021] }
+      - name: Protege
+        generations:
+          - { years: [1990, 2003] }
+      - name: Tribute
+        generations:
+          - { years: [2001, 2011] }
+
+  - name: Volkswagen
+    aliases: [VW, VOLKS]
+    models:
+      - name: Beetle
+        aliases: [BUG, TYPE 1, SUPER BEETLE]
+        generations:
+          - { years: [1949, 1979], notes: US-market sedan; convertible through 1980 }
+          - { years: [2012, 2019] }
+      - name: New Beetle
+        generations:
+          - { years: [1998, 2010] }
+      - name: Type 2
+        aliases: [BUS, MICROBUS, TRANSPORTER, VANAGON]
+        generations:
+          - { years: [1950, 1979] }
+          - { years: [1980, 1991], name: Vanagon }
+      - name: Jetta
+        generations:
+          - { years: [1980, null] }
+      - name: Golf
+        generations:
+          - { years: [1985, null] }
+      - name: Rabbit
+        generations:
+          - { years: [1975, 1984] }
+          - { years: [2006, 2009] }
+      - name: Passat
+        generations:
+          - { years: [1990, null] }
+
+  - name: Subaru
+    models:
+      - name: Outback
+        aliases: [LEGACY OUTBACK]
+        generations:
+          - { years: [1995, null] }
+      - name: Forester
+        generations:
+          - { years: [1998, null] }
+      - name: Impreza
+        generations:
+          - { years: [1993, null] }
+      - name: Legacy
+        generations:
+          - { years: [1990, null] }
+
+  - name: Hyundai
+    models:
+      - name: Elantra
+        generations:
+          - { years: [1991, null] }
+      - name: Sonata
+        generations:
+          - { years: [1989, null] }
+      - name: Santa Fe
+        aliases: [SANTAFE]
+        generations:
+          - { years: [2001, null] }
+      - name: Accent
+        generations:
+          - { years: [1995, 2022] }
+
+  - name: Kia
+    models:
+      - name: Optima
+        generations:
+          - { years: [2001, 2020] }
+      - name: Soul
+        generations:
+          - { years: [2010, null] }
+      - name: Sorento
+        generations:
+          - { years: [2003, null] }
+      - name: Forte
+        generations:
+          - { years: [2010, null] }
+      - name: Sedona
+        generations:
+          - { years: [2002, 2021] }
+
+body_styles:
+  - { code: 2DR-HT, name: 2-door hardtop, aliases: [2DR HT, 2 DOOR HARDTOP, HARDTOP, HT, 2DR HARDTOP] }
+  - { code: 2DR-COUPE, name: 2-door coupe/sedan, aliases: [2DR, 2 DOOR, COUPE, 2DR CPE, CPE, 2DR SEDAN] }
+  - { code: 4DR-SEDAN, name: 4-door sedan, aliases: [4DR, 4 DOOR, SEDAN, 4DR SDN, SDN, 4DR SEDAN] }
+  - { code: 4DR-HT, name: 4-door hardtop, aliases: [4DR HT, 4 DOOR HARDTOP, 4DR HARDTOP] }
+  - { code: CONV, name: Convertible, aliases: [CONVERTIBLE, CONV, CABRIOLET, RAGTOP] }
+  - { code: WAGON, name: Station wagon, aliases: [WAGON, WGN, STATION WAGON, 4DR WAGON] }
+  - { code: HATCH, name: Hatchback, aliases: [HATCHBACK, HB, 3DR, 5DR, LIFTBACK, FASTBACK] }
+  - { code: UTE, name: Coupe utility, aliases: [UTILITY, COUPE UTILITY, UTE] }
+  - { code: PICKUP-REG, name: Pickup (regular cab), aliases: [PICKUP, REG CAB, REGULAR CAB, TRUCK, PU] }
+  - { code: PICKUP-EXT, name: Pickup (extended cab), aliases: [EXT CAB, EXTENDED CAB, KING CAB, SUPERCAB, SUPER CAB, ACCESS CAB, CLUB CAB] }
+  - { code: PICKUP-CREW, name: Pickup (crew cab), aliases: [CREW CAB, CREWCAB, SUPERCREW, QUAD CAB, DOUBLE CAB, MEGA CAB] }
+  - { code: SUV, name: SUV, aliases: [SUV, SPORT UTILITY, 4DR SUV, 2DR SUV, UTILITY 4DR] }
+  - { code: VAN, name: Full-size van, aliases: [VAN, CARGO VAN, FULL SIZE VAN, PASSENGER VAN] }
+  - { code: MINIVAN, name: Minivan, aliases: [MINIVAN, MINI VAN] }
+
+# Reference only for now (see the Engine model's docstring for why raw engine text
+# isn't resolved yet).
+engines:
+  - { code: CHEVY-SBC-327, name: Chevrolet 327 V8, family: Chevrolet small-block, displacement_cc: 5354 }
+  - { code: CHEVY-SBC-350, name: Chevrolet 350 V8, family: Chevrolet small-block, displacement_cc: 5733 }
+  - { code: CHEVY-SBC-305, name: Chevrolet 305 V8, family: Chevrolet small-block, displacement_cc: 4999 }
+  - { code: CHEVY-BBC-396, name: Chevrolet 396 V8, family: Chevrolet big-block, displacement_cc: 6489 }
+  - { code: CHEVY-BBC-454, name: Chevrolet 454 V8, family: Chevrolet big-block, displacement_cc: 7440 }
+  - { code: GM-LS-5.3, name: GM 5.3L V8, family: GM LS/Vortec, displacement_cc: 5328 }
+  - { code: GM-LS-6.0, name: GM 6.0L V8, family: GM LS/Vortec, displacement_cc: 5967 }
+  - { code: OLDS-455, name: Oldsmobile 455 V8, family: Oldsmobile V8, displacement_cc: 7456 }
+  - { code: PONTIAC-400, name: Pontiac 400 V8, family: Pontiac V8, displacement_cc: 6555 }
+  - { code: BUICK-455, name: Buick 455 V8, family: Buick big-block, displacement_cc: 7456 }
+  - { code: BUICK-3.8-V6, name: Buick 3.8L V6, family: Buick V6, displacement_cc: 3791 }
+  - { code: FORD-289, name: Ford 289 V8, family: Ford Windsor, displacement_cc: 4728 }
+  - { code: FORD-302, name: Ford 302 (5.0L) V8, family: Ford Windsor, displacement_cc: 4942 }
+  - { code: FORD-351W, name: Ford 351 Windsor V8, family: Ford Windsor, displacement_cc: 5752 }
+  - { code: FORD-390, name: Ford 390 V8, family: Ford FE, displacement_cc: 6391 }
+  - { code: FORD-460, name: Ford 460 V8, family: Ford 385-series, displacement_cc: 7539 }
+  - { code: FORD-4.6-MOD, name: Ford 4.6L V8, family: Ford Modular, displacement_cc: 4606 }
+  - { code: MOPAR-318, name: Chrysler 318 V8, family: Chrysler LA, displacement_cc: 5211 }
+  - { code: MOPAR-360, name: Chrysler 360 V8, family: Chrysler LA, displacement_cc: 5899 }
+  - { code: MOPAR-383, name: Chrysler 383 V8, family: Chrysler B, displacement_cc: 6276 }
+  - { code: MOPAR-440, name: Chrysler 440 V8, family: Chrysler RB, displacement_cc: 7206 }
+  - { code: MOPAR-426-HEMI, name: Chrysler 426 Hemi V8, family: Chrysler Hemi, displacement_cc: 6981 }
+  - { code: MOPAR-5.7-HEMI, name: Chrysler 5.7L Hemi V8, family: Chrysler Hemi (3rd gen), displacement_cc: 5654 }
+  - { code: AMC-360, name: AMC 360 V8, family: AMC V8, displacement_cc: 5896 }
