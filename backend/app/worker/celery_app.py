@@ -7,8 +7,10 @@ Run beat:        celery -A app.worker.celery_app beat -l info
 from celery import Celery
 
 from app.core.config import get_settings
+from app.core.logging import configure_logging
 
 settings = get_settings()
+configure_logging()
 
 celery_app = Celery(
     "junkyard_radar",
@@ -23,10 +25,16 @@ celery_app.conf.update(
     task_serializer="json",
     result_serializer="json",
     accept_content=["json"],
+    result_expires=3600,
     timezone="UTC",
     enable_utc=True,
     beat_schedule={
-        # Real schedules (ingestion, matching) arrive in M3/M5.
         "heartbeat": {"task": "app.worker.tasks.heartbeat", "schedule": 300.0},
+        "ingest-all-yards": {
+            "task": "app.worker.tasks.ingest_all_yards",
+            "schedule": float(settings.ingest_interval_seconds),
+            # If beat fell behind, don't queue a backlog of stale runs.
+            "options": {"expires": settings.ingest_interval_seconds},
+        },
     },
 )

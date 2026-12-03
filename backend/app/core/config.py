@@ -32,6 +32,13 @@ class Settings(BaseSettings):
     # Secure cookies are only sent over HTTPS, so they must be off for http://localhost.
     cookie_secure: bool = False
 
+    # --- Ingestion ------------------------------------------------------------------------
+    ingest_interval_seconds: int = 900
+    # Refuse a feed smaller than this fraction of currently active vehicles…
+    ingest_guard_min_ratio: float = 0.5
+    # …but only once a yard has at least this many active (small yards swing a lot).
+    ingest_guard_min_active: int = 20
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
