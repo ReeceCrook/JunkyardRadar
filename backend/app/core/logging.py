@@ -14,3 +14,6 @@ def configure_logging() -> None:
     handler.setFormatter(logging.Formatter("%(levelname)s [%(name)s] %(message)s"))
     app_logger.addHandler(handler)
     app_logger.setLevel(logging.INFO)
+    # Don't also bubble up to the root logger: Celery puts its own handler there, which
+    # would print every line twice.
+    app_logger.propagate = False

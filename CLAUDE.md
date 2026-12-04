@@ -50,7 +50,8 @@ frontend/   React + Vite + TS strict, React Router, TanStack Query, Tailwind v4,
 | Frontend tests | `cd frontend && npm test` |
 | Lint / types / all CI checks | `make lint`, `make typecheck`, `make check` |
 | Regenerate API types | `make gen-api` (run after changing any backend route or schema) |
-| Seed demo data | (M7) |
+| Seed demo yards (+ first ingestion) | `make seed` (idempotent) |
+| Ingest all yards now via Celery | `make ingest` (beat also runs it every 15 min) |
 
 `uv` installs to `~/.local/bin` if it isn't on PATH.
 
@@ -58,8 +59,58 @@ frontend/   React + Vite + TS strict, React Router, TanStack Query, Tailwind v4,
 Source is bind-mounted, but installed packages live in the image (`/opt/venv`,
 `node_modules`), so new deps don't appear until the image is rebuilt.
 
-ZIP centroids load automatically on backend start (`scripts/load_zip_codes.py`, idempotent).
+Reference data loads automatically on backend start, idempotently: ZIP centroids
+(`scripts/load_zip_codes.py`) and the vehicle catalog (`scripts/load_catalog.py`).
 To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_data.py`.
+
+## Vehicle catalog
+
+- `backend/data/catalog.yaml` is the **only** place make/model/platform spellings live.
+  Edit it, then restart the backend (or run `scripts/load_catalog.py`). The loader validates it
+  and refuses ambiguity (two models answering to one name in overlapping years).
+- Names match on a normalized key (uppercase, letters and digits only), so "F-150"/"f150" need
+  no alias. Use `aliases` for different words ("CROWN VIC") and `scoped_aliases` for names
+  that changed meaning over time (1964–77 "MALIBU" → Chevelle).
+- Platforms follow enthusiast usage (G-body = 1978–88); differences are in `notes`.
+- Engines are reference data only: raw engine text isn't resolved yet ("350" needs the make).
+- Removing or renaming a make/model in the YAML marks the old row `retired_at` (kept for
+  existing references, excluded from resolution). Adding it back un-retires it.
+- Tests enforce that every fake-inventory spelling resolves and every fake year is a real
+  production year (this caught the nonexistent 1996 Wrangler and US-market 1998 Miata).
+
+## Inventory ingestion
+
+```
+beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_id) per active yard
+  → services.ingestion.ingest_yard: lock → fetch → guards → resolve → upsert → mark removed
+```
+
+- **Adapters** (`app/sources/`) only fetch and translate to `SourceVehicle` (raw strings).
+  Resolution, idempotency, arrival and departure detection, and guards are central. Register new
+  adapters in `sources/registry.py`. **Only `FakeYardAdapter` exists; real sources need the
+  owner's ToS sign-off.**
+- Raw make strings for the fake's row layout live in `inventory.yaml` (`row_sections`), not
+  in code. Same rule as the catalog: no make/model strings in logic.
+- `FakeYardAdapter` is stateless and deterministic: vehicle i of a seed always has the same
+  arrival, stay and identity, so `fetch(now)` is reproducible for any `now`.
+- `ingest_yard` owns its transaction (commit/rollback); call it with a clean session.
+  It takes a per-yard `pg_try_advisory_xact_lock`, so a concurrent run is skipped.
+- Upsert on `(yard_id, external_id)`; `xmax = 0` in RETURNING identifies inserted rows.
+  New vehicle IDs are what matching (M5) will consume.
+- Guards: an empty feed, or one below 50% of active (once ≥20 active), fails the run instead
+  of marking cars removed. Every attempt writes an `ingestion_runs` row.
+- Reused stock numbers: if a stock number now describes a different car (year, or
+  make/model), the old row gets `superseded_at` + `removed_at` and a new row is inserted
+  (counts as new). Uniqueness is a partial index `WHERE superseded_at IS NULL`.
+- Departures are "active and not stamped with this run's `last_seen_run_id`" (not a
+  timestamp comparison, so clock skew between containers can't hide them).
+- A guard that trips `INGEST_GUARD_CONFIRM_RUNS` (3) runs in a row is accepted as a real
+  drop; the admin endpoint also takes `?force=true`. Skipped runs are recorded too.
+- Inactive yards aren't ingested, listed or served (`GET /yards/{slug}` → 404).
+- `POST /api/v1/admin/yards/{slug}/ingest[?force=true]` exists only when `ENV=dev`.
+- **M5 design constraint:** matching must be driven by DB state (e.g. a `matched_at IS NULL`
+  marker on yard_vehicles), never by the `new_vehicle_ids` an already-committed ingestion
+  returned. Otherwise a crash between commit and enqueue loses alerts on redelivery.
 
 ## Auth (how it fits together)
 
@@ -78,8 +129,11 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 
 - Backend DB tests use a real `<db>_test` PostGIS database on the same server (created and
   migrated once per session by `tests/conftest.py`). Each test runs in a rolled-back transaction;
-  services' `commit()` becomes a savepoint. Fixtures: `db`, `api` (TestClient on that session),
-  `user`, `make_user`, `auth_headers`, `zips`. The compose `db` must be running locally.
+  services' `commit()` becomes a savepoint. The catalog is loaded once per session.
+  Fixtures: `db`, `api` (TestClient on that session), `user`, `make_user`, `auth_headers`,
+  `zips`, `make_yard`. The compose `db` must be running locally.
+- Ingestion tests script exact feeds with a `StaticAdapter` and drive the fake through time
+  by passing `now=`.
 - Frontend tests use MSW. `src/test/mockBackend.ts` is a small stateful fake of auth + `/me`
   for whole-flow tests; `renderRoute(path)` mounts the real route tree.
 
@@ -111,6 +165,10 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 - Alembic autogenerate only compares tables in our metadata (`include_name` in `env.py`),
   because the PostGIS image puts TIGER geocoder tables on the search_path. Write `DROP TABLE`
   by hand when removing a model. CI runs `alembic check`.
+- SQLAlchemy 2.1 typing is variadic: `Select[int, int]`, `ReturningInsert[int, bool]`.
+  Give `literal_column`/NULL literals an explicit type (`cast(null(), Float)`), or Postgres
+  returns them as text.
+- The `app` logger doesn't propagate to root (Celery's root handler would double every line).
 - Browser testing: system Chromium libs aren't installed in WSL; run Playwright via
   `docker run --rm --network host mcr.microsoft.com/playwright:v1.65.2-noble …`.
 
@@ -118,7 +176,7 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 
 - [x] M1 scaffold: compose, CI, health check, frontend shell
 - [x] M2 auth + users + location
-- [ ] M3 yards + vehicles + FakeYardAdapter + ingestion
+- [x] M3 yards + vehicles + FakeYardAdapter + ingestion
 - [ ] M4 wanted list CRUD
 - [ ] M5 matching + alerts + email
 - [ ] M6 dashboard, map, match feed UI

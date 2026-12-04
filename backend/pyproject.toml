@@ -18,6 +18,7 @@ dependencies = [
     "pyjwt>=2.15.1",
     "email-validator>=2.4.0",
     "shapely>=2.2.0",
+    "pyyaml>=6.0.4",
 ]
 
 [dependency-groups]
@@ -29,6 +30,7 @@ dev = [
     "celery-types>=0.22",
     "httpx2>=2.16.2",
     "types-shapely>=2.2.0.20261122",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 [tool.uv]
@@ -50,6 +52,8 @@ select = [
     "RUF",
 ]
 ignore = ["B008"]  # FastAPI's Depends() in defaults is idiomatic
+# En dashes are deliberate in year ranges ("1968–72"); × in prose.
+allowed-confusables = ["–", "×"]
 
 [tool.ruff.lint.isort]
 # Our migrations folder is named `alembic`, which ruff would otherwise treat as first-party.

@@ -20,6 +20,7 @@ os.environ["ENV"] = "test"
 
 from collections.abc import Callable, Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
+from typing import Any  # noqa: E402
 
 import pytest  # noqa: E402
 from alembic import command  # noqa: E402
@@ -35,8 +36,10 @@ from app.db.geo import make_point  # noqa: E402
 from app.db.session import get_db  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.models.user import User  # noqa: E402
+from app.models.yard import Yard  # noqa: E402
 from app.models.zip_code import ZipCode  # noqa: E402
 from app.services.auth import register_user  # noqa: E402
+from app.services.catalog_loader import load_catalog  # noqa: E402
 
 get_settings.cache_clear()
 
@@ -63,6 +66,9 @@ def engine() -> Iterator[Engine]:
     cfg.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"])
     command.upgrade(cfg, "head")
     eng = create_engine(TEST_DATABASE_URL)
+    # Reference data, committed once like the schema (the loader is idempotent).
+    with Session(eng) as s:
+        load_catalog(s)
     yield eng
     eng.dispose()
 
@@ -145,3 +151,39 @@ def zips(db: Session) -> None:
         ]
     )
     db.flush()
+
+
+YardFactory = Callable[..., Yard]
+
+
+@pytest.fixture
+def make_yard(db: Session) -> YardFactory:
+    """Create a yard at (lat, lng). Defaults to the fake source with a per-yard seed."""
+    counter = iter(range(1, 10_000))
+
+    def _make(
+        lat: float = 38.8536,
+        lng: float = -104.7180,
+        *,
+        name: str | None = None,
+        source_config: dict[str, Any] | None = None,
+        is_active: bool = True,
+    ) -> Yard:
+        n = next(counter)
+        yard = Yard(
+            name=name or f"Test Yard {n}",
+            slug=f"test-yard-{n}",
+            address=f"{n} Test St",
+            city="Colorado Springs",
+            state="CO",
+            postal_code="80915",
+            location=make_point(lat, lng),
+            source_type="fake",
+            source_config=source_config or {"seed": f"test-{n}", "stock_prefix": f"T{n}"},
+            is_active=is_active,
+        )
+        db.add(yard)
+        db.commit()  # real yards are committed before ingestion ever sees them
+        return yard
+
+    return _make

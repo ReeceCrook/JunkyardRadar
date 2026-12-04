@@ -1,5 +1,5 @@
 # Convenience wrappers. Everything here can also be run by hand; see CLAUDE.md.
-.PHONY: up down logs migrate revision test test-backend test-frontend lint typecheck fmt gen-api check
+.PHONY: up down logs migrate revision seed ingest test test-backend test-frontend lint typecheck fmt gen-api check
 
 up:
 	docker compose up --build
@@ -12,6 +12,14 @@ logs:
 
 migrate:
 	docker compose exec backend alembic upgrade head
+
+# Fictional demo yards + a first ingestion (idempotent).
+seed:
+	docker compose exec backend python -m scripts.seed
+
+# Queue an ingestion of every active yard on the Celery worker now.
+ingest:
+	docker compose exec backend python -c "from app.worker.tasks import ingest_all_yards; print('queued', ingest_all_yards.delay().get(timeout=30), 'yards')"
 
 # usage: make revision m="add users table"
 revision:

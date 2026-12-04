@@ -4,6 +4,27 @@
  */
 
 export interface paths {
+  '/api/v1/admin/yards/{slug}/ingest': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Ingest Yard Now
+     * @description Run ingestion for one yard now. `force` applies the feed even if a safety guard
+     *     trips (e.g. the yard really did clear out half its lot).
+     */
+    post: operations['ingest_yard_now'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/auth/login': {
     parameters: {
       query?: never;
@@ -144,6 +165,60 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/yards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Yards
+     * @description Yards within the radius of the user's home, nearest first.
+     */
+    get: operations['list_yards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/yards/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Yard */
+    get: operations['get_yard'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/yards/{slug}/vehicles': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Yard Vehicles */
+    get: operations['list_yard_vehicles'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -165,6 +240,30 @@ export interface components {
        * @constant
        */
       status: 'ok';
+    };
+    /** IngestionResultOut */
+    IngestionResultOut: {
+      /** Error */
+      error: string | null;
+      /** New */
+      new: number;
+      /** Removed */
+      removed: number;
+      /** Run Id */
+      run_id: number | null;
+      /** Seen */
+      seen: number;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: 'succeeded' | 'failed' | 'skipped';
+      /** Unresolved */
+      unresolved: number;
+      /** Warning */
+      warning: string | null;
+      /** Yard Id */
+      yard_id: number;
     };
     /**
      * LocationUpdate
@@ -274,6 +373,105 @@ export interface components {
       /** Error Type */
       type: string;
     };
+    /** YardDetail */
+    YardDetail: {
+      /** Active Vehicle Count */
+      active_vehicle_count: number;
+      /** Address */
+      address: string;
+      /** City */
+      city: string;
+      /** Distance Miles */
+      distance_miles: number | null;
+      /** Id */
+      id: number;
+      /** Last Ingested At */
+      last_ingested_at: string | null;
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Name */
+      name: string;
+      /** Postal Code */
+      postal_code: string;
+      /** Slug */
+      slug: string;
+      /** State */
+      state: string;
+    };
+    /** YardSummary */
+    YardSummary: {
+      /** Active Vehicle Count */
+      active_vehicle_count: number;
+      /** City */
+      city: string;
+      /** Distance Miles */
+      distance_miles: number | null;
+      /** Id */
+      id: number;
+      /** Last Ingested At */
+      last_ingested_at: string | null;
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Name */
+      name: string;
+      /** Slug */
+      slug: string;
+      /** State */
+      state: string;
+    };
+    /** YardVehicleOut */
+    YardVehicleOut: {
+      /** Arrived On */
+      arrived_on: string | null;
+      /** Body Style */
+      body_style: string | null;
+      /** Color */
+      color: string | null;
+      /** External Id */
+      external_id: string;
+      /**
+       * First Seen At
+       * Format: date-time
+       */
+      first_seen_at: string;
+      /** Id */
+      id: number;
+      /** Make */
+      make: string | null;
+      /** Model */
+      model: string | null;
+      /** Photo Url */
+      photo_url: string | null;
+      /** Raw Make */
+      raw_make: string;
+      /** Raw Model */
+      raw_model: string;
+      /** Removed At */
+      removed_at: string | null;
+      /** Row */
+      row: string | null;
+      /** Stall */
+      stall: string | null;
+      /** Vin */
+      vin: string | null;
+      /** Year */
+      year: number;
+    };
+    /** YardVehiclePage */
+    YardVehiclePage: {
+      /** Items */
+      items: components['schemas']['YardVehicleOut'][];
+      /** Limit */
+      limit: number;
+      /** Offset */
+      offset: number;
+      /** Total */
+      total: number;
+    };
   };
   responses: never;
   parameters: never;
@@ -283,6 +481,39 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  ingest_yard_now: {
+    parameters: {
+      query?: {
+        force?: boolean;
+      };
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['IngestionResultOut'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   login: {
     parameters: {
       query?: never;
@@ -541,6 +772,129 @@ export interface operations {
         content: {
           'application/json': components['schemas']['UserResponse'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_yards: {
+    parameters: {
+      query?: {
+        /** @description Defaults to the user's search radius */
+        radius_miles?: number | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['YardSummary'][];
+        };
+      };
+      /** @description The user hasn't set a home location yet */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_yard: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['YardDetail'];
+        };
+      };
+      /** @description No such yard */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_yard_vehicles: {
+    parameters: {
+      query?: {
+        make_id?: number | null;
+        model_id?: number | null;
+        year_min?: number | null;
+        year_max?: number | null;
+        include_removed?: boolean;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['YardVehiclePage'];
+        };
+      };
+      /** @description No such yard */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {
