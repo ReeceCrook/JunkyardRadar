@@ -1,0 +1,75 @@
+"""A user's wanted list: parts, each with the donor vehicles it can come from.
+
+    WantedPart ──< WantedPartCriterion
+    "12-bolt rear end"   platform=GM-A, 1968–1972
+                         make=Chevrolet, model=Chevelle, 1964–1967
+
+A criterion targets either a platform (which spans makes: the GM A-body covers Chevelle,
+GTO, Cutlass and Skylark) or a make with an optional model, always with a year range.
+Body style and engine optionally narrow it. Everything is a catalog ID, never a string,
+so criteria stay valid when catalog spellings change, and the future interchange feature
+can produce criteria of exactly this shape.
+"""
+
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base
+from app.db.mixins import TimestampMixin
+from app.models.catalog import BodyStyle, Engine, Make, Model, Platform
+
+
+class WantedPart(TimestampMixin, Base):
+    __tablename__ = "wanted_parts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text)
+    # Paused parts keep their criteria but don't alert (found one, or on hold).
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+
+    criteria: Mapped[list["WantedPartCriterion"]] = relationship(
+        back_populates="wanted_part",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="WantedPartCriterion.id",
+    )
+
+
+class WantedPartCriterion(Base):
+    __tablename__ = "wanted_part_criteria"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    wanted_part_id: Mapped[int] = mapped_column(
+        ForeignKey("wanted_parts.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    platform_id: Mapped[int | None] = mapped_column(ForeignKey("platforms.id"))
+    make_id: Mapped[int | None] = mapped_column(ForeignKey("makes.id"))
+    model_id: Mapped[int | None] = mapped_column(ForeignKey("models.id"))
+    year_start: Mapped[int] = mapped_column(Integer, nullable=False)
+    year_end: Mapped[int] = mapped_column(Integer, nullable=False)
+    body_style_id: Mapped[int | None] = mapped_column(ForeignKey("body_styles.id"))
+    engine_id: Mapped[int | None] = mapped_column(ForeignKey("engines.id"))
+
+    wanted_part: Mapped[WantedPart] = relationship(back_populates="criteria")
+    platform: Mapped[Platform | None] = relationship()
+    make: Mapped[Make | None] = relationship()
+    model: Mapped[Model | None] = relationship()
+    body_style: Mapped[BodyStyle | None] = relationship()
+    engine: Mapped[Engine | None] = relationship()
+
+    __table_args__ = (
+        CheckConstraint("year_start <= year_end", name="year_order"),
+        # Exactly one way of naming the vehicle: a platform, or a make (+ optional model).
+        CheckConstraint(
+            "(platform_id IS NOT NULL AND make_id IS NULL AND model_id IS NULL)"
+            " OR (platform_id IS NULL AND make_id IS NOT NULL)",
+            name="platform_xor_make",
+        ),
+        # Matching (M5) looks criteria up from a vehicle's make/model and from platforms.
+        Index("ix_wanted_part_criteria_make_model", "make_id", "model_id"),
+        Index("ix_wanted_part_criteria_platform", "platform_id"),
+    )
