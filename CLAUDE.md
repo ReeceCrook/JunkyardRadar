@@ -78,6 +78,20 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 - Tests enforce that every fake-inventory spelling resolves and every fake year is a real
   production year (this caught the nonexistent 1996 Wrangler and US-market 1998 Miata).
 
+## Wanted list
+
+- `WantedPart` has 1–10 `WantedPartCriterion` rows. A criterion is a **platform XOR a make**
+  (optional model), plus a year range, optionally narrowed by body style or engine. A CHECK
+  enforces the XOR. "A-body, Pontiacs only" is written as a Pontiac make criterion.
+- Validation (`services/wanted.py`) uses `CatalogIndex` (whole catalog in memory per request).
+  Model and platform criteria that cover no production years are rejected with the real
+  runs ("built 1967–2002, 2010–2024"). Make-only criteria are always allowed (the catalog
+  doesn't list every model, and make-level matching catches unresolved yard vehicles).
+- API responses include `summary` and `covers` (models matched, clipped to the years). The
+  form's live preview computes the same thing client-side from `/catalog/platforms`.
+- Other users' parts return 404, not 403. PATCH validates before mutating; criteria are
+  replaced wholesale. Hooks for M5 backfill are marked `# M5:` in `services/wanted.py`.
+
 ## Inventory ingestion
 
 ```
@@ -134,8 +148,14 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
   `zips`, `make_yard`. The compose `db` must be running locally.
 - Ingestion tests script exact feeds with a `StaticAdapter` and drive the fake through time
   by passing `now=`.
-- Frontend tests use MSW. `src/test/mockBackend.ts` is a small stateful fake of auth + `/me`
-  for whole-flow tests; `renderRoute(path)` mounts the real route tree.
+- Frontend tests use MSW. `src/test/mockBackend.ts` (auth + `/me`) and `src/test/mockWanted.ts`
+  (catalog + wanted parts) are small stateful fakes for whole-flow tests;
+  `renderRoute(path)` mounts the real route tree.
+- Form controls use `Field`/`SelectField` (`components/form.tsx`), which associate labels by
+  `id`/`htmlFor`. Don't wrap controls in `<label>`: real browsers then fold a select's
+  current option into its accessible name, which jsdom doesn't reproduce.
+- TanStack Query retries only network errors and 5xx (a 4xx never succeeds on retry).
+  `ApiError.status` carries the HTTP status.
 
 ## Conventions
 
@@ -177,7 +197,7 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
 - [x] M1 scaffold: compose, CI, health check, frontend shell
 - [x] M2 auth + users + location
 - [x] M3 yards + vehicles + FakeYardAdapter + ingestion
-- [ ] M4 wanted list CRUD
+- [x] M4 wanted list CRUD
 - [ ] M5 matching + alerts + email
 - [ ] M6 dashboard, map, match feed UI
 - [ ] M7 seed, polish, README screenshots
