@@ -251,3 +251,14 @@ def test_fake_inventory_requires_a_row_section_for_every_make() -> None:
     raw["row_sections"] = [s for s in raw["row_sections"] if s["name"] != "Ford"]
     with pytest.raises(ValidationError, match="no row section"):
         InventoryData.model_validate(raw)
+
+
+def test_production_runs_merge_adjacent_generations_and_show_gaps(db: Session) -> None:
+    from app.services.catalog import CatalogIndex
+
+    idx = CatalogIndex.load(db)
+    assert idx.model_runs(_model(db, "Chevrolet", "Chevelle")) == "1964–1977"  # 3 gens, adjacent
+    assert idx.model_runs(_model(db, "Chevrolet", "Camaro")) == "1967–2002, 2010–2024"  # gap
+    assert idx.model_runs(_model(db, "Chevrolet", "Silverado 1500")) == "1999–present"
+    # Overlapping generations (1988 was both G-body and W-body) merge cleanly.
+    assert idx.model_runs(_model(db, "Oldsmobile", "Cutlass Supreme")) == "1966–1997"
