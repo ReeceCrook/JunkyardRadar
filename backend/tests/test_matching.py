@@ -239,9 +239,7 @@ def test_adding_a_part_matches_current_inventory_at_once(
     assert world.alerts(user) == ["A"]  # no sweep needed
 
 
-def test_editing_a_part_rematches_and_drops_unsent_reasons(
-    db: Session, world: World, owner: Owner
-) -> None:
+def test_editing_a_part_rematches_it(db: Session, world: World, owner: Owner) -> None:
     user = owner()
     world.arrive(car("C70", 1970), car("C72", 1972))
     part = world.want(user, world.chevelle(1970, 1970))
@@ -249,7 +247,7 @@ def test_editing_a_part_rematches_and_drops_unsent_reasons(
     assert world.alerts(user) == ["C72"]
 
 
-def test_editing_a_part_keeps_reasons_already_emailed(
+def test_editing_a_part_drops_emailed_reasons_without_emailing_again(
     db: Session, world: World, owner: Owner
 ) -> None:
     user = owner()
@@ -257,7 +255,24 @@ def test_editing_a_part_keeps_reasons_already_emailed(
     part = world.want(user, world.chevelle(1970, 1970))
     db.execute(update(Notification).values(email_claimed_at=NOW, emailed_at=NOW))
     world.edit(user, part, criteria=[world.chevelle(1972, 1972)])
-    assert world.alerts(user) == ["C70", "C72"]
+    assert world.alerts(user) == ["C72"]
+    world.edit(user, part, criteria=[world.chevelle(1970, 1970)])
+    assert world.alerts(user) == ["C70"]
+    unsent = select(YardVehicle.external_id).join(
+        Notification, Notification.yard_vehicle_id == YardVehicle.id
+    )
+    assert db.scalars(unsent.where(Notification.emailed_at.is_(None))).all() == ["C72"]
+
+
+def test_editing_a_part_keeps_the_history_of_departed_cars(
+    db: Session, world: World, owner: Owner
+) -> None:
+    user = owner()
+    world.arrive(car("GONE", 1970), car("HERE", 1972))
+    part = world.want(user, world.chevelle(1970, 1972))
+    world.arrive(car("HERE", 1972))
+    world.edit(user, part, criteria=[world.chevelle(1971, 1972)])
+    assert world.alerts(user) == ["GONE", "HERE"]
 
 
 def test_resuming_a_paused_part_catches_up(db: Session, world: World, owner: Owner) -> None:
