@@ -1,6 +1,6 @@
 # The shared part library: which vehicles carry the same part. Loaded on every backend start.
 #
-# IT IS EMPTY ON PURPOSE. A wrong entry sends someone to a yard for a part that doesn't fit,
+# KEEP IT SMALL AND CHECKED. A wrong entry sends someone to a yard for a part that doesn't fit,
 # so nothing goes in from memory, from a guess, or because two trucks look alike.
 # docs/interchange-data.md covers which sources may be used and why.
 #
@@ -27,4 +27,225 @@
 #         source_kind: factory_book
 #         source: "Dodge truck parts catalog, 19XX-XX, group 3, page X"
 #         check: 5-lug or 8-lug, and which side of the axle
-parts: []
+parts:
+  # Read by eye from the scanned pages on 2026-12-31. The book covers 1973 only, so other years
+  # aren't claimed. Its car lines map to models on page INF-7. The book calls these drive shafts.
+  - slug: mopar-axle-shaft-2404442
+    name: "Rear axle shaft, 1973 A-body, 7 1/4 in. axle, 9 in. brakes"
+    part_number: "2404442"
+    fitments:
+      - make: Plymouth
+        model: Valiant
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear and 9 in. brakes. The shaft differs with 10 in. brakes or an 8 1/4 in. axle."
+      - make: Plymouth
+        model: Duster
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear and 9 in. brakes. The shaft differs with 10 in. brakes or an 8 1/4 in. axle."
+      - make: Dodge
+        model: Dart
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear and 9 in. brakes. The shaft differs with 10 in. brakes or an 8 1/4 in. axle."
+  - slug: mopar-axle-shaft-3507883
+    name: "Rear axle shaft, 1973 A-body, 7 1/4 in. axle, 10 in. brakes"
+    part_number: "3507883"
+    fitments:
+      - make: Plymouth
+        model: Valiant
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear and 10 in. brakes. The shaft differs with 9 in. brakes or an 8 1/4 in. axle."
+      - make: Plymouth
+        model: Duster
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear and 10 in. brakes. The shaft differs with 9 in. brakes or an 8 1/4 in. axle."
+      - make: Dodge
+        model: Dart
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear and 10 in. brakes. The shaft differs with 9 in. brakes or an 8 1/4 in. axle."
+  - slug: mopar-axle-shaft-3723100
+    name: "Rear axle shaft, 1973 A-body, 8 1/4 in. axle"
+    part_number: "3723100"
+    fitments:
+      - make: Plymouth
+        model: Valiant
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear. The shaft differs with a 7 1/4 in. axle."
+      - make: Plymouth
+        model: Duster
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear. The shaft differs with a 7 1/4 in. axle."
+      - make: Dodge
+        model: Dart
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear. The shaft differs with a 7 1/4 in. axle."
+  - slug: mopar-axle-shaft-3432780
+    name: "Rear axle shaft, 1973 E-body, 8 3/4 in. axle"
+    part_number: "3432780"
+    fitments:
+      - make: Plymouth
+        model: Barracuda
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Listed without studs."
+      - make: Dodge
+        model: Challenger
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Listed without studs."
+  - slug: mopar-axle-shaft-3432830
+    name: "Rear axle shaft, 1973 B-body, 8 3/4 in. axle"
+    part_number: "3432830"
+    fitments:
+      - make: Plymouth
+        model: Satellite
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, and not a station wagon."
+      - make: Plymouth
+        model: Road Runner
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, and not a station wagon."
+      - make: Dodge
+        model: Coronet
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, and not a station wagon."
+      - make: Dodge
+        model: Charger
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, and not a station wagon."
+  - slug: mopar-axle-shaft-2931864
+    name: "Rear axle shaft, 1973 B-body, 8 1/4 in. axle"
+    part_number: "2931864"
+    fitments:
+      - make: Plymouth
+        model: Satellite
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, and not a station wagon."
+      - make: Plymouth
+        model: Road Runner
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, and not a station wagon."
+      - make: Dodge
+        model: Coronet
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, and not a station wagon."
+      - make: Dodge
+        model: Charger
+        years: [1973, 1973]
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, and not a station wagon."
+  - slug: mopar-axle-shaft-3432786
+    name: "Rear axle shaft, 1973 B-body wagon, 8 3/4 in. axle"
+    part_number: "3432786"
+    notes: "The book also lists it for 1973 full-size Plymouth, Dodge and Chrysler cars, which aren't in the catalog yet."
+    fitments:
+      - make: Plymouth
+        model: Satellite
+        years: [1973, 1973]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Station wagons only."
+      - make: Dodge
+        model: Coronet
+        years: [1973, 1973]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Station wagons only."
+  - slug: mopar-axle-shaft-3507172
+    name: "Rear axle shaft, 1973 B-body wagon, 8 1/4 in. axle"
+    part_number: "3507172"
+    notes: "The book also lists it for 1973 full-size Plymouth, Dodge and Chrysler cars, which aren't in the catalog yet."
+    fitments:
+      - make: Plymouth
+        model: Satellite
+        years: [1973, 1973]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear. Station wagons only."
+      - make: Dodge
+        model: Coronet
+        years: [1973, 1973]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear. Station wagons only."
+  - slug: mopar-axle-shaft-3507686
+    name: "Rear axle shaft, 1973 B-body wagon, 9 1/4 in. axle"
+    part_number: "3507686"
+    fitments:
+      - make: Plymouth
+        model: Satellite
+        years: [1973, 1973]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear. Station wagons only."
+      - make: Dodge
+        model: Coronet
+        years: [1973, 1973]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear. Station wagons only."

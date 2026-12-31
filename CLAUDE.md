@@ -98,8 +98,10 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 - An `InterchangePart` has `PartFitment` rows: a model and years that carry the part. A wanted part
   can link to one (`interchange_part_id`) with or without criteria of its own. Matching reads the
   fitments live (`_record_matches` unions both), so a correction reaches everyone linked.
-- **Never add a fitment from memory or a guess.** `data/interchange.yaml` is empty on purpose;
-  `docs/interchange-data.md` says which sources are allowed (not Hollander, not retailers).
+- **Never add a fitment from memory or a guess.** `data/interchange.yaml` holds only entries checked
+  by eye against the page they cite. `tools/parts_books/` drafts them from scans; never load its
+  output unchecked. `docs/interchange-data.md` says which sources are allowed (not Hollander, not
+  retailers).
 - Every fitment has a `source` and a `source_kind`. Confidence is derived from the kind
   (`services.interchange.CONFIDENCE`), never entered.
 - `check_note` holds what year, make and model can't settle (ratio, lug count, drive, engine). It's
@@ -276,7 +278,7 @@ Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 - [x] M5 matching + alerts + email
 - [x] M6 dashboard, map, match feed UI
 - [x] M7 seed, polish, README screenshots
-- [ ] M8 part interchange: built, but the shared library needs real, sourced data
+- [ ] M8 part interchange: built, but the shared library has only nine sourced parts so far
 
 ## Decisions (agreed 2026-11-29)
 

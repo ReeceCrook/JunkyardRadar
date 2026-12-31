@@ -2,9 +2,9 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) is empty. No source was found that is free
-to use, covers classic vehicles, and could be checked well enough to put our name to. The rest
-of this page is what was looked at, and how to fill the library properly.
+The shared library (`backend/data/interchange.yaml`) has nine 1973 Mopar axle shafts, read by eye
+from the maker's parts book. No single free source covers classic vehicles broadly. The rest of
+this page is what was looked at, and how to fill the library properly.
 
 ## Usable
 
@@ -16,13 +16,13 @@ of this page is what was looked at, and how to fill the library properly.
 
 ### Factory parts books online
 
-Found 2026-12-31 from the sites' listings. **None has been opened or tested yet.** No page read
+Found 2026-12-31 from the sites' listings. **Only the first two rows have been opened.** No page read
 stated that the maker gave permission, so take facts from them and don't copy or host pages.
 
 | Makes | Years | Where |
 |---|---|---|
 | Chrysler, Dodge, Plymouth | 1955–1974, a book per year or two | [MyMopar](https://mymopar.com/parts-manuals/) |
-| Mopar **parts interchange manual** | 1950–1965 | MyMopar |
+| "Mopar parts interchange manual" | 1950–1965 | MyMopar. **Don't use:** see below |
 | Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
 | Rambler | 1960–1965 | MyMopar |
 | Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/) |
@@ -30,6 +30,22 @@ stated that the maker gave permission, so take facts from them and don't copy or
 | Pontiac | 1961–1962 | same |
 | Ford cars | 1965–1972 | [ford-torino.de](https://www.ford-torino.de/en/master-parts-catalog/) |
 | Ford light trucks | 1980–1989, titled "OCR" | [Internet Archive](https://archive.org/details/fordmpcmasterpartscatalogfps8472atext1980through1989lighttruckmarch1994ocr3490pages) |
+
+**The interchange manual isn't Chrysler's.** Its abbreviations cover Ford, GM and Studebaker too, and
+it has its own interchange numbers, so it looks like a commercial interchange. The scan doesn't
+name the publisher. We don't copy from those.
+
+**The 1973 book reads well by machine.** It's a clean 1,276-page scan with a column for each car
+line, and page INF-7 says which models each line covers. `tools/parts_books/read_1973_mopar.py`
+was compared by eye on four pages (about 150 rows):
+
+- The car-line marks were right on every row. Two part numbers had a wrong digit (neither is in the
+  book's own number index, so checking against it catches them), and a few rows were missed.
+- On the mechanical half of the book it found about 2,800 part numbers, also in the book's own
+  number index, that are marked for more than one car line. Many are small parts nobody hunts for.
+- It doesn't read the conditions beside each number ("w/8 3/4 gear", "except station wagon"). They
+  decide whether the part fits, so each entry still has to be checked against the page.
+- One book covers one year. A part gains other years only when their books list the same number.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

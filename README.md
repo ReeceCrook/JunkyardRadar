@@ -42,7 +42,7 @@ with a year range and, optionally, a body style or engine.
 **Part library.** Record which vehicles carry the same part, and link it to your wanted list to
 watch for all of them. Every entry names its source, and each match says who claims it fits and
 what to check. You can share a part, and other users then confirm or dispute each vehicle; a
-shared claim counts as unconfirmed until two others agree. The library ships with one invented sample and no real fitments: see
+shared claim counts as unconfirmed until two others agree. The library ships with nine axle shafts from a 1973 factory book, plus an invented sample in the demo: see
 [where the data can come from](docs/interchange-data.md).
 
 **Matches.** Every car in range that could supply a part, with its yard, row and stock number.
