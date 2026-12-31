@@ -538,8 +538,11 @@ makes:
           - { years: [1971, 1974], platform: MOPAR-B }
           - { years: [1975, 1978], platform: MOPAR-B }
           - { years: [2006, 2023], platform: MOPAR-LX }
+      # The name skipped 1960-64. Royal, Custom Royal and Sierra: en.wikipedia.org and the 1959
+      # parts book, checked 2026-12-31. The Sierra was the wagon series.
       - name: Coronet
         generations:
+          - { years: [1949, 1959] }
           - { years: [1965, 1976], platform: MOPAR-B }
       - name: Polara
         generations:
@@ -554,6 +557,16 @@ makes:
           - { years: [1969, 1973] }
           - { years: [1974, 1978] }
           - { years: [1990, 1992] }
+      - name: Royal
+        generations:
+          - { years: [1954, 1959] }
+      - name: Custom Royal
+        generations:
+          - { years: [1955, 1959] }
+      - name: Sierra
+        aliases: [CUSTOM SIERRA]
+        generations:
+          - { years: [1957, 1959] }
       - name: Super Bee
         aliases: [SUPERBEE]
         generations:
@@ -730,6 +743,11 @@ makes:
           - { years: [1954, 1961] }
           - { years: [1962, 1964] }
           - { years: [1965, 1970], platform: MOPAR-B }
+      # A wagon series of its own in 1956-61 (en.wikipedia.org, checked 2026-12-31).
+      - name: Suburban
+        aliases: [CUSTOM SUBURBAN, DELUXE SUBURBAN, SPORT SUBURBAN]
+        generations:
+          - { years: [1956, 1961] }
       # 1954-64 (en.wikipedia.org, checked 2026-12-31; 1961-64 also in the parts books).
       - name: Savoy
         generations:
