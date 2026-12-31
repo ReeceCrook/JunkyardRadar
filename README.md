@@ -39,6 +39,11 @@ with a year range and, optionally, a body style or engine.
 
 ![Wanted list with platform and model criteria](docs/screenshots/wanted-list.png)
 
+**Part library.** Record which vehicles carry the same part, and link it to your wanted list to
+watch for all of them. Every entry names its source, and each match says who claims it fits and
+what to check. The library ships with one invented sample and no real fitments: see
+[where the data can come from](docs/interchange-data.md).
+
 **Matches.** Every car in range that could supply a part, with its yard, row and stock number.
 Filter by part or yard.
 
