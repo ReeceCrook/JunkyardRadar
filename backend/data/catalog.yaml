@@ -882,8 +882,37 @@ makes:
           - { years: [2002, 2012] }
 
   - name: AMC
-    aliases: [AMERICAN MOTORS]
+    aliases: [AMERICAN MOTORS, RAMBLER]
     models:
+      # Rambler was American Motors' own brand. 1960-65 names from its factory parts book; the wider
+      # years from en.wikipedia.org, checked 2026-12-31. The Rebel name was also a 1966 Classic trim.
+      - name: Rambler American
+        aliases: [AMERICAN]
+        generations:
+          - { years: [1958, 1960] }
+          - { years: [1961, 1963] }
+          - { years: [1964, 1969] }
+      - name: Rambler Six
+        aliases: ["6", SIX, "RAMBLER 6"]
+        generations:
+          - { years: [1956, 1960] }
+      - name: Rebel
+        aliases: [RAMBLER REBEL]
+        generations:
+          - { years: [1957, 1960] }
+          - { years: [1967, 1970] }
+      - name: Rambler Classic
+        aliases: [CLASSIC]
+        generations:
+          - { years: [1961, 1966] }
+      - name: Ambassador
+        aliases: [RAMBLER AMBASSADOR]
+        generations:
+          - { years: [1958, 1974] }
+      - name: Marlin
+        aliases: [RAMBLER MARLIN]
+        generations:
+          - { years: [1965, 1967] }
       - name: Javelin
         generations:
           - { years: [1968, 1974] }
