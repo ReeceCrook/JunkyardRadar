@@ -88,6 +88,10 @@ class YardVehicle(Base):
         ForeignKey("ingestion_runs.id", ondelete="SET NULL")
     )
 
+    # NULL = not yet compared with wanted lists. This marker, not the ingestion result, is
+    # what drives matching, so a crash after ingestion commits can't lose alerts.
+    matched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     yard: Mapped[Yard] = relationship()
     make: Mapped[Make | None] = relationship()
     model: Mapped[Model | None] = relationship()
@@ -113,6 +117,11 @@ class YardVehicle(Base):
         ),
         Index("ix_yard_vehicles_active_yard", "yard_id", postgresql_where="removed_at IS NULL"),
         Index("ix_yard_vehicles_vin", "vin"),
+        Index(
+            "ix_yard_vehicles_unmatched",
+            "id",
+            postgresql_where="matched_at IS NULL AND removed_at IS NULL",
+        ),
     )
 
 

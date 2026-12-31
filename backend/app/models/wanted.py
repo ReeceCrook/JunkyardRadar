@@ -11,7 +11,18 @@ so criteria stay valid when catalog spellings change, and the future interchange
 can produce criteria of exactly this shape.
 """
 
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text
+from datetime import datetime
+
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -30,12 +41,19 @@ class WantedPart(TimestampMixin, Base):
     notes: Mapped[str | None] = mapped_column(Text)
     # Paused parts keep their criteria but don't alert (found one, or on hold).
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+    # NULL = needs matching against current inventory. Reset (always with a SQL UPDATE, see
+    # services.matching) when the criteria, `is_active` or the owner's location change.
+    matched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     criteria: Mapped[list["WantedPartCriterion"]] = relationship(
         back_populates="wanted_part",
         cascade="all, delete-orphan",
         passive_deletes=True,
         order_by="WantedPartCriterion.id",
+    )
+
+    __table_args__ = (
+        Index("ix_wanted_parts_unmatched", "id", postgresql_where="matched_at IS NULL"),
     )
 
 
