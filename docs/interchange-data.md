@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1256 parts for 1961–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1288 parts for 1960–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -173,6 +173,16 @@ were checked by eye again.
 - This book has no Dodge column, so no 1961 Dodge is claimed, even where the 1962 book suggests one.
 - The scan has no text page for the front sway bar, so 1961 sway bars are missing.
 - The catalog gained DeSoto, the Chrysler Windsor and the Chrysler Saratoga.
+
+**The thirteenth batch** (2026-12-31) is the 1960 car book. It's laid out differently: one part number
+per row, with a "60" under each make. The program confirmed the makes for 99 of the 104 numbers; the other
+five were checked by eye again.
+
+- Codes such as PC1 or PD4 narrow a make to one series. A row without codes means every car of that make.
+- "PC3-300" is the 300-F. It's listed with the New Yorker (PC3) rows, except where the book gives the 300
+  its own row or where the front brake plates suggest it differs.
+- Where two rows disagree about a Dodge, only the narrower claim is entered.
+- The Valiant isn't in this book, so there's no 1960 Valiant yet.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

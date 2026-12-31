@@ -564,11 +564,16 @@ makes:
           - { years: [2008, 2023], platform: MOPAR-LC }
       # Full-size 1960-61 and mid-size 1962 Darts aren't A-bodies (1961 and 1962 model charts).
       - name: Dart
+        aliases: [DART SENECA, DART PIONEER, DART PHOENIX]
         generations:
           - { years: [1960, 1961] }
           - { years: [1962, 1962] }
           - { years: [1963, 1976], platform: MOPAR-A }
           - { years: [2013, 2016] }
+      # 1960 only (1960 and 1961 parts books' model charts).
+      - name: Matador
+        generations:
+          - { years: [1960, 1960] }
       # The Valiant-based compact; 1955-59 "Lancer" was only a hardtop trim name. 1961-62 model
       # charts in the parts books; 1985-89 from en.wikipedia.org, checked 2026-12-31.
       - name: Lancer
