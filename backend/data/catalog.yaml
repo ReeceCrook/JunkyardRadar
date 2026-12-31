@@ -743,12 +743,15 @@ makes:
           - { years: [1954, 1961] }
           - { years: [1962, 1964] }
           - { years: [1965, 1970], platform: MOPAR-B }
-      # A wagon series of its own in 1956-61 (en.wikipedia.org, checked 2026-12-31).
+      # Plaza 1954-58 and Suburban as a wagon series of its own 1956-61 (en.wikipedia.org, checked 2026-12-31).
       - name: Suburban
         aliases: [CUSTOM SUBURBAN, DELUXE SUBURBAN, SPORT SUBURBAN]
         generations:
           - { years: [1956, 1961] }
       # 1954-64 (en.wikipedia.org, checked 2026-12-31; 1961-64 also in the parts books).
+      - name: Plaza
+        generations:
+          - { years: [1954, 1958] }
       - name: Savoy
         generations:
           - { years: [1954, 1961] }

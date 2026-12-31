@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1376 parts for 1959–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1527 parts for 1955–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -191,6 +191,16 @@ makes for 101 of the 132 numbers; the other 31 were checked by eye again and all
   separate in the catalog. This batch also gives the Suburban its 1960 and 1961 parts.
 - "MC3-300" is the 300-E. The Adventurer takes the Fireflite (MS3) rows unless the book names it.
 - Rear springs for cars with the optional air suspension are left out.
+
+**The fifteenth batch** (2026-12-31) is the 1955–58 car book: one part number per row, with years such as
+"57-58" under each make. The program confirmed the makes and years for 172 of the 204 numbers; it couldn't
+read the other 32, which were checked by eye again. The model codes in every row were compared too.
+
+- Model codes run from P26 to LY1; the book's own model chart gives the cars behind them.
+- Left out: leaf, coil and torsion springs (split by body, side and serial number, so too easy to get
+  wrong), the Crown Imperial limousine, and rows whose text and columns disagree.
+- The Plymouth Plaza (1954–58) was added to the catalog.
+- A part that changed mid-year says "Early car" or "Later car" and names the other number.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
