@@ -2,8 +2,8 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 136 parts for 1972–74 Chrysler Corp. cars,
-read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
+The shared library (`backend/data/interchange.yaml`) has 788 parts for 1967–74 Chrysler Corp. cars
+and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
 ## Usable
@@ -16,7 +16,7 @@ this page is what was looked at, and how to fill the library properly.
 
 ### Factory parts books online
 
-Found 2026-12-31 from the sites' listings. **Only the first two rows have been opened.** No page read
+Found 2026-12-31 from the sites' listings. **Only the MyMopar car, interchange and 1978–81 truck books have been opened.** No page read
 stated that the maker gave permission, so take facts from them and don't copy or host pages.
 
 | Makes | Years | Where |
@@ -25,7 +25,7 @@ stated that the maker gave permission, so take facts from them and don't copy or
 | "Mopar parts interchange manual" | 1950–1965 | MyMopar. **Don't use:** see below |
 | Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
 | Rambler | 1960–1965 | MyMopar |
-| Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/) |
+| Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/). Its page says only paying members ($35 a year) can open the book |
 | Buick | 1940–1972 | same |
 | Pontiac | 1961–1962 | same |
 | Ford cars | 1965–1972 | [ford-torino.de](https://www.ford-torino.de/en/master-parts-catalog/) |
@@ -60,6 +60,59 @@ A part that shows only 1973 had no match on those pages, or one that wasn't clea
   chart or the rear spring page shows it came with that engine, so some models are missing.
 - Left out as unclear: 1974 strut 3402863 (overwritten by hand), 1974 carrier 3723072 (listed for
   cars whose housing isn't), and some 1972 carriers marked "P2, D2".
+
+**The second batch** (2026-12-31) is the 1978–81 Dodge light truck book: 114 new parts, and trucks
+added to two car axle shafts. The scan is clean and already has a text layer.
+
+- Its pages use codes. D1 and W1 are the half-tons, D2 and W2 the three-quarter-tons, B the vans and
+  A the Ramcharger and Trail Duster (AD two-wheel drive, AW four). Pages INF-5 to INF-8 say which
+  models existed each year. A row without a year covers 1978–81.
+- Each number was read by eye, then looked for in two machine readings. Four that neither found were
+  enlarged and read again.
+- Left out: rows for one model only, one-ton pickups and motor homes, 4013913 (probably a misprint), and
+  4116514 and the NP435 gearboxes, whose years aren't clear.
+
+**The third batch** (2026-12-31) is the 1970–71 car book: years added to the 31 parts already in the
+library, and 264 new parts. The new numbers were then looked for in the 1972 to 1974 books,
+which gave 89 of them later years as well.
+
+- Every claim was read by eye. A separate program then measured which car columns are marked
+  beside each number. It agreed on 297 of the 326 rows it was given; three it misread and 26 it
+  couldn't isolate were checked by eye again. It doesn't cover the two axle ratio charts, which
+  name car lines in words and were read twice instead.
+- A row with no year covers both 1970 and 1971 (page INF-4). A digit after a line's letter is the
+  engine: R1 is a six, R2 a V8.
+- The book never says what its three Chrysler columns are. The second is the 300 (its Hurst wheel is
+  marked there). The first was taken as Newport and the third as New Yorker. Only entries marked
+  for some of the three depend on that.
+- The book marks car lines, not models. For an engine or body only some models had, the others were
+  left out. That only ever makes a claim narrower than the book's.
+- Left out: rows for one model only (so most Fury and all Imperial-only parts), export gearboxes,
+  housing 3507246, whose years clash with its replacement, and C-body rear springs.
+
+**The fourth batch** (2026-12-31) is the 1969 car book, plus the 1970–72 heavy-duty springs the
+third batch had skipped. It works the same way, with these differences:
+
+- The program agreed on 172 of the 181 rows it was given. Seven differed: six because it merged
+  Canadian or export rows (left out here) or a car line with no such engine, one a misread. Two it
+  couldn't isolate. All nine were checked by eye again. The two axle ratio charts were read twice.
+  The spring rows added late (1969 heavy-duty convertible and 1970–72) were checked by eye only.
+- The Barracuda was still an A-body in 1969, and has its own column.
+- The axle pages warn that some early 1969 cars have 1968 axles. The affected parts say so.
+
+**The fifth batch** (2026-12-31) is the 1968 car book. This one prints the number under the name of
+each group of cars instead of marking columns, so its layout is easier to read.
+
+- Every number was read by eye, then a program found each one on its page and checked which column
+  it's printed in. All but 12 of the 216 rows were confirmed; those 12 (mostly a symbol printed against
+  the number, or a second copy missed) were checked by eye again.
+- Shaft 2585551 is also printed for B-bodies, next to a different B-body shaft with the same axle.
+  Only the C-body claim was kept.
+- Numbers first met in the 1968 and 1969 books were then searched for in the 1969 to 1972 books.
+
+**The sixth batch** (2026-12-31) is the 1967 car book, in the same layout as 1968. The program
+confirmed the printed column for 185 of the 189 rows; the other four were checked by eye again.
+Left out: the A-745 gearbox for 1967 A-body sixes, because the book's wording may mean export only.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
