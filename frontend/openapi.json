@@ -479,6 +479,157 @@
         "title": "MakeOut",
         "type": "object"
       },
+      "MatchOut": {
+        "description": "A car that suits one or more of the user's active wanted parts.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/MatchedPart"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "vehicle": {
+            "$ref": "#/components/schemas/YardVehicleOut"
+          },
+          "yard": {
+            "$ref": "#/components/schemas/MatchYard"
+          }
+        },
+        "required": [
+          "id",
+          "vehicle",
+          "yard",
+          "parts"
+        ],
+        "title": "MatchOut",
+        "type": "object"
+      },
+      "MatchPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MatchOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "MatchPage",
+        "type": "object"
+      },
+      "MatchSummary": {
+        "description": "Cars in yards now that suit the user's active parts.",
+        "properties": {
+          "by_yard": {
+            "items": {
+              "$ref": "#/components/schemas/YardMatches"
+            },
+            "title": "By Yard",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "by_yard"
+        ],
+        "title": "MatchSummary",
+        "type": "object"
+      },
+      "MatchYard": {
+        "properties": {
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "distance_miles": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Miles"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "city",
+          "state",
+          "distance_miles"
+        ],
+        "title": "MatchYard",
+        "type": "object"
+      },
+      "MatchedPart": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "unconfirmed": {
+            "title": "Unconfirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unconfirmed"
+        ],
+        "title": "MatchedPart",
+        "type": "object"
+      },
       "ModelOut": {
         "properties": {
           "id": {
@@ -1157,6 +1308,24 @@
           "postal_code"
         ],
         "title": "YardDetail",
+        "type": "object"
+      },
+      "YardMatches": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "yard_id": {
+            "title": "Yard Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "yard_id",
+          "count"
+        ],
+        "title": "YardMatches",
         "type": "object"
       },
       "YardSummary": {
@@ -1903,6 +2072,140 @@
         "summary": "Readiness",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/matches": {
+      "get": {
+        "description": "Cars that suit the user's active wanted parts, newest arrivals first.",
+        "operationId": "list_matches",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "wanted_part_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wanted Part Id"
+            }
+          },
+          {
+            "description": "Yard slug",
+            "in": "query",
+            "name": "yard",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Yard slug",
+              "title": "Yard"
+            }
+          },
+          {
+            "description": "Also list cars that have left the yard",
+            "in": "query",
+            "name": "include_departed",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Also list cars that have left the yard",
+              "title": "Include Departed",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Matches",
+        "tags": [
+          "matches"
+        ]
+      }
+    },
+    "/api/v1/matches/summary": {
+      "get": {
+        "operationId": "get_match_summary",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Match Summary",
+        "tags": [
+          "matches"
         ]
       }
     },
