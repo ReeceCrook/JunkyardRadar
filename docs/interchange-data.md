@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 250 parts for 1972–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 514 parts for 1970–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -71,6 +71,24 @@ added to two car axle shafts. The scan is clean and already has a text layer.
   enlarged and read again.
 - Left out: rows for one model only, one-ton pickups and motor homes, 4013913 (probably a misprint), and
   4116514 and the NP435 gearboxes, whose years aren't clear.
+
+**The third batch** (2026-12-31) is the 1970–71 car book: years added to the 31 parts already in the
+library, and 264 new parts. The new numbers were then looked for in the 1972 to 1974 books,
+which gave 89 of them later years as well.
+
+- Every claim was read by eye. A separate program then measured which car columns are marked
+  beside each number. It agreed on 297 of the 326 rows it was given; three it misread and 26 it
+  couldn't isolate were checked by eye again. It doesn't cover the two axle ratio charts, which
+  name car lines in words and were read twice instead.
+- A row with no year covers both 1970 and 1971 (page INF-4). A digit after a line's letter is the
+  engine: R1 is a six, R2 a V8.
+- The book never says what its three Chrysler columns are. The second is the 300 (its Hurst wheel is
+  marked there). The first was taken as Newport and the third as New Yorker. Only entries marked
+  for some of the three depend on that.
+- The book marks car lines, not models. For an engine or body only some models had, the others were
+  left out. That only ever makes a claim narrower than the book's.
+- Left out: rows for one model only (so most Fury and all Imperial-only parts), export gearboxes,
+  housing 3507246, whose years clash with its replacement, and C-body rear springs.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

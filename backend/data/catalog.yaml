@@ -697,6 +697,12 @@ makes:
       - name: GTX
         generations:
           - { years: [1967, 1971], platform: MOPAR-B }
+      # 1954-70 (en.wikipedia.org, checked 2026-12-31). The name before 1954 was a Cranbrook body style.
+      - name: Belvedere
+        generations:
+          - { years: [1954, 1961] }
+          - { years: [1962, 1964] }
+          - { years: [1965, 1970], platform: MOPAR-B }
       - name: Satellite
         generations:
           - { years: [1965, 1974], platform: MOPAR-B }
@@ -727,7 +733,9 @@ makes:
     models:
       - name: "300"
         aliases: [300C, 300 C, 300S]
+        # Letter cars 1955-65 and the plain 300 for 1962-71 (en.wikipedia.org, checked 2026-12-31).
         generations:
+          - { years: [1955, 1971] }
           - { years: [2005, 2023], platform: MOPAR-LX }
       - name: Town & Country
         aliases: [TOWN AND COUNTRY, TOWN COUNTRY]
