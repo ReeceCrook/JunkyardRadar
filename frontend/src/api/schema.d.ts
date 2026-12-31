@@ -301,7 +301,7 @@ export interface paths {
     };
     /**
      * List Matches
-     * @description Cars that suit the user's active wanted parts, newest arrivals first.
+     * @description Cars that suit the user's active wanted parts, newest arrivals first by default.
      */
     get: operations['list_matches'];
     put?: never;
@@ -827,6 +827,11 @@ export interface components {
     MatchSummary: {
       /** By Yard */
       by_yard: components['schemas']['YardMatches'][];
+      /**
+       * Several
+       * @description Cars that could supply more than one part
+       */
+      several: number;
       /** Total */
       total: number;
       /** Unseen */
@@ -1847,6 +1852,8 @@ export interface operations {
         yard?: string | null;
         /** @description Also list cars that have left the yard */
         include_departed?: boolean;
+        /** @description Only cars that could supply several wanted parts, most parts first */
+        several?: boolean;
         limit?: number;
         offset?: number;
       };

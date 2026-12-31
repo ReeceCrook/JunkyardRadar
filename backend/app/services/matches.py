@@ -3,7 +3,18 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from sqlalchemy import ColumnElement, Date, Float, and_, cast, func, null, select, update
+from sqlalchemy import (
+    ColumnElement,
+    Date,
+    Float,
+    ScalarSelect,
+    and_,
+    cast,
+    func,
+    null,
+    select,
+    update,
+)
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models.interchange import PartFitment
@@ -18,6 +29,8 @@ class MatchFilters:
     wanted_part_id: int | None = None
     yard_slug: str | None = None
     include_departed: bool = False
+    several: bool = False
+    """Only cars that could supply more than one part, the most useful first."""
 
 
 @dataclass(frozen=True)
@@ -31,6 +44,19 @@ class YardMatchCount:
     yard_id: int
     count: int
     unseen: int
+    several: int
+
+
+def _part_count() -> ScalarSelect[int]:
+    """How many active wanted parts the car could supply."""
+    return (
+        select(func.count())
+        .select_from(NotificationMatch)
+        .join(WantedPart, WantedPart.id == NotificationMatch.wanted_part_id)
+        .where(NotificationMatch.notification_id == Notification.id, WantedPart.is_active)
+        .correlate(Notification)
+        .scalar_subquery()
+    )
 
 
 def _conditions(user: User, filters: MatchFilters) -> list[ColumnElement[bool]]:
@@ -45,6 +71,8 @@ def _conditions(user: User, filters: MatchFilters) -> list[ColumnElement[bool]]:
     ]
     if filters.yard_slug is not None:
         conds.append(Yard.slug == filters.yard_slug)
+    if filters.several:
+        conds.append(_part_count() > 1)
     if not filters.include_departed:
         conds.append(YardVehicle.removed_at.is_(None))
     return conds
@@ -53,7 +81,7 @@ def _conditions(user: User, filters: MatchFilters) -> list[ColumnElement[bool]]:
 def list_matches(
     db: Session, user: User, filters: MatchFilters, *, limit: int, offset: int
 ) -> tuple[list[MatchWithDistance], int]:
-    """Newest arrivals first, with the total for paging."""
+    """Newest arrivals first (or see `several`), with the total for paging."""
     conds = _conditions(user, filters)
     total = db.scalar(
         select(func.count())
@@ -86,7 +114,12 @@ def list_matches(
                 joinedload(NotificationMatch.fitment).joinedload(PartFitment.interchange_part),
             ),
         )
-        .order_by(arrived.desc(), YardVehicle.first_seen_at.desc(), Notification.id.desc())
+        .order_by(
+            *([_part_count().desc()] if filters.several else []),
+            arrived.desc(),
+            YardVehicle.first_seen_at.desc(),
+            Notification.id.desc(),
+        )
         .limit(limit)
         .offset(offset)
         # Matching writes these rows with bulk SQL, so don't trust what the session holds.
@@ -98,7 +131,12 @@ def list_matches(
 def count_by_yard(db: Session, user: User) -> list[YardMatchCount]:
     """How many matching cars are in each yard right now. Yards without any are left out."""
     rows = db.execute(
-        select(Yard.id, func.count(), func.count().filter(Notification.seen_at.is_(None)))
+        select(
+            Yard.id,
+            func.count(),
+            func.count().filter(Notification.seen_at.is_(None)),
+            func.count().filter(_part_count() > 1),
+        )
         .select_from(Notification)
         .join(Notification.yard_vehicle)
         .join(YardVehicle.yard)
@@ -106,7 +144,7 @@ def count_by_yard(db: Session, user: User) -> list[YardMatchCount]:
         .group_by(Yard.id)
         .order_by(Yard.id)
     ).all()
-    return [YardMatchCount(yard_id, n, unseen) for yard_id, n, unseen in rows]
+    return [YardMatchCount(*row) for row in rows]
 
 
 def mark_seen(db: Session, user: User, ids: Sequence[int]) -> None:

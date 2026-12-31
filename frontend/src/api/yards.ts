@@ -37,5 +37,6 @@ export function useYardsWithMatches() {
     error: yards.error ?? summary.error,
     yards: withMatches,
     totalMatches: summary.data?.total,
+    severalMatches: summary.data?.several,
   };
 }

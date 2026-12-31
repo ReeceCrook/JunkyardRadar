@@ -19,11 +19,15 @@ def list_matches(
     include_departed: Annotated[
         bool, Query(description="Also list cars that have left the yard")
     ] = False,
+    several: Annotated[
+        bool,
+        Query(description="Only cars that could supply several wanted parts, most parts first"),
+    ] = False,
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> MatchPage:
-    """Cars that suit the user's active wanted parts, newest arrivals first."""
-    filters = MatchFilters(wanted_part_id, yard, include_departed)
+    """Cars that suit the user's active wanted parts, newest arrivals first by default."""
+    filters = MatchFilters(wanted_part_id, yard, include_departed, several)
     items, total = match_service.list_matches(db, user, filters, limit=limit, offset=offset)
     return MatchPage(
         items=[MatchOut.from_match(m) for m in items], total=total, limit=limit, offset=offset

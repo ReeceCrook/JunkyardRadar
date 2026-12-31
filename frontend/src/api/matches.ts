@@ -10,6 +10,8 @@ export interface MatchFilters {
   wantedPartId?: number;
   yardSlug?: string;
   includeDeparted?: boolean;
+  /** Only cars that could supply more than one part, most parts first. */
+  several?: boolean;
   limit: number;
   offset?: number;
 }
@@ -30,6 +32,7 @@ export function useMatches(filters: MatchFilters) {
             wanted_part_id: filters.wantedPartId,
             yard: filters.yardSlug,
             include_departed: filters.includeDeparted,
+            several: filters.several,
             limit: filters.limit,
             offset: filters.offset,
           },

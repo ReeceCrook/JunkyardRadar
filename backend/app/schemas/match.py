@@ -115,6 +115,7 @@ class MatchSummary(BaseModel):
 
     total: int
     unseen: int
+    several: int = Field(description="Cars that could supply more than one part")
     by_yard: list[YardMatches]
 
     @classmethod
@@ -122,5 +123,6 @@ class MatchSummary(BaseModel):
         return cls(
             total=sum(c.count for c in counts),
             unseen=sum(c.unseen for c in counts),
+            several=sum(c.several for c in counts),
             by_yard=[YardMatches(yard_id=c.yard_id, count=c.count) for c in counts],
         )

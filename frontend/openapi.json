@@ -999,6 +999,11 @@
             "title": "By Yard",
             "type": "array"
           },
+          "several": {
+            "description": "Cars that could supply more than one part",
+            "title": "Several",
+            "type": "integer"
+          },
           "total": {
             "title": "Total",
             "type": "integer"
@@ -1011,6 +1016,7 @@
         "required": [
           "total",
           "unseen",
+          "several",
           "by_yard"
         ],
         "title": "MatchSummary",
@@ -3050,7 +3056,7 @@
     },
     "/api/v1/matches": {
       "get": {
-        "description": "Cars that suit the user's active wanted parts, newest arrivals first.",
+        "description": "Cars that suit the user's active wanted parts, newest arrivals first by default.",
         "operationId": "list_matches",
         "parameters": [
           {
@@ -3096,6 +3102,18 @@
               "default": false,
               "description": "Also list cars that have left the yard",
               "title": "Include Departed",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Only cars that could supply several wanted parts, most parts first",
+            "in": "query",
+            "name": "several",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only cars that could supply several wanted parts, most parts first",
+              "title": "Several",
               "type": "boolean"
             }
           },

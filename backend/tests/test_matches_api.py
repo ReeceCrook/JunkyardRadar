@@ -63,7 +63,7 @@ def test_requires_sign_in(api: TestClient) -> None:
 
 def test_a_new_user_has_no_matches(feed: Feed) -> None:
     assert feed.page() == {"items": [], "total": 0, "limit": 25, "offset": 0}
-    assert feed.summary() == {"total": 0, "unseen": 0, "by_yard": []}
+    assert feed.summary() == {"total": 0, "unseen": 0, "several": 0, "by_yard": []}
 
 
 def test_a_match_carries_the_car_yard_and_parts(world: World, owner: User, feed: Feed) -> None:
@@ -126,6 +126,7 @@ def test_filters(
     assert feed.summary() == {
         "total": 3,
         "unseen": 3,
+        "several": 0,
         "by_yard": [
             {"yard_id": world.yard.id, "count": 2},
             {"yard_id": other.id, "count": 1},
@@ -210,3 +211,23 @@ def test_nobody_can_mark_someone_elses_matches(
     assert stranger.seen(feed.page()["items"][0]["id"]) == 204
     assert feed.summary()["unseen"] == 1
     assert api.post(f"{URL}/seen", json={"ids": [1]}).status_code == 401
+
+
+def test_cars_with_several_wanted_parts_can_be_picked_out(
+    world: World, owner: User, feed: Feed
+) -> None:
+    world.want(owner, world.chevelle(1968, 1972))
+    second = world.want(owner, world.chevelle(1970, 1972))
+    third = world.want(owner, world.chevelle(1971, 1971))
+    world.arrive(car("THREE", 1971))
+    world.arrive(car("THREE", 1971), car("TWO", 1970))
+    world.arrive(car("THREE", 1971), car("TWO", 1970), car("ONE", 1968))
+    match_pending(world.db)
+    assert feed.stock() == ["ONE", "TWO", "THREE"]
+    assert feed.stock(several=True) == ["THREE", "TWO"]  # most parts first
+    assert feed.stock(several=True, wanted_part_id=third.id) == ["THREE"]
+    assert feed.page(several=True, limit=1)["total"] == 2 == feed.summary()["several"]
+    # A paused part isn't wanted, so it doesn't count.
+    world.edit(owner, second, is_active=False)
+    assert feed.stock(several=True) == ["THREE"]
+    assert feed.summary()["several"] == 1

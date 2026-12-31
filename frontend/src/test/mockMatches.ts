@@ -84,6 +84,7 @@ export function mockMatches({
       HttpResponse.json({
         total: here.length,
         unseen: here.filter((m) => m.is_new && !seen.has(m.id)).length,
+        several: here.filter((m) => m.parts.length > 1).length,
         by_yard: yards
           .map((y) => ({ yard_id: y.id, count: here.filter((m) => m.yard.id === y.id).length }))
           .filter((y) => y.count > 0),
@@ -102,6 +103,7 @@ export function mockMatches({
       const offset = Number(q.get('offset') ?? 0);
       const found = (q.get('include_departed') === 'true' ? matches : here).filter(
         (m) =>
+          (q.get('several') !== 'true' || m.parts.length > 1) &&
           (part === null || m.parts.some((p) => p.id === Number(part))) &&
           (slug === null || m.yard.slug === slug),
       );
