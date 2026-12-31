@@ -42,6 +42,7 @@ def create_wanted_part(body: WantedPartCreate, user: CurrentUser, db: DbSession)
             notes=body.notes,
             is_active=body.is_active,
             criteria=[c.to_input() for c in body.criteria],
+            interchange_part_id=body.interchange_part_id,
         )
     except wanted_service.WantedPartValidationError as exc:
         raise _invalid(exc) from None
@@ -72,7 +73,8 @@ def update_wanted_part(
             name=body.name,
             notes=body.notes,
             is_active=body.is_active,
-            criteria=[c.to_input() for c in body.criteria] if body.criteria else None,
+            criteria=None if body.criteria is None else [c.to_input() for c in body.criteria],
+            interchange_part_id=body.interchange_part_id,
         )
     except wanted_service.WantedPartNotFoundError:
         raise _not_found() from None

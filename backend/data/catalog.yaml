@@ -541,6 +541,19 @@ makes:
       - name: Coronet
         generations:
           - { years: [1965, 1976], platform: MOPAR-B }
+      - name: Polara
+        generations:
+          - { years: [1960, 1961] }
+          - { years: [1962, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+      - name: Monaco
+        aliases: [ROYAL MONACO]
+        generations:
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1978] }
+          - { years: [1990, 1992] }
       - name: Super Bee
         aliases: [SUPERBEE]
         generations:
@@ -556,6 +569,26 @@ makes:
       - name: Demon
         generations:
           - { years: [1971, 1972], platform: MOPAR-A }
+      # The 4x4 (W) and 2WD (D) trucks are separate models here because their axles differ.
+      # Checked 2026-12-31. 1957-71: vintagepowerwagons.com. D100 to 1980 and 1984-89, Ramcharger,
+      # Trail Duster: Wikipedia. W100 to 1978: dot.report. W100 1986-89: Haynes. The last years of
+      # the first W100 run are the least certain; no part fitment depends on them.
+      - name: D100
+        aliases: [D-100]
+        generations:
+          - { years: [1957, 1971] }
+          - { years: [1972, 1980] }
+          - { years: [1984, 1989] }
+      - name: W100
+        aliases: [W-100]
+        generations:
+          - { years: [1957, 1971] }
+          - { years: [1972, 1978] }
+          - { years: [1986, 1989] }
+      - name: Ramcharger
+        aliases: [RAM CHARGER]
+        generations:
+          - { years: [1974, 1993] }
       - name: D150
         aliases: [D-150, RAM 150, W150]
         scoped_aliases:
@@ -600,6 +633,15 @@ makes:
   - name: Plymouth
     aliases: [PLYM]
     models:
+      - name: Fury
+        aliases: [FURY I, FURY II, FURY III, SPORT FURY]
+        generations:
+          - { years: [1956, 1961] }
+          - { years: [1962, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1974] }
+          - { years: [1975, 1978] }
       - name: Road Runner
         aliases: [ROADRUNNER]
         generations:
@@ -618,6 +660,10 @@ makes:
       - name: Duster
         generations:
           - { years: [1970, 1976], platform: MOPAR-A }
+      - name: Trail Duster
+        aliases: [TRAILDUSTER]
+        generations:
+          - { years: [1974, 1981] }
       - name: Valiant
         generations:
           - { years: [1960, 1976], platform: MOPAR-A }
@@ -638,7 +684,28 @@ makes:
       - name: Town & Country
         aliases: [TOWN AND COUNTRY, TOWN COUNTRY]
         generations:
+          - { years: [1941, 1988] }
           - { years: [1990, 2016] }
+      - name: Newport
+        generations:
+          - { years: [1961, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1978] }
+          - { years: [1979, 1981] }
+      - name: New Yorker
+        generations:
+          - { years: [1946, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1978] }
+          - { years: [1979, 1996] }
+      # Its own make when new; the parts books list it with Chrysler.
+      - name: Imperial
+        aliases: [IMPERIAL LEBARON]
+        generations:
+          - { years: [1955, 1975] }
+          - { years: [1981, 1983] }
       - name: PT Cruiser
         generations:
           - { years: [2001, 2010] }

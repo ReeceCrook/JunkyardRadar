@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import type { Match } from '@/api/matches';
+import { FitDetails } from '@/features/library/FitDetails';
 
 import { arrivalDay, formatDay, formatMiles, spotInYard, vehicleName } from './format';
 
@@ -44,6 +45,20 @@ export function MatchCard({ match }: { match: Match }) {
           </li>
         ))}
       </ul>
+      {parts.map(
+        (part) =>
+          part.fit && (
+            <div key={part.id} className="mt-3 border-l-2 border-amber-300 pl-3 text-sm">
+              <p className="font-medium">
+                {part.listed
+                  ? `The part library also lists this car for ${part.name}`
+                  : `Not a car you listed: the part library says it carries the same ${part.name}`}
+                {part.fit.part_name !== part.name && ` (${part.fit.part_name})`}
+              </p>
+              <FitDetails fit={part.fit} />
+            </div>
+          ),
+      )}
     </li>
   );
 }

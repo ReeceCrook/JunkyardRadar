@@ -6,6 +6,7 @@ lets tests build an app with overridden settings or dependencies.
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.routing import APIRoute
 
 from app.api.v1.router import build_api_router
@@ -30,6 +31,9 @@ def create_app() -> FastAPI:
         docs_url=f"{API_PREFIX}/docs",
         generate_unique_id_function=_operation_id,
     )
+    # The part library is 700 KB of repetitive JSON, and 18 KB compressed. The size limit keeps
+    # responses that carry tokens out of it.
+    app.add_middleware(GZipMiddleware, minimum_size=10_000)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,

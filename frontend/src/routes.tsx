@@ -3,6 +3,8 @@ import type { RouteObject } from 'react-router';
 import { RedirectIfAuthenticated, RequireAuth } from './auth/guards';
 import { Layout } from './components/Layout';
 import { DashboardPage } from './pages/DashboardPage';
+import { LibraryPage } from './pages/LibraryPage';
+import { LibraryPartPage } from './pages/LibraryPartPage';
 import { LoginPage } from './pages/LoginPage';
 import { MapPage } from './pages/MapPage';
 import { MatchesPage } from './pages/MatchesPage';
@@ -35,6 +37,9 @@ export const routes: RouteObject[] = [
           { path: 'wanted', element: <WantedListPage /> },
           { path: 'wanted/new', element: <WantedPartPage /> },
           { path: 'wanted/:id', element: <WantedPartPage /> },
+          { path: 'library', element: <LibraryPage /> },
+          { path: 'library/new', element: <LibraryPartPage /> },
+          { path: 'library/:id', element: <LibraryPartPage /> },
           { path: 'map', element: <MapPage /> },
           { path: 'matches', element: <MatchesPage /> },
           { path: 'settings', element: <SettingsPage /> },

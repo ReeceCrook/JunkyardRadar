@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import type { LibraryPart } from '@/api/library';
 import {
   type Criterion,
   useDeleteWantedPart,
@@ -10,6 +11,8 @@ import {
 import { FormError } from '@/components/form';
 import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
+import { MANY_FITMENTS, vehicleCount } from '@/features/library/fitmentDraft';
+import { FitmentList } from '@/features/library/FitmentList';
 
 const MAX_COVERS_SHOWN = 6;
 
@@ -110,8 +113,37 @@ function WantedPartCard({ part }: { part: WantedPart }) {
           <CriterionLine key={c.id} criterion={c} />
         ))}
       </ul>
+      {part.interchange_part && <LibraryLine linked={part.interchange_part} />}
       <FormError error={update.error ?? remove.error} />
     </li>
+  );
+}
+
+function LibraryLine({ linked }: { linked: LibraryPart }) {
+  if (linked.is_retired) {
+    return (
+      <p className="mt-2 text-sm text-amber-800">
+        “{linked.name}” is no longer in the part library or no longer shared, so it no longer adds
+        any vehicles.
+      </p>
+    );
+  }
+  return (
+    <details className="mt-2 text-sm">
+      <summary className="cursor-pointer">
+        <span className="font-medium">Same part in other vehicles: {linked.name}</span>
+        <span className="text-stone-500">
+          {' '}
+          ·{' '}
+          {linked.fitments.length > MANY_FITMENTS
+            ? vehicleCount(linked)
+            : linked.fitments.map((f) => f.summary).join('; ')}
+        </span>
+      </summary>
+      <div className="mt-2 border-l-2 border-stone-200 pl-3">
+        <FitmentList fitments={linked.fitments} label={`Vehicles with ${linked.name}`} />
+      </div>
+    </details>
   );
 }
 

@@ -60,7 +60,8 @@ Source is bind-mounted, but installed packages live in the image (`/opt/venv`,
 `node_modules`), so new deps don't appear until the image is rebuilt.
 
 Reference data loads automatically on backend start, idempotently: ZIP centroids
-(`scripts/load_zip_codes.py`) and the vehicle catalog (`scripts/load_catalog.py`).
+(`scripts/load_zip_codes.py`), and the vehicle catalog and shared part library
+(`scripts/load_catalog.py`).
 To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_data.py`.
 
 ## Vehicle catalog
@@ -91,6 +92,34 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
   form's live preview computes the same thing client-side from `/catalog/platforms`.
 - Other users' parts return 404, not 403. PATCH validates before mutating; criteria are
   replaced wholesale.
+
+## Part interchange (the part library)
+
+- An `InterchangePart` has `PartFitment` rows: a model and years that carry the part. A wanted part
+  can link to one (`interchange_part_id`) with or without criteria of its own. Matching reads the
+  fitments live (`_record_matches` unions both), so a correction reaches everyone linked.
+- **Never add a fitment from memory or a guess.** `data/interchange.yaml` holds only entries checked
+  by eye against the page they cite. `tools/parts_books/` drafts them from scans; never load its
+  output unchecked. `docs/interchange-data.md` says which sources are allowed (not Hollander, not
+  retailers).
+- Every fitment has a `source` and a `source_kind`. Confidence is derived from the kind
+  (`services.interchange.CONFIDENCE`), never entered.
+- `check_note` holds what year, make and model can't settle (ratio, lug count, drive, engine). It's
+  shown on the match and in the email, because yard listings don't say.
+- `owner_id` NULL = the shared library, from YAML, read-only in the app. Otherwise it's private to
+  its owner, and other users get 404, unless the owner shares it (`is_public`, off by default).
+- **Sharing:** other users can link a public part and vote on each fitment (`fitment_votes`), but
+  never edit it. A stranger's claim shows as "low" until `VOTES_NEEDED` (2) others confirm it,
+  whatever source they typed, and their link isn't shown. `DISPUTES_TO_STOP` (2) or more
+  disputes, if they outnumber the confirmations, stop it matching for anyone but the owner.
+  Owners' names are never shown.
+- There's no reporting, moderation or fake-account protection yet. Add it before a public launch.
+- Sample data lives in `data/interchange_sample.yaml`: names start with "SAMPLE ", `is_sample` is
+  set, only `make seed` loads it, and never when `ENV=prod`.
+- Fitments are never edited or deleted, only retired and replaced (`replace_fitments`, which also
+  requests the rematch). So `notification_matches.fitment_id` keeps the reason given at the time.
+- Changing a part locks its row, and linking takes a key-share lock on it, so a new link can't miss
+  a recheck. A part in use can't be deleted (409).
 
 ## Inventory ingestion
 
@@ -135,8 +164,9 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
   from the `new_vehicle_ids` ingestion returned. Otherwise a crash between commit and enqueue
   loses alerts on redelivery.
 - Markers are cleared when a car's year/make/model/body changes or it reappears, when a part's
-  criteria or `is_active` change, and when its owner's location or radius changes. Clear part
-  markers only with `matching.request_rematch` (a SQL UPDATE), not by assigning `None`.
+  criteria, library link, the linked part's fitments or `is_active` change, and when its owner's
+  location or radius changes. Clear part markers only with `matching.request_rematch` (a SQL
+  UPDATE), not by assigning `None`.
 - Saving a part or location also matches it right away in the request; a failure there is logged
   and left to the sweep. The API never talks to Celery.
 - Loading a catalog whose platform years changed rechecks parts with platform criteria. Setting
@@ -249,6 +279,7 @@ Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 - [x] M5 matching + alerts + email
 - [x] M6 dashboard, map, match feed UI
 - [x] M7 seed, polish, README screenshots
+- [ ] M8 part interchange: built, but the shared library covers only 1972–74 Mopar cars so far
 
 ## Decisions (agreed 2026-11-29)
 

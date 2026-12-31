@@ -11,6 +11,7 @@ from app.models.catalog import (
     ModelGeneration,
     Platform,
 )
+from app.models.interchange import FitmentVote, InterchangePart, PartFitment
 from app.models.notification import Notification, NotificationMatch
 from app.models.user import RefreshToken, User
 from app.models.wanted import WantedPart, WantedPartCriterion
@@ -21,7 +22,9 @@ __all__ = [
     "Base",
     "BodyStyle",
     "Engine",
+    "FitmentVote",
     "IngestionRun",
+    "InterchangePart",
     "Make",
     "MakeAlias",
     "Model",
@@ -29,6 +32,7 @@ __all__ = [
     "ModelGeneration",
     "Notification",
     "NotificationMatch",
+    "PartFitment",
     "Platform",
     "RefreshToken",
     "User",

@@ -8,8 +8,10 @@ import {
   type CriterionDraft,
   draftFromCriterion,
   emptyDraft,
+  isBlank,
   toCriterionIn,
 } from './criterionDraft';
+import { LibraryPicker } from './LibraryPicker';
 
 const MAX_CRITERIA = 10; // mirrors the backend limit
 
@@ -27,11 +29,14 @@ export function WantedPartForm({ initial, submitLabel, busy, serverError, onSubm
   const [criteria, setCriteria] = useState<CriterionDraft[]>(
     initial ? initial.criteria.map(draftFromCriterion) : [emptyDraft()],
   );
+  const [libraryId, setLibraryId] = useState(initial?.interchange_part?.id ?? null);
   const [localError, setLocalError] = useState<Error | null>(null);
 
   function submit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const converted = criteria.map((c, i) => toCriterionIn(c, i + 1));
+    // With a library part, listing vehicles is optional, so ignore an untouched one.
+    const filled = libraryId === null ? criteria : criteria.filter((c) => !isBlank(c));
+    const converted = filled.map((c, i) => toCriterionIn(c, i + 1));
     const problem = converted.find((c): c is string => typeof c === 'string');
     if (problem !== undefined) {
       setLocalError(new Error(problem));
@@ -42,6 +47,7 @@ export function WantedPartForm({ initial, submitLabel, busy, serverError, onSubm
       name: name.trim(),
       notes: notes.trim() || null,
       is_active: initial?.is_active ?? true,
+      interchange_part_id: libraryId,
       criteria: converted.filter((c) => typeof c !== 'string'),
     });
   }
@@ -72,8 +78,14 @@ export function WantedPartForm({ initial, submitLabel, busy, serverError, onSubm
         />
       </label>
 
+      <LibraryPicker name={name} value={libraryId} drafts={criteria} onChange={setLibraryId} />
+
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-stone-800">Donor vehicles it can come from</h2>
+        <h2 className="text-sm font-semibold text-stone-800">
+          {libraryId === null
+            ? 'Donor vehicles it can come from'
+            : 'Other donor vehicles (optional)'}
+        </h2>
         {criteria.map((draft, i) => (
           <CriterionEditor
             key={draft.key}
@@ -83,7 +95,7 @@ export function WantedPartForm({ initial, submitLabel, busy, serverError, onSubm
               setCriteria((all) => all.map((c) => (c.key === next.key ? next : c)));
             }}
             onRemove={
-              criteria.length > 1
+              criteria.length > 1 || libraryId !== null
                 ? () => {
                     setCriteria((all) => all.filter((c) => c.key !== draft.key));
                   }

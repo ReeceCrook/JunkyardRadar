@@ -56,6 +56,13 @@ class World:
             name="Part", notes=None, is_active=active, criteria=criteria,
         )  # fmt: skip
 
+    def link(self, user: User, interchange_part_id: int, *criteria: CriterionInput) -> WantedPart:
+        return wanted.create_part(
+            self.db, user, CatalogIndex.load(self.db),
+            name="Part", notes=None, is_active=True, criteria=criteria,
+            interchange_part_id=interchange_part_id,
+        )  # fmt: skip
+
     def edit(self, user: User, part: WantedPart, **fields: Any) -> None:
         idx = CatalogIndex.load(self.db)
         wanted.update_part(self.db, user, idx, part.id, fields_set=set(fields), **fields)

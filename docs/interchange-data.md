@@ -1,0 +1,140 @@
+# Where interchange data can come from
+
+Checked 2026-12-31. This is an engineering summary, not legal advice.
+
+The shared library (`backend/data/interchange.yaml`) has 136 parts for 1972–74 Chrysler Corp. cars,
+read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
+this page is what was looked at, and how to fill the library properly.
+
+## Usable
+
+| Source | What it gives | Terms | Limits |
+|---|---|---|---|
+| **The maker's own parts books** (best) | The same part number listed against several models and years | The books are copyrighted. Individual facts, such as "this number fits this model", generally aren't ([ATC v. Whatever It Takes, 6th Cir. 2005](https://law.justia.com/cases/federal/appellate-courts/F3/402/700/510128)). Look facts up and write them in our own words; don't copy pages or whole tables. | Has to be read by a person. Scans don't extract reliably. |
+| **First-hand reports** | "I swapped one", with who and when | The person's own knowledge | One person's experience; options may differ |
+| **Wikipedia** | Which vehicles used a type of axle or gearbox | CC BY-SA, with credit | Says "uses a Dana 44", not "these two interchange". Treat as `secondhand`. |
+
+### Factory parts books online
+
+Found 2026-12-31 from the sites' listings. **Only the first two rows have been opened.** No page read
+stated that the maker gave permission, so take facts from them and don't copy or host pages.
+
+| Makes | Years | Where |
+|---|---|---|
+| Chrysler, Dodge, Plymouth | 1955–1974, a book per year or two | [MyMopar](https://mymopar.com/parts-manuals/) |
+| "Mopar parts interchange manual" | 1950–1965 | MyMopar. **Don't use:** see below |
+| Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
+| Rambler | 1960–1965 | MyMopar |
+| Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/) |
+| Buick | 1940–1972 | same |
+| Pontiac | 1961–1962 | same |
+| Ford cars | 1965–1972 | [ford-torino.de](https://www.ford-torino.de/en/master-parts-catalog/) |
+| Ford light trucks | 1980–1989, titled "OCR" | [Internet Archive](https://archive.org/details/fordmpcmasterpartscatalogfps8472atext1980through1989lighttruckmarch1994ocr3490pages) |
+
+**The interchange manual isn't Chrysler's.** Its abbreviations cover Ford, GM and Studebaker too, and
+it has its own interchange numbers, so it looks like a commercial interchange. The scan doesn't
+name the publisher. We don't copy from those.
+
+**The 1973 book reads well by machine.** It's a clean 1,276-page scan with a column for each car
+line, and page INF-7 says which models each line covers. `tools/parts_books/read_1973_mopar.py`
+was first compared by eye on four pages (about 150 rows):
+
+- The car-line marks were right on every row. Two part numbers had a wrong digit (neither is in the
+  book's own number index, so checking against it catches them), and a few rows were missed.
+- On the mechanical half of the book it found about 2,800 part numbers, also in the book's own
+  number index, that are marked for more than one car line. Many are small parts nobody hunts for.
+- It doesn't read the conditions beside each number ("w/8 3/4 gear", "except station wagon"). They
+  decide whether the part fits, so each entry still has to be checked against the page.
+- One book covers one year. A part gains other years only when their books list the same number.
+
+**The first batch** (2026-12-31) covers axles, brakes, suspension, steering, transmissions and steel
+wheels on 17 models. All 136 parts were read from the 1973 book. The same groups in the 1972
+and 1974 books were then read by eye for those numbers, which gave 116 parts more than one year.
+A part that shows only 1973 had no match on those pages, or one that wasn't clear.
+
+- Each entry was read from the page image, then compared with the machine's separate reading of
+  the 1973 page. Where the machine disagreed or missed a row, the page was looked at again.
+- A car line covers several models. If the page's condition rules one out (a four-door spring on
+  a Duster, a 340 gearbox on a Satellite), it's left out, using the book's own model chart.
+- The 1972 model chart has no engines. A 1972 engine or gearbox entry names a model only when the
+  chart or the rear spring page shows it came with that engine, so some models are missing.
+- Left out as unclear: 1974 strut 3402863 (overwritten by hand), 1974 carrier 3723072 (listed for
+  cars whose housing isn't), and some 1972 carriers marked "P2, D2".
+
+Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
+Imports weren't searched properly.
+
+### Fits shared by users
+
+Any user can share a library part, and others vote on whether each vehicle fits. It's labelled
+unconfirmed until two others agree. This needs no license, but grows only as people join.
+
+## Needs money or an agreement
+
+- **Hollander Interchange** is the standard the yards use. See [below](#hollander-in-detail).
+- **Old printed Hollander manuals** aren't a way round that. US works from 1964–77 are
+  [protected for 95 years](https://www.copyright.gov/circs/circ15a.pdf). Editions from before 1964
+  may have lapsed if they weren't renewed, which needs a renewal search for each edition, and they
+  can't cover a 1973 truck.
+- **Auto Care Association VCdb/ACES** lists vehicles and the format for fitment data. Its page
+  doesn't mention interchange. From [$2,500 a year for members, $4,410 for others](https://www.autocare.org/subscriptions/).
+
+### Hollander in detail
+
+Checked 2026-12-31. No one at Hollander has been contacted.
+
+- **Coverage:** Hollander says it tracks [mechanical and body parts "from the 1920s until
+  today"](https://hollandersolutions.com/?p=74). One software vendor describes the database as
+  [mostly cars and light trucks since 1965](https://wikido.isoftdata.com/index.php/Hollander_Interchange).
+  Not confirmed: that the licensed database includes the 1973 W100, or its axles.
+- **Do they license it?** Yes, to other companies. The FTC said in 2013 that Hollander
+  [maintains the database and licenses it to third parties](https://www.ftc.gov/news-events/news/press-releases/2013/07/ftc-order-restores-competition-market-software-used-automotive-recycling).
+  The known cases are yard software. No example of a license for a small consumer app was found.
+- **No right to one:** the 1997 FTC order that required some licensing ended in 2017. A
+  [2013 order](https://ftc.gov/sites/default/files/documents/cases/131024solerado.pdf) covered one
+  named company and ended in October 2023.
+- **Price of a data license:** not published. Quotes depend on the products and business size.
+- **Terms:** the only public contract found is [Hollander Australia's](https://hollanderau.com/terms/),
+  so US terms may differ. It allows internal business use only. It bars third-party access without
+  written consent and any derivative works, renews yearly, lets Hollander end it on 30 days'
+  notice, and requires all copies returned or destroyed. Terms like those would rule out this app
+  without a negotiated exception.
+- **Books they sell:** [Hollander's eBay store](https://www.ebay.com/usr/hollandersales) listed Classic
+  Search Volume IV (1965–1979) at $166 and an eBook at $820 (years not given) on 2026-12-21. Buying
+  a book gives someone a reference to read. It isn't permission to load its contents into the app.
+- **Contact:** sales@hollanderparts.com, 800-825-0092 ([their site](https://www.hollandersolutions.com)).
+
+Questions to ask them:
+
+1. Do you license Interchange data to a small consumer app, not a yard or yard software?
+2. Does it cover 1965–1979 light trucks, such as a 1973 Dodge W100 rear axle?
+3. May the app's users see which vehicles match, or only the results of a match?
+4. What are the setup, yearly and per-user costs, and the minimum term?
+5. How is it delivered and updated, and what must be deleted if the license ends?
+
+## Not usable
+
+- **NHTSA vPIC** is free, but has [no data before 1980 and no interchange](https://vpic.nhtsa.dot.gov/api/home/index/faq).
+- **[OpenCarDB](https://github.com/ejohnnyro/opencardb)** is the right idea (open licence, a source
+  on every fitment), but has no public data yet and starts with common European cars.
+- **Parts retailers and the owner's employer** are ruled out by this project's rules, as is
+  scraping yard sites. Several retailers publish detailed axle charts; none were used.
+
+## The example: a 1973 Dodge W100 axle
+
+No other vehicle could be confirmed as carrying the same rear axle, so the app doesn't claim any.
+What turned up shows why year, make and model don't settle it:
+
+- The [1978–81 factory book's rear axle pages](http://www.chrysler300clubinc.com/jholst/78-81-dodge-parts-manual/rear-axle.pdf)
+  list different axle shafts by year and by wheel bolt circle, on the same family of axle. The
+  scan was too garbled to trust the part numbers, and it doesn't cover 1973.
+- [Wikipedia](https://en.wikipedia.org/wiki/Dodge_Ramcharger) says the Ramcharger's wheel bolt
+  pattern depended on the type of four-wheel drive, not just the year.
+
+To add it: find a 1972–74 Dodge truck parts book, read the number off the rear axle group for
+W100, note every other model with that number, and enter them with the page.
+
+## Adding to the shared library
+
+Edit `backend/data/interchange.yaml`; the rules and an example are at the top. People can also
+add private parts in the app under **Part library**.

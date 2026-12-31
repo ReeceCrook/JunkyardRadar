@@ -1,6 +1,11 @@
 from pydantic import BaseModel
 
 
+class Ref(BaseModel):
+    id: int
+    name: str
+
+
 class MakeOut(BaseModel):
     id: int
     name: str

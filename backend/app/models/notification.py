@@ -10,6 +10,7 @@ from datetime import datetime
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Index,
@@ -20,6 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.interchange import PartFitment
 from app.models.user import User
 from app.models.wanted import WantedPart
 from app.models.yard import YardVehicle
@@ -70,5 +72,15 @@ class NotificationMatch(Base):
     # The part asks for a body style or engine that the yard's listing doesn't tell us.
     unconfirmed: Mapped[bool] = mapped_column(Boolean, nullable=False)
 
+    # Why it matched: the user listed this vehicle themselves, an interchange fitment says it
+    # carries the same part, or both.
+    listed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+    fitment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("part_fitments.id", ondelete="CASCADE"), index=True
+    )
+
     notification: Mapped[Notification] = relationship(back_populates="matches")
     wanted_part: Mapped[WantedPart] = relationship()
+    fitment: Mapped[PartFitment | None] = relationship()
+
+    __table_args__ = (CheckConstraint("listed OR fitment_id IS NOT NULL", name="has_reason"),)

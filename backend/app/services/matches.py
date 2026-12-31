@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from sqlalchemy import ColumnElement, Date, Float, and_, cast, func, null, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
+from app.models.interchange import PartFitment
 from app.models.notification import Notification, NotificationMatch
 from app.models.user import User
 from app.models.wanted import WantedPart
@@ -78,7 +79,10 @@ def list_matches(
                 joinedload(YardVehicle.model),
                 joinedload(YardVehicle.body_style),
             ),
-            selectinload(Notification.matches).joinedload(NotificationMatch.wanted_part),
+            selectinload(Notification.matches).options(
+                joinedload(NotificationMatch.wanted_part),
+                joinedload(NotificationMatch.fitment).joinedload(PartFitment.interchange_part),
+            ),
         )
         .order_by(arrived.desc(), YardVehicle.first_seen_at.desc(), Notification.id.desc())
         .limit(limit)

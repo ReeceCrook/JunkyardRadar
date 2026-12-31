@@ -7,8 +7,11 @@
 A criterion targets either a platform (which spans makes: the GM A-body covers Chevelle,
 GTO, Cutlass and Skylark) or a make with an optional model, always with a year range.
 Body style and engine optionally narrow it. Everything is a catalog ID, never a string,
-so criteria stay valid when catalog spellings change, and the future interchange feature
-can produce criteria of exactly this shape.
+so criteria stay valid when catalog spellings change.
+
+A part can also link to an interchange part, whose fitments (other vehicles carrying the same
+part) are searched too. They're read from there when matching, not copied into criteria, so a
+correction reaches everyone who links to it.
 """
 
 from datetime import datetime
@@ -28,6 +31,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 from app.db.mixins import TimestampMixin
 from app.models.catalog import BodyStyle, Engine, Make, Model, Platform
+from app.models.interchange import InterchangePart
 
 
 class WantedPart(TimestampMixin, Base):
@@ -41,10 +45,16 @@ class WantedPart(TimestampMixin, Base):
     notes: Mapped[str | None] = mapped_column(Text)
     # Paused parts keep their criteria but don't alert (found one, or on hold).
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+    # Parts are retired, not deleted, so this only fires if the part's owner is deleted.
+    interchange_part_id: Mapped[int | None] = mapped_column(
+        ForeignKey("interchange_parts.id", ondelete="SET NULL"), index=True
+    )
     # NULL = needs matching against current inventory. Reset (always with a SQL UPDATE, see
-    # services.matching) when the criteria, `is_active` or the owner's location change.
+    # services.matching) when the criteria, the interchange part or
+    # its fitments, `is_active` or the owner's location change.
     matched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+    interchange_part: Mapped[InterchangePart | None] = relationship()
     criteria: Mapped[list["WantedPartCriterion"]] = relationship(
         back_populates="wanted_part",
         cascade="all, delete-orphan",

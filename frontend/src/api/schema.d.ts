@@ -215,6 +215,63 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/interchange-parts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Interchange Parts */
+    get: operations['list_interchange_parts'];
+    put?: never;
+    /** Create Interchange Part */
+    post: operations['create_interchange_part'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/interchange-parts/{part_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Interchange Part */
+    get: operations['get_interchange_part'];
+    /** Replace Interchange Part */
+    put: operations['replace_interchange_part'];
+    post?: never;
+    /** Delete Interchange Part */
+    delete: operations['delete_interchange_part'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/interchange-parts/{part_id}/fitments/{fitment_id}/vote': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Vote On Fitment
+     * @description Confirm or dispute a fitment that another user shared.
+     */
+    put: operations['vote_on_fitment'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/matches': {
     parameters: {
       query?: never;
@@ -466,6 +523,89 @@ export interface components {
       /** Detail */
       detail: string;
     };
+    /**
+     * FitmentIn
+     * @description A model and years that carry the part. The source is required.
+     */
+    FitmentIn: {
+      /** Body Style Id */
+      body_style_id?: number | null;
+      /**
+       * Check Note
+       * @description What year, make and model can't settle
+       */
+      check_note?: string | null;
+      /** Make Id */
+      make_id: number;
+      /** Model Id */
+      model_id: number;
+      /**
+       * Source
+       * @description Book and page, or who and when
+       */
+      source: string;
+      /**
+       * Source Kind
+       * @description factory_book: the maker's parts book lists the same part number. first_hand: someone swapped or compared it. secondhand: an article, forum or hearsay.
+       * @enum {string}
+       */
+      source_kind: 'factory_book' | 'first_hand' | 'secondhand';
+      /** Source Url */
+      source_url?: string | null;
+      /** Year End */
+      year_end: number;
+      /** Year Start */
+      year_start: number;
+    };
+    /** FitmentOut */
+    FitmentOut: {
+      body_style: components['schemas']['Ref'] | null;
+      /** Check Note */
+      check_note: string | null;
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low' | 'confirmed' | 'disputed' | 'sample';
+      /**
+       * Confirm Count
+       * @description Other users who say it fits
+       */
+      confirm_count: number;
+      /**
+       * Dispute Count
+       * @description Other users who say it doesn't
+       */
+      dispute_count: number;
+      /** Id */
+      id: number;
+      /** @description Null if the catalog no longer has it */
+      make: components['schemas']['Ref'] | null;
+      model: components['schemas']['Ref'] | null;
+      /**
+       * My Vote
+       * @description True: fits. Only filled in by the library endpoints
+       */
+      my_vote: boolean | null;
+      /** Source */
+      source: string;
+      /**
+       * Source Kind
+       * @enum {string}
+       */
+      source_kind: 'factory_book' | 'first_hand' | 'secondhand';
+      /** Source Url */
+      source_url: string | null;
+      /**
+       * Summary
+       * @description E.g. "Dodge W100, 1973–1974"
+       */
+      summary: string;
+      /** Year End */
+      year_end: number;
+      /** Year Start */
+      year_start: number;
+    };
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -503,6 +643,58 @@ export interface components {
       /** Yard Id */
       yard_id: number;
     };
+    /** InterchangePartIn */
+    InterchangePartIn: {
+      /** Fitments */
+      fitments: components['schemas']['FitmentIn'][];
+      /**
+       * Is Public
+       * @description Let every user see it, use it and vote on its fitments
+       * @default false
+       */
+      is_public: boolean;
+      /** Name */
+      name: string;
+      /** Notes */
+      notes?: string | null;
+      /** Part Number */
+      part_number?: string | null;
+    };
+    /** InterchangePartOut */
+    InterchangePartOut: {
+      /** Fitments */
+      fitments: components['schemas']['FitmentOut'][];
+      /** Id */
+      id: number;
+      /** Is Mine */
+      is_mine: boolean;
+      /**
+       * Is Public
+       * @description A user shares it with everyone
+       */
+      is_public: boolean;
+      /**
+       * Is Retired
+       * @description Withdrawn or no longer shared: matches nothing
+       */
+      is_retired: boolean;
+      /**
+       * Is Sample
+       * @description Made up to show the feature: never act on it
+       */
+      is_sample: boolean;
+      /**
+       * Is Shared
+       * @description From the shared library, so not editable
+       */
+      is_shared: boolean;
+      /** Name */
+      name: string;
+      /** Notes */
+      notes: string | null;
+      /** Part Number */
+      part_number: string | null;
+    };
     /**
      * LocationUpdate
      * @description Set home location by ZIP *or* by coordinates (e.g. from the browser's geolocation).
@@ -533,6 +725,25 @@ export interface components {
       id: number;
       /** Name */
       name: string;
+    };
+    /**
+     * MatchFit
+     * @description The interchange fitment that says this car carries the part.
+     */
+    MatchFit: {
+      /** Check Note */
+      check_note: string | null;
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low' | 'confirmed' | 'disputed' | 'sample';
+      /** Part Name */
+      part_name: string;
+      /** Source */
+      source: string;
+      /** Source Url */
+      source_url: string | null;
     };
     /**
      * MatchOut
@@ -584,8 +795,11 @@ export interface components {
     };
     /** MatchedPart */
     MatchedPart: {
+      fit: components['schemas']['MatchFit'] | null;
       /** Id */
       id: number;
+      /** Listed */
+      listed: boolean;
       /** Name */
       name: string;
       /** Unconfirmed */
@@ -736,10 +950,26 @@ export interface components {
       /** Error Type */
       type: string;
     };
+    /** VoteIn */
+    VoteIn: {
+      /**
+       * Fits
+       * @description True: it fits. False: it doesn't. Null: no vote
+       */
+      fits: boolean | null;
+    };
     /** WantedPartCreate */
     WantedPartCreate: {
-      /** Criteria */
-      criteria: components['schemas']['CriterionIn'][];
+      /**
+       * Criteria
+       * @description May be empty only with an interchange part
+       */
+      criteria?: components['schemas']['CriterionIn'][];
+      /**
+       * Interchange Part Id
+       * @description Also match every vehicle this library part fits
+       */
+      interchange_part_id?: number | null;
       /**
        * Is Active
        * @default true
@@ -761,6 +991,7 @@ export interface components {
       criteria: components['schemas']['CriterionOut'][];
       /** Id */
       id: number;
+      interchange_part: components['schemas']['InterchangePartOut'] | null;
       /** Is Active */
       is_active: boolean;
       /** Name */
@@ -780,6 +1011,8 @@ export interface components {
     WantedPartUpdate: {
       /** Criteria */
       criteria?: components['schemas']['CriterionIn'][] | null;
+      /** Interchange Part Id */
+      interchange_part_id?: number | null;
       /** Is Active */
       is_active?: boolean | null;
       /** Name */
@@ -1233,6 +1466,246 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ReadinessResponse'];
+        };
+      };
+    };
+  };
+  list_interchange_parts: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InterchangePartOut'][];
+        };
+      };
+    };
+  };
+  create_interchange_part: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InterchangePartIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InterchangePartOut'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_interchange_part: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        part_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InterchangePartOut'];
+        };
+      };
+      /** @description No such part (or not yours) */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  replace_interchange_part: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        part_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InterchangePartIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InterchangePartOut'];
+        };
+      };
+      /** @description The shared library can't be edited here */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description No such part (or not yours) */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  delete_interchange_part: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        part_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The shared library can't be edited here */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description No such part (or not yours) */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Still linked from the wanted list */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  vote_on_fitment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        part_id: number;
+        fitment_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VoteIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InterchangePartOut'];
+        };
+      };
+      /** @description The shared library can't be edited here */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description No such part (or not yours) */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };

@@ -23,21 +23,28 @@ from datetime import datetime
 from sqlalchemy import (
     ColumnElement,
     Function,
+    Integer,
     Null,
     and_,
+    case,
+    cast,
     delete,
     exists,
     func,
     null,
     or_,
     select,
+    true,
+    union_all,
     update,
 )
+from sqlalchemy.dialects.postgresql import ARRAY, aggregate_order_by
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models.catalog import ModelGeneration
+from app.models.interchange import InterchangePart, PartFitment
 from app.models.notification import Notification, NotificationMatch
 from app.models.user import User
 from app.models.wanted import WantedPart, WantedPartCriterion
@@ -47,6 +54,8 @@ logger = logging.getLogger(__name__)
 
 VEHICLE_BATCH = 500
 PART_BATCH = 200
+# Users who must say a shared fitment is wrong (and outnumber those who confirm it).
+DISPUTES_TO_STOP = 2
 
 
 @dataclass
@@ -161,6 +170,12 @@ def _match_part_batch(db: Session, user_id: int | None = None) -> MatchingResult
     return MatchingResult(parts=len(ids), notifications=created)
 
 
+def _body_fits(body_style_id: ColumnElement[int | None]) -> ColumnElement[bool]:
+    # A listing that doesn't say still matches, flagged as unconfirmed below.
+    seen = YardVehicle.body_style_id
+    return or_(body_style_id.is_(None), seen.is_(None), body_style_id == seen)
+
+
 def _criterion_fits_vehicle() -> ColumnElement[bool]:
     c, v = WantedPartCriterion, YardVehicle
     built_on_platform = exists().where(
@@ -170,6 +185,7 @@ def _criterion_fits_vehicle() -> ColumnElement[bool]:
         or_(ModelGeneration.year_end.is_(None), ModelGeneration.year_end >= v.year),
     )
     return and_(
+        c.wanted_part_id == WantedPart.id,
         v.year.between(c.year_start, c.year_end),
         or_(
             and_(c.platform_id.is_not(None), built_on_platform),
@@ -178,46 +194,108 @@ def _criterion_fits_vehicle() -> ColumnElement[bool]:
                 or_(c.model_id.is_(None), c.model_id == v.model_id),
             ),
         ),
-        # A listing that doesn't say still matches, flagged as unconfirmed below.
-        or_(
-            c.body_style_id.is_(None), v.body_style_id.is_(None), c.body_style_id == v.body_style_id
+        _body_fits(c.body_style_id.expression),
+    )
+
+
+def _fitment_fits_vehicle() -> ColumnElement[bool]:
+    f, p, v = PartFitment, InterchangePart, YardVehicle
+    return and_(
+        f.interchange_part_id == WantedPart.interchange_part_id,
+        f.retired_at.is_(None),
+        # Checked here too, because an owner can stop sharing a part others have linked to.
+        exists().where(
+            p.id == f.interchange_part_id,
+            p.retired_at.is_(None),
+            or_(
+                p.owner_id.is_(None),
+                p.owner_id == WantedPart.user_id,
+                # Enough people said it's wrong: stop sending others to look at it.
+                and_(
+                    p.is_public,
+                    or_(
+                        f.dispute_count < DISPUTES_TO_STOP,
+                        f.dispute_count <= f.confirm_count,
+                    ),
+                ),
+            ),
         ),
+        f.model_id == v.model_id,
+        v.year.between(f.year_start, f.year_end),
+        _body_fits(f.body_style_id.expression),
     )
 
 
 def _record_matches(db: Session, scope: ColumnElement[bool]) -> int:
     """Insert notifications (and the parts behind them) for all matches within `scope`.
 
+    A car matches a part if the user listed it, or if the part's interchange fitments do.
     Returns how many notifications are new.
     """
-    c, v = WantedPartCriterion, YardVehicle
-    # Yard engine text isn't resolved to catalog engines yet, so an engine is never confirmed.
-    unconfirmed = or_(
-        c.engine_id.is_not(None),
-        and_(c.body_style_id.is_not(None), v.body_style_id.is_(None)),
+    c, f, v = WantedPartCriterion, PartFitment, YardVehicle
+    eligible = (
+        scope,
+        WantedPart.is_active,
+        v.removed_at.is_(None),
+        Yard.is_active,
+        # NULL (so no match) until the user has set a home location.
+        func.ST_DWithin(Yard.location, User.home_location, User.search_radius_m),
     )
-    found = (
+    # Yard engine text isn't resolved to catalog engines yet, so an engine is never confirmed.
+    by_criterion = (
         select(
             WantedPart.user_id.label("user_id"),
             WantedPart.id.label("part_id"),
             v.id.label("vehicle_id"),
-            # Several criteria of one part can fit; one sure fit is enough.
-            func.bool_and(unconfirmed).label("unconfirmed"),
+            or_(
+                c.engine_id.is_not(None),
+                and_(c.body_style_id.is_not(None), v.body_style_id.is_(None)),
+            ).label("unconfirmed"),
+            cast(null(), Integer).label("fitment_id"),
+            cast(null(), Integer).label("source_rank"),
         )
         .select_from(WantedPart)
         .join(User, User.id == WantedPart.user_id)
-        .join(c, c.wanted_part_id == WantedPart.id)
-        .join(v, _criterion_fits_vehicle())
+        .join(v, true())
+        .join(c, _criterion_fits_vehicle())
         .join(Yard, Yard.id == v.yard_id)
-        .where(
-            scope,
-            WantedPart.is_active,
-            v.removed_at.is_(None),
-            Yard.is_active,
-            # NULL (so no match) until the user has set a home location.
-            func.ST_DWithin(Yard.location, User.home_location, User.search_radius_m),
+        .where(*eligible)
+    )
+    by_fitment = (
+        select(
+            WantedPart.user_id,
+            WantedPart.id,
+            v.id,
+            and_(f.body_style_id.is_not(None), v.body_style_id.is_(None)),
+            f.id,
+            case({"factory_book": 1, "first_hand": 2}, value=f.source_kind, else_=3),
         )
-        .group_by(WantedPart.user_id, WantedPart.id, v.id)
+        .select_from(WantedPart)
+        .join(User, User.id == WantedPart.user_id)
+        .join(v, true())
+        .join(f, _fitment_fits_vehicle())
+        .join(Yard, Yard.id == v.yard_id)
+        .where(*eligible)
+    )
+    hits = union_all(by_criterion, by_fitment).subquery()
+    # Several can fit the same car. The surest fitment is the one worth showing.
+    best_fitment = func.array_agg(
+        aggregate_order_by(
+            hits.c.fitment_id, hits.c.source_rank, hits.c.unconfirmed, hits.c.fitment_id
+        ),
+        type_=ARRAY(Integer),
+    ).filter(hits.c.fitment_id.is_not(None))
+    found = (
+        select(
+            hits.c.user_id,
+            hits.c.part_id,
+            hits.c.vehicle_id,
+            # One sure fit is enough.
+            func.bool_and(hits.c.unconfirmed).label("unconfirmed"),
+            func.bool_or(hits.c.fitment_id.is_(None)).label("listed"),
+            best_fitment[1].label("fitment_id"),
+        )
+        .group_by(hits.c.user_id, hits.c.part_id, hits.c.vehicle_id)
         .subquery()
     )
     created = db.scalars(
@@ -233,8 +311,14 @@ def _record_matches(db: Session, scope: ColumnElement[bool]) -> int:
         .returning(Notification.id)
     ).all()
     reasons = pg_insert(NotificationMatch).from_select(
-        ["notification_id", "wanted_part_id", "unconfirmed"],
-        select(Notification.id, found.c.part_id, found.c.unconfirmed)
+        ["notification_id", "wanted_part_id", "unconfirmed", "listed", "fitment_id"],
+        select(
+            Notification.id,
+            found.c.part_id,
+            found.c.unconfirmed,
+            found.c.listed,
+            found.c.fitment_id,
+        )
         .join(
             found,
             and_(
@@ -247,7 +331,7 @@ def _record_matches(db: Session, scope: ColumnElement[bool]) -> int:
     db.execute(
         reasons.on_conflict_do_update(
             index_elements=["notification_id", "wanted_part_id"],
-            set_={"unconfirmed": reasons.excluded.unconfirmed},
+            set_={k: reasons.excluded[k] for k in ("unconfirmed", "listed", "fitment_id")},
         )
     )
     return len(created)
