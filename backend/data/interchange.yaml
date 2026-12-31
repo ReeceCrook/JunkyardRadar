@@ -28,7 +28,7 @@
 #         source: "Dodge truck parts catalog, 19XX-XX, group 3, page X"
 #         check: 5-lug or 8-lug, and which side of the axle
 parts:
-  # 1962-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
+  # 1961-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
   # on 2026-12-31. Only years whose book was checked are claimed. Car lines map to models on page
   # INF-7 of each book. Where a line's models didn't all come with the engine or body an entry
   # needs, only those that did are listed. Paired numbers are right / left.
@@ -14337,9 +14337,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car with 9 x 2 1/2 in. front drum brakes. Budd type. Right and left differ."
   - slug: mopar-2260534-5
-    name: "Front hub and brake drum, 1962-68 A-body 9 x 2 1/2 in., Kelsey-Hayes"
+    name: "Front hub and brake drum, 1961-68 A-body 9 x 2 1/2 in., Kelsey-Hayes"
     part_number: "2260534 / 2260535"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Car built in Detroit. Right and left differ."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -18870,9 +18876,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "15 x 5 1/2 in. Check the size stamped on the wheel."
   - slug: mopar-2200928
-    name: "Steel wheel, 15 x 6 in., 1962-65 big-car police and taxi"
+    name: "Steel wheel, 15 x 6 in., 1961-65 big-car police and taxi"
     part_number: "2200928"
     fitments:
+      - vehicles: { Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in. Check the size stamped on the wheel."
       - vehicles: { Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -19317,9 +19329,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
   - slug: mopar-1829266
-    name: "Rear axle shaft, 1962-64 B-body and Chrysler"
+    name: "Rear axle shaft, 1961-64 B-body and Chrysler"
     part_number: "1829266"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 with a Sure-Grip axle."
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip axle."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -19367,9 +19391,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "426 maximum-performance engine."
   - slug: mopar-1829267
-    name: "Rear axle shaft, 1962-64 Imperial"
+    name: "Rear axle shaft, 1961-64 Imperial"
     part_number: "1829267"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip axle."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -19388,9 +19418,14 @@ parts:
         source: "1964 Chrysler Corp. Passenger Car Parts Catalog (Mar 1965), group 3, text page 3-11"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-2072609
-    name: "Front brake backing plate, 1962-64 A-body 9 in."
+    name: "Front brake backing plate, 1961-64 A-body 9 in."
     part_number: "2072609"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -19816,9 +19851,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. Standard suspension. Right and left differ."
   - slug: mopar-2240240
-    name: "Rear leaf spring, 1962-64 New Yorker and 1963 300 413"
+    name: "Rear leaf spring, 1961-64 New Yorker and 1963 300 413"
     part_number: "2240240"
     fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side, without dual air conditioning. Not a station wagon. Standard suspension."
       - vehicles: { Chrysler: [New Yorker] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -19844,9 +19885,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Both sides without air conditioning, right side with it. Not a station wagon. Standard suspension."
   - slug: mopar-2084909
-    name: "Rear leaf spring, 1962-64 New Yorker and 1963 300 413, air conditioning, left"
+    name: "Rear leaf spring, 1961-64 New Yorker and 1963 300 413 (2084909)"
     part_number: "2084909"
     fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side, car with front and rear (dual) air conditioning. Not a station wagon."
       - vehicles: { Chrysler: [New Yorker] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -20158,9 +20205,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
   - slug: mopar-2201622
-    name: "Manual steering gear, 1962-64 Newport"
+    name: "Manual steering gear, 1961-64 full-size"
     part_number: "2201622"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering. Newport wagon only."
       - vehicles: { Chrysler: [Newport], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -20224,9 +20283,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "V8 car with power steering."
   - slug: mopar-1733763
-    name: "Power steering gear, 1962-64 Chrysler"
+    name: "Power steering gear, 1961-64 full-size"
     part_number: "1733763"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
       - vehicles: { Chrysler: [Newport, "300", New Yorker, Town & Country], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -20537,9 +20602,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "426 Hemi. The transmission number is on the oil pan rail."
   - slug: mopar-2073342
-    name: "Steel wheel, 13 x 4 1/2 in., 1962-64 A-body"
+    name: "Steel wheel, 13 x 4 1/2 in., 1961-64 A-body"
     part_number: "2073342"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "13 x 4 1/2 in. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -20559,9 +20630,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "13 x 4 1/2 in. Check the size stamped on the wheel."
   - slug: mopar-2122468
-    name: "Steel wheel, 14 x 6 1/2 in., 1962-64 B-body 426 and Chrysler wagon"
+    name: "Steel wheel, 14 x 6 1/2 in., 1961-64 B-body 426 and Chrysler wagon"
     part_number: "2122468"
     fitments:
+      - vehicles: { Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 1/2 in. Check the size stamped on the wheel."
       - vehicles: { Chrysler: [New Yorker] }
         years: [1962, 1962]
         body_style: WAGON
@@ -21034,9 +21111,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.76 ratio, without Sure-Grip. Small 1 3/8 in. pinion stem. Not a station wagon. The ratio is on a metal tag."
   - slug: mopar-2070579
-    name: "Differential and carrier, 8 3/4 in., 2.93, 1962-63, large stem (2070579)"
+    name: "Differential and carrier, 8 3/4 in., 2.93, 1961-63 (2070579)"
     part_number: "2070579"
     fitments:
+      - vehicles: { Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.93 ratio, without Sure-Grip. The ratio is on a metal tag."
       - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, "330", "440", Polara] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -21106,9 +21189,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.55 ratio, without Sure-Grip. Small 1 3/8 in. pinion stem. Not a Polara 500. The ratio is on a metal tag."
   - slug: mopar-1828517
-    name: "Differential and carrier, 8 3/4 in., 3.91, 1962-63 B-body, small stem (1828517)"
+    name: "Differential and carrier, 8 3/4 in., 3.91, 1961-63 (1828517)"
     part_number: "1828517"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.91 ratio, without Sure-Grip. The ratio is on a metal tag."
       - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, "330", "440", Polara] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -21161,9 +21250,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.76 ratio, without Sure-Grip. Large 1 3/4 in. pinion stem. The ratio is on a metal tag."
   - slug: mopar-2070583
-    name: "Differential and carrier, 8 3/4 in., 2.93 Sure-Grip, 1962-63 Chrysler and Imperial (2070583)"
+    name: "Differential and carrier, 8 3/4 in., 2.93 Sure-Grip, 1961-63 Chrysler and Imperial (2070583)"
     part_number: "2070583"
     fitments:
+      - vehicles: { Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -21273,9 +21368,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "V8 car. Large 1 3/4 in. pinion stem. Sure-Grip cars have a different shaft."
   - slug: mopar-1675448
-    name: "Rear axle shaft, 1962-63 Chrysler"
+    name: "Rear axle shaft, 1961-63 full-size"
     part_number: "1675448"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip cars have a different shaft."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -21289,9 +21390,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Sure-Grip cars have a different shaft."
   - slug: mopar-1675449
-    name: "Rear axle shaft, 1962-63 Imperial"
+    name: "Rear axle shaft, 1961-63 Imperial"
     part_number: "1675449"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip cars have a different shaft."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -21724,9 +21831,14 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) steering."
   - slug: mopar-2122032
-    name: "Power steering gear, 1962-63 Imperial"
+    name: "Power steering gear, 1961-63 Imperial"
     part_number: "2122032"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-10"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22062,9 +22174,20 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder station wagon with the heavy-duty suspension. Right side."
   - slug: mopar-1671362
-    name: "Steering knuckle, 1962 Newport, 300 and Dodge 880"
+    name: "Steering knuckle, 1961-62 full-size (1671362)"
     part_number: "1671362"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Newport wagon only."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport, "300"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22077,9 +22200,20 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Newport wagon only."
   - slug: mopar-1670320
-    name: "Steering knuckle, 1962 New Yorker"
+    name: "Steering knuckle, 1961-62 New Yorker and 1961 300-G"
     part_number: "1670320"
     fitments:
+      - vehicles: { Chrysler: [New Yorker, "300"] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only."
       - vehicles: { Chrysler: [New Yorker] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22092,18 +22226,35 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "New Yorker wagon only."
   - slug: mopar-1671363
-    name: "Steering knuckle, 1962 Imperial"
+    name: "Steering knuckle, 1961-62 Imperial"
     part_number: "1671363"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
         source: "1962 Chrysler Corp. Passenger Car Parts Catalog (Mar 1963), group 2, text page 2-3"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-1825306-7
-    name: "Upper control arm, 1962 Newport, 300 and Dodge 880"
+    name: "Upper control arm, 1961-62 full-size (1825306-7)"
     part_number: "1825306 / 1825307"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. Newport wagon only."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport, "300"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22117,9 +22268,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. Newport wagon only."
   - slug: mopar-1825664-5
-    name: "Upper control arm, 1962 New Yorker and Imperial"
+    name: "Upper control arm, 1961-62 New Yorker, Imperial and 1961 300-G"
     part_number: "1825664 / 1825665"
     fitments:
+      - vehicles: { Chrysler: [New Yorker, "300", Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. New Yorker wagon only."
       - vehicles: { Chrysler: [New Yorker, Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22133,9 +22296,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. New Yorker wagon only."
   - slug: mopar-1671418-9
-    name: "Lower control arm strut, 1962 Newport, 300 and Dodge 880, sway bar"
+    name: "Lower control arm strut, 1961-62 full-size (1671418-9)"
     part_number: "1671418 / 1671419"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty strut. Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty strut. Right and left differ. Newport wagon only."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22155,9 +22330,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front sway bar. Newport wagon only. Right and left differ."
   - slug: mopar-1731402-3
-    name: "Lower control arm strut, 1962 Newport, 300 and Dodge 880, no sway bar"
+    name: "Lower control arm strut, 1961-62 full-size (1731402-3)"
     part_number: "1731402 / 1731403"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not the heavy-duty strut. Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not the heavy-duty strut. Right and left differ. Newport wagon only."
       - vehicles: { Dodge: ["880"], Chrysler: [Newport, "300"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22181,9 +22368,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "413 engine and a front sway bar. Right and left differ."
   - slug: mopar-1672962-3
-    name: "Lower control arm strut, 1962 New Yorker and Imperial"
+    name: "Lower control arm strut, 1961-62 New Yorker, Imperial and 1961 300-G"
     part_number: "1672962 / 1672963"
     fitments:
+      - vehicles: { Chrysler: [New Yorker, "300", Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. New Yorker wagon only."
       - vehicles: { Chrysler: [New Yorker, Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22197,36 +22396,63 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. New Yorker wagon only."
   - slug: mopar-2070012
-    name: "Rear axle housing, 1962 Valiant and Lancer"
+    name: "Rear axle housing, 1961-62 Valiant and Lancer"
     part_number: "2070012"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
         source: "1962 Chrysler Corp. Passenger Car Parts Catalog (Mar 1963), group 3, text page 3-5"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-2070270
-    name: "Rear axle housing, 1962 Chrysler and Dodge 880"
+    name: "Rear axle housing, 1961-62 full-size (2070270)"
     part_number: "2070270"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear."
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Chrysler: [Newport, "300", New Yorker, Town & Country], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
         source: "1962 Chrysler Corp. Passenger Car Parts Catalog (Mar 1963), group 3, text page 3-5"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-2070231
-    name: "Rear axle housing, 1962 Imperial"
+    name: "Rear axle housing, 1961-62 Imperial"
     part_number: "2070231"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
         source: "1962 Chrysler Corp. Passenger Car Parts Catalog (Mar 1963), group 3, text page 3-5"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-2070619
-    name: "Rear axle assembly, 1962 Valiant and Lancer, 3.23"
+    name: "Rear axle assembly, 1961-62 Valiant and Lancer, 3.23"
     part_number: "2070619"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.23 ratio. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22234,9 +22460,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "3.23 ratio. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2070620
-    name: "Rear axle assembly, 1962 Valiant and Lancer, 3.55"
+    name: "Rear axle assembly, 1961-62 Valiant and Lancer, 3.55"
     part_number: "2070620"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.55 ratio. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22244,9 +22476,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "3.55 ratio. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2070621
-    name: "Rear axle assembly, 1962 Valiant and Lancer, 3.9"
+    name: "Rear axle assembly, 1961-62 Valiant and Lancer, 3.9"
     part_number: "2070621"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.91 ratio. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22274,9 +22512,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.91 ratio, with Sure-Grip. 413 engine. The ratio is on a metal tag."
   - slug: mopar-2070142-3
-    name: "Rear axle shaft, 1962 Valiant and Lancer"
+    name: "Rear axle shaft, 1961-62 Valiant and Lancer"
     part_number: "2070142 / 2070143"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22284,9 +22528,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
   - slug: mopar-2072628-9
-    name: "Rear brake backing plate, 1962 Valiant and Lancer"
+    name: "Rear brake backing plate, 1961-62 Valiant and Lancer"
     part_number: "2072628 / 2072629"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22294,9 +22544,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
   - slug: mopar-1943838-9
-    name: "Front brake backing plate, 1962 Newport and Dodge 880 11 in."
+    name: "Front brake backing plate, 1961-62 full-size 11 in."
     part_number: "1943838 / 1943839"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Right and left differ."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Right and left differ. Not a station wagon."
       - vehicles: { Chrysler: [Newport], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22304,9 +22566,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. front drum brakes. Not a station wagon. Right and left differ."
   - slug: mopar-1943813
-    name: "Rear brake backing plate, 1962 Newport and Dodge 880 11 in."
+    name: "Rear brake backing plate, 1961-62 full-size 11 in."
     part_number: "1943813"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes. Not a station wagon."
       - vehicles: { Chrysler: [Newport], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22314,9 +22588,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. rear brakes. Not a station wagon."
   - slug: mopar-1943796-7
-    name: "Front brake backing plate, 1962 Chrysler and Dodge 880 12 in."
+    name: "Front brake backing plate, 1961-62 full-size 12 in."
     part_number: "1943796 / 1943797"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. Right and left differ."
       - vehicles: { Chrysler: [Newport, "300", New Yorker, Town & Country], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22324,9 +22604,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
   - slug: mopar-1943798-9
-    name: "Front brake backing plate, 1962 Imperial"
+    name: "Front brake backing plate, 1961-62 Imperial"
     part_number: "1943798 / 1943799"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. Right and left differ."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22334,9 +22620,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
   - slug: mopar-1943832
-    name: "Rear brake backing plate, 1962 Chrysler and Imperial 12 in."
+    name: "Rear brake backing plate, 1961-62 full-size 12 in."
     part_number: "1943832"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. rear brakes."
       - vehicles: { Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22344,9 +22636,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. rear brakes."
   - slug: mopar-2275368
-    name: "Brake master cylinder, 1962 Valiant and Lancer"
+    name: "Brake master cylinder, 1961-62 Valiant and Lancer"
     part_number: "2275368"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Without power brakes. Mechanical brake-light switch."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22354,9 +22652,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Without power brakes."
   - slug: mopar-2275369
-    name: "Brake master cylinder, 1962 Valiant and Lancer, power brakes"
+    name: "Brake master cylinder, 1961-62 Valiant and Lancer, power brakes"
     part_number: "2275369"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22390,9 +22694,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes."
   - slug: mopar-2074930
-    name: "Power brake booster, 1962 Valiant and Lancer"
+    name: "Power brake booster, 1961-62 Valiant and Lancer"
     part_number: "2074930"
     fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
       - vehicles: { Plymouth: [Valiant], Dodge: [Lancer] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22552,9 +22862,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right side. Not a station wagon. Standard suspension."
   - slug: mopar-2240241
-    name: "Rear leaf spring, 1962 New Yorker, air conditioning, left"
+    name: "Rear leaf spring, 1961-62 New Yorker, left (2240241)"
     part_number: "2240241"
     fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Not a station wagon. Standard suspension."
       - vehicles: { Chrysler: [New Yorker] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22596,9 +22912,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "New Yorker wagon only. Left side. Standard suspension."
   - slug: mopar-2240686
-    name: "Rear leaf spring, 1962 Newport, 300 and Dodge 880, heavy duty"
+    name: "Rear leaf spring, 1961-62 Newport, Windsor, 300 and DeSoto, heavy duty"
     part_number: "2240686"
     fitments:
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a station wagon."
       - vehicles: { Chrysler: [Newport, "300"], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22633,9 +22961,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Heavy-duty suspension. Not a station wagon. Right and left differ."
   - slug: mopar-2196789
-    name: "Rear leaf spring, 1962 Imperial, right"
+    name: "Rear leaf spring, 1961-62 Imperial (2196789)"
     part_number: "2196789"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Both sides. Standard suspension."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22663,9 +22997,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Left side, car with air conditioning."
   - slug: mopar-2196792
-    name: "Rear leaf spring, 1962 Imperial, heavy duty, right"
+    name: "Rear leaf spring, 1961-62 Imperial, heavy duty, right"
     part_number: "2196792"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Extreme-duty suspension. Right side."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22673,9 +23013,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Heavy-duty suspension. Right side."
   - slug: mopar-2196793
-    name: "Rear leaf spring, 1962 Imperial, heavy duty, left"
+    name: "Rear leaf spring, 1961-62 Imperial, heavy duty, left"
     part_number: "2196793"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Extreme-duty suspension. Left side."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22867,9 +23213,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "413 engine. The transmission number is on the oil pan rail."
   - slug: mopar-2084628
-    name: "Steel wheel, 14 x 5 1/2 in., 1962 Newport and Dodge 880"
+    name: "Steel wheel, 14 x 5 1/2 in., 1961-62 full-size"
     part_number: "2084628"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Check the size stamped on the wheel."
       - vehicles: { Chrysler: [Newport], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22883,9 +23235,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Newport wagon only. 14 x 5 1/2 in. Check the size stamped on the wheel."
   - slug: mopar-2275898
-    name: "Steel wheel, 14 x 6 in., 1962 Chrysler and Dodge 880"
+    name: "Steel wheel, 14 x 6 in., 1961-62 full-size"
     part_number: "2275898"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Check the size stamped on the wheel."
       - vehicles: { Chrysler: [Newport, "300", New Yorker], Dodge: ["880"] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -22962,3 +23320,888 @@ parts:
         source: "1962 Chrysler Corp. Passenger Car Parts Catalog (Mar 1963), group 22, text page 22-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. rear brakes. Right and left differ."
+  - slug: mopar-2071268-9
+    name: "Steering knuckle, 1961 Valiant"
+    part_number: "2071268 / 2071269"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+  - slug: mopar-2071232-3
+    name: "Upper control arm, 1961 Valiant"
+    part_number: "2071232 / 2071233"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+  - slug: mopar-2071358-9
+    name: "Lower control arm, 1961 Valiant"
+    part_number: "2071358 / 2071359"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+  - slug: mopar-1825138-9
+    name: "Lower control arm, 1961 Plymouth, DeSoto, Newport and Windsor"
+    part_number: "1825138 / 1825139"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. Newport wagon only."
+  - slug: mopar-1824974-5
+    name: "Lower control arm, 1961 New Yorker, 300 and Imperial"
+    part_number: "1824974 / 1824975"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker, "300", Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. New Yorker wagon only."
+  - slug: mopar-2071350-1
+    name: "Lower control arm strut, 1961 Valiant"
+    part_number: "2071350 / 2071351"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+  - slug: mopar-2070269
+    name: "Rear axle housing, 1961 Plymouth six 8 1/4 in."
+    part_number: "2070269"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with the 8 1/4 in. ring gear."
+  - slug: mopar-2070262
+    name: "Differential and carrier, 8 1/4 in., 3.31, 1961 Plymouth six (2070262)"
+    part_number: "2070262"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, 3.31 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
+  - slug: mopar-2070629
+    name: "Differential and carrier, 8 1/4 in., 3.54, 1961 Plymouth six (2070629)"
+    part_number: "2070629"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, 3.54 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
+  - slug: mopar-2070643
+    name: "Differential and carrier, 8 1/4 in., 3.9, 1961 Plymouth six (2070643)"
+    part_number: "2070643"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 1/4 in. ring gear, 3.9 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
+  - slug: mopar-1828516
+    name: "Differential and carrier, 8 3/4 in., 3.73, 1961 Plymouth six (1828516)"
+    part_number: "1828516"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.73 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
+  - slug: mopar-1829338
+    name: "Differential and carrier, 8 3/4 in., 2.93, 1961 Plymouth and DeSoto (1829338)"
+    part_number: "1829338"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.93 ratio, without Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-1850732
+    name: "Differential and carrier, 8 3/4 in., 3.31, 1961 (1850732)"
+    part_number: "1850732"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.31 ratio, without Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-2070333
+    name: "Differential and carrier, 8 3/4 in., 3.58, 1961 (2070333)"
+    part_number: "2070333"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.58 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.58 ratio, without Sure-Grip. New Yorker wagon only. The ratio is on a metal tag."
+  - slug: mopar-2070335
+    name: "Differential and carrier, 8 3/4 in., 3.23, 1961 (2070335)"
+    part_number: "2070335"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. V8 car. The ratio is on a metal tag."
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-1829496
+    name: "Differential and carrier, 8 3/4 in., 2.93 Sure-Grip, 1961 Plymouth and DeSoto (1829496)"
+    part_number: "1829496"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.93 ratio, with Sure-Grip. V8 car. The ratio is on a metal tag."
+      - vehicles: { DeSoto: [DeSoto] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-2070342
+    name: "Differential and carrier, 8 3/4 in., 3.23 Sure-Grip, 1961 DeSoto and Chrysler (2070342)"
+    part_number: "2070342"
+    fitments:
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-1829502
+    name: "Differential and carrier, 8 3/4 in., 4.1 Sure-Grip, 1961 Plymouth police (1829502)"
+    part_number: "1829502"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 4.1 ratio, with Sure-Grip. V8 police car. The ratio is on a metal tag."
+  - slug: mopar-2074963
+    name: "Brake master cylinder, 1961 Valiant, hydraulic switch"
+    part_number: "2074963"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Without power brakes. Hydraulic brake-light switch."
+  - slug: mopar-1829400
+    name: "Brake master cylinder, 1961 Plymouth, DeSoto and Chrysler, hydraulic switch"
+    part_number: "1829400"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Without power brakes. Hydraulic brake-light switch."
+  - slug: mopar-2275370
+    name: "Brake master cylinder, 1961 Plymouth, DeSoto and Chrysler, mechanical switch"
+    part_number: "2275370"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Without power brakes. Mechanical brake-light switch."
+  - slug: mopar-2275371
+    name: "Brake master cylinder, 1961 full-size, power brakes"
+    part_number: "2275371"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
+  - slug: mopar-1675213
+    name: "Power brake booster, 1961 full-size, bellows type"
+    part_number: "1675213"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes, bellows type."
+  - slug: mopar-1735620
+    name: "Power brake booster, 1961 full-size, cylinder type"
+    part_number: "1735620"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes, cylinder type."
+  - slug: mopar-2123040
+    name: "Power brake booster, 1961 full-size, cylinder type, ram manifold"
+    part_number: "2123040"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 with the ram intake manifold. Cylinder type."
+  - slug: mopar-2196776
+    name: "Rear leaf spring, 1961 Valiant"
+    part_number: "2196776"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a station wagon. Standard suspension."
+  - slug: mopar-2196780-1
+    name: "Rear leaf spring, 1961 Valiant wagon"
+    part_number: "2196780 / 2196781"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Standard suspension. Right and left differ."
+  - slug: mopar-2196778
+    name: "Rear leaf spring, 1961 Valiant, heavy duty"
+    part_number: "2196778"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a station wagon."
+  - slug: mopar-2196782-3
+    name: "Rear leaf spring, 1961 Valiant wagon, heavy duty"
+    part_number: "2196782 / 2196783"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon with the heavy-duty suspension. Right and left differ."
+  - slug: mopar-2240237
+    name: "Rear leaf spring, 1961 Plymouth"
+    part_number: "2240237"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a station wagon. Standard suspension."
+  - slug: mopar-2084902
+    name: "Rear leaf spring, 1961 Plymouth and Newport wagon, right"
+    part_number: "2084902"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder or two-door station wagon, both sides. Standard suspension."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 four-door station wagon. Right side. Standard suspension."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Right side. Standard suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Newport wagon only. Right side. Standard suspension."
+  - slug: mopar-2084903
+    name: "Rear leaf spring, 1961 Plymouth and Newport wagon, left"
+    part_number: "2084903"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 four-door station wagon. Left side. Standard suspension."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Left side. Standard suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Newport wagon only. Left side. Standard suspension."
+  - slug: mopar-2084914
+    name: "Rear leaf spring, 1961 Plymouth, heavy duty"
+    part_number: "2084914"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car, or a V8 sedan or two-door hardtop, with the heavy-duty suspension. Not a station wagon."
+  - slug: mopar-2240236
+    name: "Rear leaf spring, 1961 Plymouth V8 four-door hardtop and convertible, heavy duty"
+    part_number: "2240236"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 four-door hardtop or convertible with the heavy-duty suspension."
+  - slug: mopar-2084915
+    name: "Rear leaf spring, 1961 Plymouth and Newport wagon, heavy duty"
+    part_number: "2084915"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Chrysler: [Newport] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon with the heavy-duty suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Newport wagon only. Heavy-duty suspension."
+  - slug: mopar-2084911
+    name: "Rear leaf spring, 1961 DeSoto, Newport and Windsor, right"
+    part_number: "2084911"
+    fitments:
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side, without dual air conditioning. Standard suspension."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side, without dual air conditioning. Not a station wagon. Standard suspension."
+  - slug: mopar-2240611
+    name: "Rear leaf spring, 1961 DeSoto, Newport and Windsor, left"
+    part_number: "2240611"
+    fitments:
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side, or both sides on a car with front and rear (dual) air conditioning. Standard suspension."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side, or both sides on a car with front and rear (dual) air conditioning. Not a station wagon. Standard suspension."
+  - slug: mopar-2084907
+    name: "Rear leaf spring, 1961 New Yorker wagon"
+    part_number: "2084907"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Standard suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only. Standard suspension."
+  - slug: mopar-2084906
+    name: "Rear leaf spring, 1961 300-G"
+    part_number: "2084906"
+    fitments:
+      - vehicles: { Chrysler: ["300"] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Standard suspension."
+  - slug: mopar-2084905
+    name: "Rear leaf spring, 1961 New Yorker, heavy duty, right"
+    part_number: "2084905"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Right side. Not a station wagon."
+  - slug: mopar-2240239
+    name: "Rear leaf spring, 1961 New Yorker, heavy duty, left"
+    part_number: "2240239"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Left side. Not a station wagon."
+  - slug: mopar-2084910
+    name: "Rear leaf spring, 1961 New Yorker wagon, heavy duty"
+    part_number: "2084910"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon with the heavy-duty suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only. Heavy-duty suspension."
+  - slug: mopar-2072090
+    name: "Manual steering gear, 1961 Valiant, long worm shaft"
+    part_number: "2072090"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering. The worm shaft sticks out 4 11/16 in. from the gear."
+  - slug: mopar-2127132
+    name: "Manual steering gear, 1961 Valiant, short worm shaft"
+    part_number: "2127132"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering. The worm shaft sticks out 1 11/16 in. from the gear."
+  - slug: mopar-2072028
+    name: "Power steering gear, 1961 Valiant"
+    part_number: "2072028"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+  - slug: mopar-1946571
+    name: "Power steering gear, 1961 300-G"
+    part_number: "1946571"
+    fitments:
+      - vehicles: { Chrysler: ["300"] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+  - slug: mopar-1949992
+    name: "Three-speed manual transmission, 1961 Valiant"
+    part_number: "1949992"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed."
+  - slug: mopar-2125212
+    name: "Three-speed manual transmission, 1961 Plymouth six"
+    part_number: "2125212"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car, not the heavy-duty transmission."
+  - slug: mopar-2204472
+    name: "Three-speed manual transmission, 1961 Plymouth six, heavy duty"
+    part_number: "2204472"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with the heavy-duty transmission."
+  - slug: mopar-2124377
+    name: "Three-speed manual transmission, 1961 Plymouth V8"
+    part_number: "2124377"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car, not the heavy-duty transmission."
+  - slug: mopar-2124768
+    name: "Three-speed manual transmission, 1961 DeSoto and Plymouth V8 heavy duty"
+    part_number: "2124768"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with the heavy-duty transmission."
+      - vehicles: { DeSoto: [DeSoto] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed."
+  - slug: mopar-2205076
+    name: "Three-speed manual transmission, 1961 Newport"
+    part_number: "2205076"
+    fitments:
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed. Newport wagon only."
+  - slug: mopar-2204985
+    name: "Three-speed automatic transmission, 1961 Valiant 170"
+    part_number: "2204985"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "170 six. The transmission number is on the oil pan rail."
+  - slug: mopar-2204987
+    name: "Three-speed automatic transmission, 1961 Valiant 225"
+    part_number: "2204987"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six. The transmission number is on the oil pan rail."
+  - slug: mopar-2204986
+    name: "Three-speed automatic transmission, 1961 Plymouth six"
+    part_number: "2204986"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car. The transmission number is on the oil pan rail."
+  - slug: mopar-2204752
+    name: "Three-speed automatic transmission, 1961 Plymouth V8"
+    part_number: "2204752"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Police, heavy-duty and high-performance cars have different ones. The transmission number is on the oil pan rail."
+  - slug: mopar-2204753
+    name: "Three-speed automatic transmission, 1961 DeSoto, Chrysler and Imperial"
+    part_number: "2204753"
+    fitments:
+      - vehicles: { DeSoto: [DeSoto] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a high-performance engine. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: [Newport, Windsor, New Yorker, Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a police or heavy-duty car. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The transmission number is on the oil pan rail."
+  - slug: mopar-2204692
+    name: "Three-speed automatic transmission, 1961 383 and 413 police and heavy duty"
+    part_number: "2204692"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Chrysler: [Newport, Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine, police or heavy-duty car. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "413 engine, police or heavy-duty car. The transmission number is on the oil pan rail."
+  - slug: mopar-2204693
+    name: "Three-speed automatic transmission, 1961 ram manifold 383 and 300-G"
+    part_number: "2204693"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine with the ram intake manifold. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: ["300"] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "413 engine. The transmission number is on the oil pan rail."
+  - slug: mopar-2204695
+    name: "Three-speed automatic transmission, 1961 high-performance 361 and 383"
+    part_number: "2204695"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "High-performance 361 or 383. The transmission number is on the oil pan rail."
+  - slug: mopar-2260651
+    name: "Steel wheel, 14 x 5 in., 1961 Plymouth"
+    part_number: "2260651"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 in. Check the size stamped on the wheel."
+  - slug: mopar-2122453
+    name: "Steel wheel, 15 x 5 1/2 in., 1961 Plymouth"
+    part_number: "2122453"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 5 1/2 in. Check the size stamped on the wheel."
+  - slug: mopar-2122478
+    name: "Steel wheel, 15 x 6 in., 1961 Imperial"
+    part_number: "2122478"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in. Check the size stamped on the wheel."
+  - slug: mopar-2072726-7
+    name: "Front hub and brake drum, 1961 Valiant, not Detroit-built"
+    part_number: "2072726 / 2072727"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Car not built in Detroit. Right and left differ."
+  - slug: mopar-2200130-1
+    name: "Front hub and brake drum, 1961 Plymouth 11 x 2 in."
+    part_number: "2200130 / 2200131"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. front drum brakes. Not a station wagon. Right and left differ."
+  - slug: mopar-2200132-3
+    name: "Front hub and brake drum, 1961 Plymouth wagon 11 x 2 1/2 in."
+    part_number: "2200132 / 2200133"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Car not built in California. Right and left differ."
+  - slug: mopar-1948112-3
+    name: "Front hub and brake drum, 1961 DeSoto, Newport and Windsor 11 x 2 1/2 in."
+    part_number: "1948112 / 1948113"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Car built in California. Right and left differ."
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Right and left differ."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Not a station wagon. Right and left differ."
+  - slug: mopar-2084798-9
+    name: "Front hub and brake drum, 1961 full-size 12 in."
+    part_number: "2084798 / 2084799"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
+  - slug: mopar-1732294-5
+    name: "Front hub and brake drum, 1961 Imperial"
+    part_number: "1732294 / 1732295"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+  - slug: mopar-2200134-5
+    name: "Rear hub and brake drum, 1961 Plymouth 11 x 2 in."
+    part_number: "2200134 / 2200135"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. rear brakes. Right and left differ."
+  - slug: mopar-1734162-3
+    name: "Rear hub and brake drum, 1961 Plymouth 11 x 2 in., cast iron"
+    part_number: "1734162 / 1734163"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. rear brakes. Cast iron. Right and left differ."
+  - slug: mopar-1730826-7
+    name: "Rear hub and brake drum, 1961 DeSoto, Newport and Windsor 11 x 2 1/2 in."
+    part_number: "1730826 / 1730827"
+    fitments:
+      - vehicles: { DeSoto: [DeSoto], Chrysler: [Windsor] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Right and left differ."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Not a station wagon. Right and left differ."
+  - slug: mopar-2072705
+    name: "Rear brake drum, 1961 Valiant"
+    part_number: "2072705"
+    fitments:
+      - vehicles: { Plymouth: [Valiant] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/

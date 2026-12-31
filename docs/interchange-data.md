@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1183 parts for 1962–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1256 parts for 1961–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -165,6 +165,14 @@ confirmed the printed column for 156 of the 162 rows; the other six were checked
   where a row is limited to the 318, a police car or the plain Polara.
 - The 1962 Dart was a mid-size car and shares no A-body parts. The A-body Dodge that year was the Lancer.
 - Some rows cover only the Newport or only the New Yorker wagon. Those say so on the Town & Country entry.
+
+**The twelfth batch** (2026-12-31) is the 1961 car book, in five columns: Valiant, Plymouth, DeSoto,
+Chrysler and Imperial. The program confirmed the printed columns for 112 of the 121 rows; the other nine
+were checked by eye again.
+
+- This book has no Dodge column, so no 1961 Dodge is claimed, even where the 1962 book suggests one.
+- The scan has no text page for the front sway bar, so 1961 sway bars are missing.
+- The catalog gained DeSoto, the Chrysler Windsor and the Chrysler Saratoga.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
