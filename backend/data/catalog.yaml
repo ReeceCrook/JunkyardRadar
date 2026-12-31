@@ -783,6 +783,17 @@ makes:
           - { years: [1969, 1973] }
           - { years: [1974, 1978] }
           - { years: [1979, 1996] }
+      # Windsor 1939-61 and Saratoga 1939-52 and 1957-60 in the US (en.wikipedia.org, checked
+      # 2026-12-31).
+      - name: Windsor
+        generations:
+          - { years: [1939, 1942] }
+          - { years: [1946, 1961] }
+      - name: Saratoga
+        generations:
+          - { years: [1939, 1942] }
+          - { years: [1946, 1952] }
+          - { years: [1957, 1960] }
       # Its own make when new; the parts books list it with Chrysler.
       - name: Imperial
         aliases: [IMPERIAL LEBARON]
@@ -795,6 +806,25 @@ makes:
       - name: Sebring
         generations:
           - { years: [1995, 2010] }
+
+  # Model years from en.wikipedia.org, checked 2026-12-31. The 1961 cars had no series name.
+  - name: DeSoto
+    models:
+      - name: Firedome
+        generations:
+          - { years: [1952, 1959] }
+      - name: Fireflite
+        generations:
+          - { years: [1955, 1960] }
+      - name: Adventurer
+        generations:
+          - { years: [1956, 1960] }
+      - name: Firesweep
+        generations:
+          - { years: [1957, 1959] }
+      - name: DeSoto
+        generations:
+          - { years: [1961, 1961] }
 
   - name: Jeep
     models:
