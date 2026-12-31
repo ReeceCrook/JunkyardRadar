@@ -617,6 +617,19 @@
       },
       "InterchangePartIn": {
         "properties": {
+          "casting_numbers": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cast or stamped into it. Separate with \"/\"",
+            "title": "Casting Numbers"
+          },
           "fitments": {
             "items": {
               "$ref": "#/components/schemas/FitmentIn"
@@ -672,6 +685,17 @@
       },
       "InterchangePartOut": {
         "properties": {
+          "casting_numbers": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Casting Numbers"
+          },
           "fitments": {
             "items": {
               "$ref": "#/components/schemas/FitmentOut"
@@ -738,6 +762,7 @@
           "id",
           "name",
           "part_number",
+          "casting_numbers",
           "notes",
           "is_sample",
           "is_shared",
@@ -1117,6 +1142,51 @@
           "platform_codes"
         ],
         "title": "ModelOut",
+        "type": "object"
+      },
+      "NumberMatchOut": {
+        "description": "A library part that carries the number looked up.",
+        "properties": {
+          "matched_number": {
+            "title": "Matched Number",
+            "type": "string"
+          },
+          "matched_on": {
+            "description": "One casting can be finished into different parts, so that's a weaker match",
+            "enum": [
+              "part_number",
+              "casting_number"
+            ],
+            "title": "Matched On",
+            "type": "string"
+          },
+          "other_numbers": {
+            "description": "The rest of the pair, such as the other side's",
+            "items": {
+              "type": "string"
+            },
+            "title": "Other Numbers",
+            "type": "array"
+          },
+          "part": {
+            "$ref": "#/components/schemas/InterchangePartOut"
+          },
+          "vehicles": {
+            "items": {
+              "$ref": "#/components/schemas/VehicleRunOut"
+            },
+            "title": "Vehicles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "part",
+          "matched_on",
+          "matched_number",
+          "other_numbers",
+          "vehicles"
+        ],
+        "title": "NumberMatchOut",
         "type": "object"
       },
       "PlatformMember": {
@@ -1503,6 +1573,33 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VehicleRunOut": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "confirmed",
+              "disputed",
+              "sample"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "summary": {
+            "description": "Neighbouring years joined, e.g. \"Dodge W100, 1972\u20131974\"",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "confidence"
+        ],
+        "title": "VehicleRunOut",
         "type": "object"
       },
       "VoteIn": {
@@ -2631,6 +2728,61 @@
           }
         ],
         "summary": "Create Interchange Part",
+        "tags": [
+          "interchange"
+        ]
+      }
+    },
+    "/api/v1/interchange-parts/by-number": {
+      "get": {
+        "description": "Library parts with exactly this number, each with the vehicles it came from.",
+        "operationId": "look_up_part_number",
+        "parameters": [
+          {
+            "description": "Off a casting, tag or parts book",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "description": "Off a casting, tag or parts book",
+              "maxLength": 60,
+              "title": "Number",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NumberMatchOut"
+                  },
+                  "title": "Response Look Up Part Number",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Look Up Part Number",
         "tags": [
           "interchange"
         ]

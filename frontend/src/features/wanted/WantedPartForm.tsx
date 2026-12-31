@@ -1,5 +1,6 @@
 import { type SubmitEvent, useState } from 'react';
 
+import type { LibraryPart } from '@/api/library';
 import type { WantedPart, WantedPartCreate } from '@/api/wanted';
 import { Field, FormError, SubmitButton } from '@/components/form';
 
@@ -17,19 +18,21 @@ const MAX_CRITERIA = 10; // mirrors the backend limit
 
 interface Props {
   initial?: WantedPart;
+  /** Start a new part from this library part. */
+  from?: LibraryPart;
   submitLabel: string;
   busy: boolean;
   serverError: Error | null;
   onSubmit: (body: WantedPartCreate) => void;
 }
 
-export function WantedPartForm({ initial, submitLabel, busy, serverError, onSubmit }: Props) {
-  const [name, setName] = useState(initial?.name ?? '');
+export function WantedPartForm({ initial, from, submitLabel, busy, serverError, onSubmit }: Props) {
+  const [name, setName] = useState(initial?.name ?? from?.name ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
   const [criteria, setCriteria] = useState<CriterionDraft[]>(
     initial ? initial.criteria.map(draftFromCriterion) : [emptyDraft()],
   );
-  const [libraryId, setLibraryId] = useState(initial?.interchange_part?.id ?? null);
+  const [libraryId, setLibraryId] = useState(initial?.interchange_part?.id ?? from?.id ?? null);
   const [localError, setLocalError] = useState<Error | null>(null);
 
   function submit(e: SubmitEvent<HTMLFormElement>) {

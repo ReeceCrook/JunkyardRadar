@@ -132,6 +132,31 @@ export function mockWanted(initial: WantedPart[] = [], library: LibraryPart[] = 
     http.get('*/api/v1/catalog/body-styles', () => HttpResponse.json(bodyStyles)),
 
     http.get('*/api/v1/interchange-parts', () => HttpResponse.json(state.library)),
+    // Roughly the server's rule: exact, ignoring everything but letters and digits.
+    http.get('*/api/v1/interchange-parts/by-number', ({ request }) => {
+      const key = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const typed = key(new URL(request.url).searchParams.get('number') ?? '');
+      if (typed.length < 4) {
+        return HttpResponse.json({ detail: 'Enter the whole number' }, { status: 422 });
+      }
+      return HttpResponse.json(
+        state.library.flatMap((part): S['NumberMatchOut'][] => {
+          for (const matched_on of ['part_number', 'casting_number'] as const) {
+            const text = matched_on === 'part_number' ? part.part_number : part.casting_numbers;
+            const numbers = (text ?? '').split(' / ');
+            const matched_number = numbers.find((n) => key(n) === typed);
+            if (matched_number === undefined) continue;
+            const other_numbers = numbers.filter((n) => n !== matched_number);
+            const vehicles = part.fitments.map(({ summary, confidence }) => ({
+              summary,
+              confidence,
+            }));
+            return [{ part, matched_on, matched_number, other_numbers, vehicles }];
+          }
+          return [];
+        }),
+      );
+    }),
     http.post('*/api/v1/interchange-parts', async ({ request }) => {
       const body = (await request.json()) as S['InterchangePartIn'];
       state.requests.push({ method: 'POST', body });
@@ -235,6 +260,7 @@ export function libraryPart(overrides: Partial<LibraryPart> = {}): LibraryPart {
     id: 50,
     name: 'Rear axle',
     part_number: '123',
+    casting_numbers: null,
     notes: null,
     is_sample: false,
     is_shared: false,

@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter, field_v
 
 from app.models.interchange import InterchangePart, PartFitment
 from app.schemas.catalog import Ref
-from app.services import interchange
+from app.services import interchange, part_numbers
 from app.services.catalog import CatalogIndex
 from app.services.interchange import MAX_FITMENTS, Confidence, FitmentInput, SourceKind
 from app.services.vehicles import VehicleSpec, describe
@@ -57,6 +57,9 @@ class InterchangePartIn(BaseModel):
 
     name: str = Field(min_length=1, max_length=120)
     part_number: str | None = Field(default=None, max_length=60)
+    casting_numbers: str | None = Field(
+        default=None, max_length=200, description='Cast or stamped into it. Separate with "/"'
+    )
     notes: str | None = Field(default=None, max_length=2000)
     is_public: bool = Field(
         default=False, description="Let every user see it, use it and vote on its fitments"
@@ -125,6 +128,7 @@ class InterchangePartOut(BaseModel):
     id: int
     name: str
     part_number: str | None
+    casting_numbers: str | None
     notes: str | None
     is_sample: bool = Field(description="Made up to show the feature: never act on it")
     is_shared: bool = Field(description="From the shared library, so not editable")
@@ -146,6 +150,7 @@ class InterchangePartOut(BaseModel):
             id=part.id,
             name=part.name,
             part_number=part.part_number,
+            casting_numbers=part.casting_numbers,
             notes=part.notes if visible else None,
             is_sample=part.is_sample,
             is_shared=part.owner_id is None,
@@ -155,4 +160,41 @@ class InterchangePartOut(BaseModel):
             fitments=[FitmentOut.build(idx, part, f, viewer_id, votes or {}) for f in part.fitments]
             if visible
             else [],
+        )
+
+
+class VehicleRunOut(BaseModel):
+    summary: str = Field(description='Neighbouring years joined, e.g. "Dodge W100, 1972–1974"')
+    confidence: Confidence
+
+
+class NumberMatchOut(BaseModel):
+    """A library part that carries the number looked up."""
+
+    part: InterchangePartOut
+    matched_on: part_numbers.MatchedOn = Field(
+        description="One casting can be finished into different parts, so that's a weaker match"
+    )
+    matched_number: str
+    other_numbers: list[str] = Field(description="The rest of the pair, such as the other side's")
+    vehicles: list[VehicleRunOut]
+
+    @classmethod
+    def build(
+        cls,
+        idx: CatalogIndex,
+        m: part_numbers.NumberMatch,
+        viewer_id: int,
+        votes: Mapping[int, bool],
+    ) -> Self:
+        runs = [
+            VehicleRunOut(summary=describe(idx, r.vehicle), confidence=r.confidence)
+            for r in part_numbers.vehicle_runs(m.part, viewer_id)
+        ]
+        return cls(
+            part=InterchangePartOut.build(idx, m.part, viewer_id, votes),
+            matched_on=m.matched_on,
+            matched_number=m.matched_number,
+            other_numbers=m.others,
+            vehicles=sorted(runs, key=lambda r: r.summary),
         )

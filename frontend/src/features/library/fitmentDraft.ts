@@ -79,7 +79,7 @@ export function searchLibrary(library: LibraryPart[], search: string): LibraryPa
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
   return library.filter((p) => {
     const vehicles = p.fitments.map((f) => f.summary);
-    const text = [p.name, p.part_number, ...vehicles].join(' ').toLowerCase();
+    const text = [p.name, p.part_number, p.casting_numbers, ...vehicles].join(' ').toLowerCase();
     return words.every((w) => text.includes(w));
   });
 }

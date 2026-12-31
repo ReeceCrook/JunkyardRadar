@@ -25,7 +25,11 @@ export function LibraryPage() {
       </div>
       <p className="mb-6 max-w-2xl text-stone-600">
         Which vehicles carry the same part, and who says so. Choose a library part on your wanted
-        list and we&apos;ll watch for all of them.
+        list and we&apos;ll watch for all of them. Have a number off a part?{' '}
+        <Link to="/lookup" className="text-amber-700 underline">
+          Look it up
+        </Link>
+        .
       </p>
       {library.isPending ? (
         <Spinner label="Loading the library…" />
@@ -98,6 +102,9 @@ function LibraryCard({ part }: { part: LibraryPart }) {
           <h2 className="text-lg font-semibold">{part.name}</h2>
           {part.part_number && (
             <p className="text-sm text-stone-600">Part number {part.part_number}</p>
+          )}
+          {part.casting_numbers && (
+            <p className="text-sm text-stone-600">Casting number {part.casting_numbers}</p>
           )}
           {part.notes && <p className="text-sm text-stone-600">{part.notes}</p>}
         </div>

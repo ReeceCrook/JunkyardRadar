@@ -159,6 +159,7 @@ def create_part(
     *,
     name: str,
     part_number: str | None,
+    casting_numbers: str | None = None,
     notes: str | None,
     fitments: Sequence[FitmentInput],
     is_public: bool = False,
@@ -174,8 +175,9 @@ def create_part(
         )
     _validate(idx, fitments)
     part = InterchangePart(
-        owner_id=user.id, name=name, part_number=part_number, notes=notes, is_public=is_public
-    )
+        owner_id=user.id, name=name, part_number=part_number, casting_numbers=casting_numbers,
+        notes=notes, is_public=is_public,
+    )  # fmt: skip
     db.add(part)
     db.flush()
     replace_fitments(db, part, fitments)
@@ -191,6 +193,7 @@ def replace_part(
     *,
     name: str,
     part_number: str | None,
+    casting_numbers: str | None = None,
     notes: str | None,
     fitments: Sequence[FitmentInput],
     is_public: bool = False,
@@ -199,8 +202,11 @@ def replace_part(
     _validate(idx, fitments)
     # People confirmed that these vehicles carry *this* part, so a new name or number is a new
     # claim and starts again without votes.
-    same_part = (part.name, part.part_number) == (name, part_number)
+    same_part = (part.name, part.part_number, part.casting_numbers) == (
+        name, part_number, casting_numbers,
+    )  # fmt: skip
     part.name, part.part_number, part.notes = name, part_number, notes
+    part.casting_numbers = casting_numbers
     changed = replace_fitments(db, part, fitments, keep_unchanged=same_part)
     if part.is_public != is_public:
         part.is_public = is_public

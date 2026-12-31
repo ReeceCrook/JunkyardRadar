@@ -66,6 +66,7 @@ class PartSpec(_Strict):
     slug: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=80)
     name: str = Field(min_length=1, max_length=120)
     part_number: str | None = Field(default=None, max_length=60)
+    casting_numbers: str | None = Field(default=None, max_length=200)
     notes: str | None = None
     fitments: list[FitmentSpec] = Field(min_length=1, max_length=interchange.MAX_FITMENTS)
 
@@ -115,6 +116,7 @@ def _load(db: Session, spec: LibrarySpec, *, sample: bool) -> int:
         ]
         validate_vehicles(idx, [f.vehicle() for f in fitments], InterchangeValidationError)
         part.name, part.part_number, part.notes = ps.name, ps.part_number, ps.notes
+        part.casting_numbers = ps.casting_numbers
         part.retired_at = None
         db.add(part)
         db.flush()

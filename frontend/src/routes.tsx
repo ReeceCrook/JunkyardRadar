@@ -6,6 +6,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { LibraryPage } from './pages/LibraryPage';
 import { LibraryPartPage } from './pages/LibraryPartPage';
 import { LoginPage } from './pages/LoginPage';
+import { LookupPage } from './pages/LookupPage';
 import { MapPage } from './pages/MapPage';
 import { MatchesPage } from './pages/MatchesPage';
 import { NotFound } from './pages/NotFound';
@@ -37,6 +38,7 @@ export const routes: RouteObject[] = [
           { path: 'wanted', element: <WantedListPage /> },
           { path: 'wanted/new', element: <WantedPartPage /> },
           { path: 'wanted/:id', element: <WantedPartPage /> },
+          { path: 'lookup', element: <LookupPage /> },
           { path: 'library', element: <LibraryPage /> },
           { path: 'library/new', element: <LibraryPartPage /> },
           { path: 'library/:id', element: <LibraryPartPage /> },
