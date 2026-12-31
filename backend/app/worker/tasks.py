@@ -11,7 +11,7 @@ from sqlalchemy import select
 
 from app.db.session import get_sessionmaker
 from app.models.yard import Yard
-from app.services import ingestion
+from app.services import alerts, ingestion, matching
 from app.worker.celery_app import celery_app
 
 logger = logging.getLogger(__name__)
@@ -39,10 +39,27 @@ def ingest_all_yards() -> int:
 def ingest_yard(yard_id: int) -> dict[str, Any]:
     with get_sessionmaker()() as db:
         result = ingestion.ingest_yard(db, yard_id)
-    # M5: do NOT hand result.new_vehicle_ids to matching. Ingestion has already committed,
-    # and with acks_late a crash here means redelivery, which sees no "new" cars, so those
-    # IDs would be lost. Matching instead processes vehicles not yet matched (a DB marker),
-    # so it can always catch up. This task only nudges it to run sooner.
+    # Don't hand result.new_vehicle_ids to matching. Ingestion has already committed, and
+    # with acks_late a crash here means redelivery, which sees no "new" cars, so those IDs
+    # would be lost. Matching works from `matched_at IS NULL`; this only makes it run sooner.
+    if result.status == "succeeded":
+        match_pending.delay()
     summary = asdict(result)
     summary["new_vehicle_ids"] = len(result.new_vehicle_ids)  # keep the result payload small
     return summary
+
+
+@celery_app.task(name="app.worker.tasks.match_pending")
+def match_pending() -> dict[str, int]:
+    """Match every unmatched car and wanted part, then queue the emails."""
+    with get_sessionmaker()() as db:
+        result = matching.match_pending(db)
+    # Always, not just when something matched: emails may be waiting from an earlier failure.
+    send_alert_emails.delay()
+    return asdict(result)
+
+
+@celery_app.task(name="app.worker.tasks.send_alert_emails")
+def send_alert_emails() -> dict[str, int]:
+    with get_sessionmaker()() as db:
+        return asdict(alerts.send_pending(db))
