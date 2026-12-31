@@ -124,6 +124,10 @@ the printed column for 195 of the 200 rows; the other five were checked by eye a
   doesn't say what they fit, so they stay 1966 only.
 - Some wagon springs swap sides: the same number is the left one on one car and the right on another.
   The side is in each entry's note, not in the name.
+- **Correction to 1966 and 1967:** the model charts (1966 INF-6 to INF-8, 1967 INF-6 and INF-7) show the
+  Satellite was V8 only and never a station wagon until 1968, and that the Belvedere also came as a convertible.
+  43 six-cylinder and wagon claims for the Satellite were removed and the missing Belvedere convertibles
+  added. Check each year's model chart before entering its book.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
