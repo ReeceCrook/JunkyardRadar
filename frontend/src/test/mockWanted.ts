@@ -7,6 +7,7 @@ import { server } from './server';
 type S = components['schemas'];
 type WantedPart = S['WantedPartOut'];
 type CriterionIn = S['CriterionIn'];
+type LibraryPart = S['InterchangePartOut'];
 
 export const platforms: S['PlatformOut'][] = [
   {
@@ -91,9 +92,10 @@ function toCriterionOut(c: CriterionIn, id: number): S['CriterionOut'] {
   };
 }
 
-export function mockWanted(initial: WantedPart[] = []) {
+export function mockWanted(initial: WantedPart[] = [], library: LibraryPart[] = []) {
   const state = {
     parts: structuredClone(initial),
+    library: structuredClone(library),
     nextId: 100,
     requests: [] as { method: string; body: unknown }[],
   };
@@ -105,7 +107,8 @@ export function mockWanted(initial: WantedPart[] = []) {
     is_active: body.is_active,
     created_at: prev?.created_at ?? '2026-12-03T12:00:00Z',
     updated_at: '2026-12-03T12:00:00Z',
-    criteria: body.criteria.map((c, i) => toCriterionOut(c, id * 10 + i)),
+    criteria: (body.criteria ?? []).map((c, i) => toCriterionOut(c, id * 10 + i)),
+    interchange_part: state.library.find((p) => p.id === body.interchange_part_id) ?? null,
   });
 
   // Mirrors one real server rule so tests can exercise server-side errors.
@@ -127,6 +130,23 @@ export function mockWanted(initial: WantedPart[] = []) {
       HttpResponse.json(models[Number(params.id)] ?? []),
     ),
     http.get('*/api/v1/catalog/body-styles', () => HttpResponse.json(bodyStyles)),
+
+    http.get('*/api/v1/interchange-parts', () => HttpResponse.json(state.library)),
+    http.post('*/api/v1/interchange-parts', async ({ request }) => {
+      const body = (await request.json()) as S['InterchangePartIn'];
+      state.requests.push({ method: 'POST', body });
+      const part = libraryPart({ id: state.nextId++, name: body.name });
+      state.library.push(part);
+      return HttpResponse.json(part, { status: 201 });
+    }),
+    http.put('*/api/v1/interchange-parts/:id', async ({ request }) => {
+      const body = (await request.json()) as S['InterchangePartIn'];
+      state.requests.push({ method: 'PUT', body });
+      return HttpResponse.json(state.library[0]);
+    }),
+    http.delete('*/api/v1/interchange-parts/:id', () =>
+      HttpResponse.json({ detail: 'Still used on your wanted list by: Axle.' }, { status: 409 }),
+    ),
 
     http.get('*/api/v1/wanted-parts', () => HttpResponse.json(state.parts)),
     http.get('*/api/v1/wanted-parts/:id', ({ params }) => {
@@ -158,6 +178,8 @@ export function mockWanted(initial: WantedPart[] = []) {
           name: body.name ?? prev.name,
           notes: 'notes' in body ? body.notes : prev.notes,
           is_active: body.is_active ?? prev.is_active,
+          interchange_part_id:
+            'interchange_part_id' in body ? body.interchange_part_id : prev.interchange_part?.id,
           criteria: body.criteria ?? prev.criteria.map((c) => ({
           platform_id: c.platform?.id ?? null, make_id: c.make?.id ?? null,
           model_id: c.model?.id ?? null, year_start: c.year_start, year_end: c.year_end,
@@ -188,6 +210,37 @@ export function savedPart(overrides: Partial<WantedPart> = {}): WantedPart {
     created_at: '2026-12-01T12:00:00Z',
     updated_at: '2026-12-01T12:00:00Z',
     criteria: [toCriterionOut({ platform_id: 1, year_start: 1968, year_end: 1972 }, 11)],
+    interchange_part: null,
+    ...overrides,
+  };
+}
+
+/** A library part as the server would return it, fitting the 1970–1972 Chevelle. */
+export function libraryPart(overrides: Partial<LibraryPart> = {}): LibraryPart {
+  return {
+    id: 50,
+    name: 'Rear axle',
+    part_number: '123',
+    notes: null,
+    is_sample: false,
+    is_shared: false,
+    is_retired: false,
+    fitments: [
+      {
+        id: 500,
+        make: { id: 1, name: 'Chevrolet' },
+        model: { id: 10, name: 'Chevelle' },
+        year_start: 1970,
+        year_end: 1972,
+        body_style: null,
+        summary: 'Chevrolet Chevelle, 1970–1972',
+        source_kind: 'factory_book',
+        confidence: 'high',
+        source: 'Test book, p. 1',
+        source_url: null,
+        check_note: 'Lug count',
+      },
+    ],
     ...overrides,
   };
 }

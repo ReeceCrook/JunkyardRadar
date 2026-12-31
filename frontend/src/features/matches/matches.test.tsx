@@ -26,7 +26,11 @@ async function cars() {
 describe('matches page', () => {
   it('describes the car, where it is, and which part it is for', async () => {
     mockMatches({
-      matches: [match(1, { parts: [{ id: 1, name: 'Bumper', unconfirmed: true }] })],
+      matches: [
+        match(1, {
+          parts: [{ id: 1, name: 'Bumper', unconfirmed: true, listed: true, fit: null }],
+        }),
+      ],
       yards: [yard(1)],
     });
     renderRoute('/matches');
@@ -50,7 +54,7 @@ describe('matches page', () => {
   it('filters by part and yard, keeping the filters in the URL', async () => {
     mockWanted([savedPart(), savedPart({ id: 2, name: 'Mirror' })]);
     const [a, b] = [yard(1), yard(2)];
-    const mirror = [{ id: 2, name: 'Mirror', unconfirmed: false }];
+    const mirror = [{ id: 2, name: 'Mirror', unconfirmed: false, listed: true, fit: null }];
     mockMatches({
       yards: [a, b],
       matches: [

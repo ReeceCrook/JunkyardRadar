@@ -8,6 +8,7 @@ import { UserMenu } from './UserMenu';
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/wanted', label: 'Wanted list' },
+  { to: '/library', label: 'Part library' },
   { to: '/map', label: 'Map' },
   { to: '/matches', label: 'Matches' },
   { to: '/settings', label: 'Settings' },

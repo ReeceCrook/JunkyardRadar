@@ -60,7 +60,9 @@ export function match(id: number, { at = yard(1), parts, vehicle }: MatchOptions
       state: at.state,
       distance_miles: at.distance_miles,
     },
-    parts: parts ?? [{ id: 1, name: '12-bolt rear end', unconfirmed: false }],
+    parts: parts ?? [
+      { id: 1, name: '12-bolt rear end', unconfirmed: false, listed: true, fit: null },
+    ],
   };
 }
 

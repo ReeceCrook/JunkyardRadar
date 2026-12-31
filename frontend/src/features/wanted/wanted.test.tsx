@@ -93,6 +93,7 @@ describe('creating a wanted part', () => {
         name: '12-bolt rear end',
         notes: null,
         is_active: true,
+        interchange_part_id: null,
         criteria: [{ platform_id: 1, year_start: 1968, year_end: 1972, body_style_id: null }],
       },
     });

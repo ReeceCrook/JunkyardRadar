@@ -45,6 +45,17 @@ export function draftFromCriterion(c: Criterion): CriterionDraft {
   };
 }
 
+/** Nothing chosen or typed yet. */
+export function isBlank(d: CriterionDraft): boolean {
+  return (
+    d.platformId === null &&
+    d.makeId === null &&
+    d.yearStart === '' &&
+    d.yearEnd === '' &&
+    d.bodyStyleId === null
+  );
+}
+
 const YEAR = /^\d{4}$/;
 
 /** Returns the API payload, or a message describing what's missing. */

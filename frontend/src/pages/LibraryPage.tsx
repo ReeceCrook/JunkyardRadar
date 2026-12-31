@@ -1,0 +1,84 @@
+import { Link } from 'react-router';
+
+import { type LibraryPart, useDeleteLibraryPart, useLibrary } from '@/api/library';
+import { FormError } from '@/components/form';
+import { PageHeading } from '@/components/PageHeading';
+import { Spinner } from '@/components/Spinner';
+import { FitmentList } from '@/features/library/FitmentList';
+
+export function LibraryPage() {
+  const library = useLibrary();
+  return (
+    <section>
+      <div className="mb-2 flex items-center justify-between gap-4">
+        <PageHeading>Part library</PageHeading>
+        <Link
+          to="/library/new"
+          className="rounded-md bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700"
+        >
+          Add to library
+        </Link>
+      </div>
+      <p className="mb-6 max-w-2xl text-stone-600">
+        Which vehicles carry the same part, and who says so. Choose a library part on your wanted
+        list and we&apos;ll watch for all of them.
+      </p>
+      {library.isPending ? (
+        <Spinner label="Loading the library…" />
+      ) : library.isError ? (
+        <FormError error={library.error} />
+      ) : library.data.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-stone-300 p-8 text-center text-stone-600">
+          The library is empty. Add a part when you have a source for what it fits, such as a
+          factory parts book.
+        </p>
+      ) : (
+        <ul className="space-y-4" aria-label="Library parts">
+          {library.data.map((part) => (
+            <LibraryCard key={part.id} part={part} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function LibraryCard({ part }: { part: LibraryPart }) {
+  const remove = useDeleteLibraryPart();
+  return (
+    <li className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 className="text-lg font-semibold">{part.name}</h2>
+          {part.part_number && (
+            <p className="text-sm text-stone-600">Part number {part.part_number}</p>
+          )}
+          {part.notes && <p className="text-sm text-stone-600">{part.notes}</p>}
+        </div>
+        {part.is_shared ? (
+          <span className="text-sm text-stone-500">{part.is_sample ? 'Sample' : 'Shared'}</span>
+        ) : (
+          <div className="flex gap-3 text-sm">
+            <Link to={`/library/${String(part.id)}`} className="text-amber-700 underline">
+              Edit
+            </Link>
+            <button
+              type="button"
+              className="text-red-700 underline disabled:opacity-50"
+              disabled={remove.isPending}
+              onClick={() => {
+                if (window.confirm(`Remove "${part.name}" from your library?`)) {
+                  remove.mutate(part.id);
+                }
+              }}
+            >
+              Delete
+            </button>
+          </div>
+        )}
+      </div>
+      <FitmentList fitments={part.fitments} label={`Vehicles with ${part.name}`} />
+      <FormError error={remove.error} />
+    </li>
+  );
+}
