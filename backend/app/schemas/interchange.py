@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter, field_validator
@@ -57,7 +58,14 @@ class InterchangePartIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     part_number: str | None = Field(default=None, max_length=60)
     notes: str | None = Field(default=None, max_length=2000)
+    is_public: bool = Field(
+        default=False, description="Let every user see it, use it and vote on its fitments"
+    )
     fitments: list[FitmentIn] = Field(min_length=1, max_length=MAX_FITMENTS)
+
+
+class VoteIn(BaseModel):
+    fits: bool | None = Field(description="True: it fits. False: it doesn't. Null: no vote")
 
 
 class FitmentOut(BaseModel):
@@ -73,9 +81,19 @@ class FitmentOut(BaseModel):
     source: str
     source_url: str | None
     check_note: str | None
+    confirm_count: int = Field(description="Other users who say it fits")
+    dispute_count: int = Field(description="Other users who say it doesn't")
+    my_vote: bool | None = Field(description="True: fits. Only filled in by the library endpoints")
 
     @classmethod
-    def build(cls, idx: CatalogIndex, part: InterchangePart, f: PartFitment) -> Self:
+    def build(
+        cls,
+        idx: CatalogIndex,
+        part: InterchangePart,
+        f: PartFitment,
+        viewer_id: int,
+        votes: Mapping[int, bool],
+    ) -> Self:
         make, model = idx.makes.get(f.make_id), idx.models.get(f.model_id)
         body = idx.body_styles.get(f.body_style_id) if f.body_style_id else None
         return cls(
@@ -93,10 +111,13 @@ class FitmentOut(BaseModel):
                 ),
             ),
             source_kind=f.source_kind,
-            confidence=interchange.confidence(part, f),
+            confidence=interchange.confidence(part, f, viewer_id),
             source=f.source,
-            source_url=f.source_url,
+            source_url=interchange.link_for(part, f, viewer_id),
             check_note=f.check_note,
+            confirm_count=f.confirm_count,
+            dispute_count=f.dispute_count,
+            my_vote=votes.get(f.id),
         )  # fmt: skip
 
 
@@ -107,18 +128,31 @@ class InterchangePartOut(BaseModel):
     notes: str | None
     is_sample: bool = Field(description="Made up to show the feature: never act on it")
     is_shared: bool = Field(description="From the shared library, so not editable")
-    is_retired: bool = Field(description="Withdrawn from the shared library: matches nothing")
+    is_mine: bool
+    is_public: bool = Field(description="A user shares it with everyone")
+    is_retired: bool = Field(description="Withdrawn or no longer shared: matches nothing")
     fitments: list[FitmentOut]
 
     @classmethod
-    def build(cls, idx: CatalogIndex, part: InterchangePart) -> Self:
+    def build(
+        cls,
+        idx: CatalogIndex,
+        part: InterchangePart,
+        viewer_id: int,
+        votes: Mapping[int, bool] | None = None,
+    ) -> Self:
+        visible = interchange.is_visible_to(part, viewer_id)
         return cls(
             id=part.id,
             name=part.name,
             part_number=part.part_number,
-            notes=part.notes,
+            notes=part.notes if visible else None,
             is_sample=part.is_sample,
             is_shared=part.owner_id is None,
-            is_retired=part.retired_at is not None,
-            fitments=[FitmentOut.build(idx, part, f) for f in part.fitments],
+            is_mine=part.owner_id == viewer_id,
+            is_public=part.is_public,
+            is_retired=not visible,
+            fitments=[FitmentOut.build(idx, part, f, viewer_id, votes or {}) for f in part.fitments]
+            if visible
+            else [],
         )

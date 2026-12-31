@@ -252,6 +252,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/interchange-parts/{part_id}/fitments/{fitment_id}/vote': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Vote On Fitment
+     * @description Confirm or dispute a fitment that another user shared.
+     */
+    put: operations['vote_on_fitment'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/matches': {
     parameters: {
       query?: never;
@@ -546,12 +566,27 @@ export interface components {
        * Confidence
        * @enum {string}
        */
-      confidence: 'high' | 'medium' | 'low' | 'sample';
+      confidence: 'high' | 'medium' | 'low' | 'confirmed' | 'disputed' | 'sample';
+      /**
+       * Confirm Count
+       * @description Other users who say it fits
+       */
+      confirm_count: number;
+      /**
+       * Dispute Count
+       * @description Other users who say it doesn't
+       */
+      dispute_count: number;
       /** Id */
       id: number;
       /** @description Null if the catalog no longer has it */
       make: components['schemas']['Ref'] | null;
       model: components['schemas']['Ref'] | null;
+      /**
+       * My Vote
+       * @description True: fits. Only filled in by the library endpoints
+       */
+      my_vote: boolean | null;
       /** Source */
       source: string;
       /**
@@ -612,6 +647,12 @@ export interface components {
     InterchangePartIn: {
       /** Fitments */
       fitments: components['schemas']['FitmentIn'][];
+      /**
+       * Is Public
+       * @description Let every user see it, use it and vote on its fitments
+       * @default false
+       */
+      is_public: boolean;
       /** Name */
       name: string;
       /** Notes */
@@ -625,9 +666,16 @@ export interface components {
       fitments: components['schemas']['FitmentOut'][];
       /** Id */
       id: number;
+      /** Is Mine */
+      is_mine: boolean;
+      /**
+       * Is Public
+       * @description A user shares it with everyone
+       */
+      is_public: boolean;
       /**
        * Is Retired
-       * @description Withdrawn from the shared library: matches nothing
+       * @description Withdrawn or no longer shared: matches nothing
        */
       is_retired: boolean;
       /**
@@ -689,7 +737,7 @@ export interface components {
        * Confidence
        * @enum {string}
        */
-      confidence: 'high' | 'medium' | 'low' | 'sample';
+      confidence: 'high' | 'medium' | 'low' | 'confirmed' | 'disputed' | 'sample';
       /** Part Name */
       part_name: string;
       /** Source */
@@ -901,6 +949,14 @@ export interface components {
       msg: string;
       /** Error Type */
       type: string;
+    };
+    /** VoteIn */
+    VoteIn: {
+      /**
+       * Fits
+       * @description True: it fits. False: it doesn't. Null: no vote
+       */
+      fits: boolean | null;
     };
     /** WantedPartCreate */
     WantedPartCreate: {
@@ -1588,6 +1644,56 @@ export interface operations {
       };
       /** @description Still linked from the wanted list */
       409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  vote_on_fitment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        part_id: number;
+        fitment_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VoteIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InterchangePartOut'];
+        };
+      };
+      /** @description The shared library can't be edited here */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description No such part (or not yours) */
+      404: {
         headers: {
           [name: string]: unknown;
         };

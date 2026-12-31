@@ -130,7 +130,7 @@ class WantedPartOut(BaseModel):
             created_at=part.created_at,
             updated_at=part.updated_at,
             criteria=[CriterionOut.build(idx, c) for c in part.criteria],
-            interchange_part=InterchangePartOut.build(idx, part.interchange_part)
+            interchange_part=InterchangePartOut.build(idx, part.interchange_part, part.user_id)
             if part.interchange_part
             else None,
         )

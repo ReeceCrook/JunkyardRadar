@@ -1,6 +1,5 @@
 """Interchange: one part, every vehicle that carries it, and why a car was matched."""
 
-from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -11,7 +10,6 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.security import create_access_token
-from app.models.catalog import Make, Model
 from app.models.interchange import InterchangePart, PartFitment
 from app.models.notification import Notification, NotificationMatch
 from app.models.user import User
@@ -29,7 +27,7 @@ from app.services.interchange_loader import (
 )
 from app.services.matching import match_pending
 from app.services.users import set_location
-from tests.conftest import UserFactory, YardFactory
+from tests.conftest import Fits, UserFactory, YardFactory, model_ids
 from tests.test_alerts import Outbox, text_of
 from tests.test_matching import COS, World, car
 
@@ -45,28 +43,6 @@ def world(db: Session, make_yard: YardFactory) -> World:
 @pytest.fixture
 def owner(db: Session, user: User) -> User:
     return set_location(db, user, radius_miles=50, lat=COS[0], lng=COS[1])
-
-
-def _model(db: Session, make: str, model: str) -> tuple[int, int]:
-    row = db.execute(
-        select(Make.id, Model.id).join(Model).where(Make.name == make, Model.name == model)
-    ).one()
-    return row[0], row[1]
-
-
-@pytest.fixture
-def fits(db: Session) -> Callable[..., FitmentInput]:
-    """Test data only: none of these are claims about real parts."""
-
-    def _make(make: str, model: str, start: int, end: int, **extra: Any) -> FitmentInput:
-        make_id, model_id = _model(db, make, model)
-        extra = {"source_kind": "factory_book", "source": "Test book, p. 1", **extra}
-        return FitmentInput(make_id, model_id, start, end, **extra)
-
-    return _make
-
-
-Fits = Callable[..., FitmentInput]
 
 
 def add(db: Session, user: User, *fitments: FitmentInput, name: str = "Axle") -> InterchangePart:
@@ -321,7 +297,7 @@ def test_bad_library_entries_are_refused(db: Session, change: dict[str, Any], me
 
 def test_the_database_insists_on_a_source(db: Session, owner: User, fits: Fits) -> None:
     part = add(db, owner, fits("Dodge", "W100", 1973, 1973))
-    make_id, model_id = _model(db, "Dodge", "W100")
+    make_id, model_id = model_ids(db, "Dodge", "W100")
     db.add(
         PartFitment(
             interchange_part_id=part.id, make_id=make_id, model_id=model_id,
@@ -336,7 +312,7 @@ def test_the_database_insists_on_a_source(db: Session, owner: User, fits: Fits) 
 
 
 def _body(db: Session, **fitment: Any) -> dict[str, Any]:
-    make_id, model_id = _model(db, "Dodge", "W100")
+    make_id, model_id = model_ids(db, "Dodge", "W100")
     return {
         "name": "Rear axle",
         "part_number": "123",
@@ -384,7 +360,7 @@ def test_switching_between_vehicles_and_a_library_part(
     api: TestClient, db: Session, auth_headers: dict[str, str]
 ) -> None:
     part_id = api.post(API, json=_body(db), headers=auth_headers).json()["id"]
-    make_id, model_id = _model(db, "Dodge", "W100")
+    make_id, model_id = model_ids(db, "Dodge", "W100")
     vehicle = {"make_id": make_id, "model_id": model_id, "year_start": 1973, "year_end": 1973}
     wanted = api.post(WANTED, json={"name": "Axle", "criteria": [vehicle]}, headers=auth_headers)
     url = f"{WANTED}/{wanted.json()['id']}"

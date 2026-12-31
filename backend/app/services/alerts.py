@@ -180,7 +180,7 @@ def _describe(notification: Notification, distance_m: float | None) -> list[str]
             note = " (body style or engine not confirmed)" if match.unconfirmed else ""
             lines.append(f"  For: {match.wanted_part.name}{note}")
             if match.fitment is not None:
-                lines += _why(match.fitment, listed=match.listed)
+                lines += _why(match.fitment, notification.user_id, listed=match.listed)
     return [_one_line(line, keep_indent=True) for line in lines]
 
 
@@ -188,14 +188,16 @@ _HOW_SURE = {
     "high": "from the factory parts book",
     "medium": "from someone who has swapped or compared it",
     "low": "reported, not confirmed",
+    "confirmed": "shared by a user and confirmed by others",
+    "disputed": "DISPUTED: other users say it doesn't fit",
     "sample": "SAMPLE DATA, not a real fitment",
 }
 
 
-def _why(fitment: PartFitment, *, listed: bool) -> list[str]:
+def _why(fitment: PartFitment, viewer_id: int, *, listed: bool) -> list[str]:
     """Where the claim that this car carries the part comes from, and what could be wrong."""
     part = fitment.interchange_part
-    sure = _HOW_SURE[interchange.confidence(part, fitment)]
+    sure = _HOW_SURE[interchange.confidence(part, fitment, viewer_id)]
     lead = "Also in the part library" if listed else "Not a car you listed. Same part"
     lines = [f"    {lead}: {part.name} ({sure}). Source: {fitment.source}"]
     if fitment.check_note:

@@ -27,7 +27,7 @@ from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy import Engine, create_engine, text  # noqa: E402
+from sqlalchemy import Engine, create_engine, select, text  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app.core.config import get_settings  # noqa: E402
@@ -35,11 +35,13 @@ from app.core.security import create_access_token  # noqa: E402
 from app.db.geo import make_point  # noqa: E402
 from app.db.session import get_db  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.models.catalog import Make, Model  # noqa: E402
 from app.models.user import User  # noqa: E402
 from app.models.yard import Yard  # noqa: E402
 from app.models.zip_code import ZipCode  # noqa: E402
 from app.services.auth import register_user  # noqa: E402
 from app.services.catalog_loader import load_catalog  # noqa: E402
+from app.services.interchange import FitmentInput  # noqa: E402
 
 get_settings.cache_clear()
 
@@ -187,3 +189,25 @@ def make_yard(db: Session) -> YardFactory:
         return yard
 
     return _make
+
+
+def model_ids(db: Session, make: str, model: str) -> tuple[int, int]:
+    row = db.execute(
+        select(Make.id, Model.id).join(Model).where(Make.name == make, Model.name == model)
+    ).one()
+    return row[0], row[1]
+
+
+@pytest.fixture
+def fits(db: Session) -> Callable[..., FitmentInput]:
+    """Test data only: none of these are claims about real parts."""
+
+    def _make(make: str, model: str, start: int, end: int, **extra: Any) -> FitmentInput:
+        make_id, model_id = model_ids(db, make, model)
+        extra = {"source_kind": "factory_book", "source": "Test book, p. 1", **extra}
+        return FitmentInput(make_id, model_id, start, end, **extra)
+
+    return _make
+
+
+Fits = Callable[..., FitmentInput]

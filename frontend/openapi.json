@@ -397,10 +397,22 @@
               "high",
               "medium",
               "low",
+              "confirmed",
+              "disputed",
               "sample"
             ],
             "title": "Confidence",
             "type": "string"
+          },
+          "confirm_count": {
+            "description": "Other users who say it fits",
+            "title": "Confirm Count",
+            "type": "integer"
+          },
+          "dispute_count": {
+            "description": "Other users who say it doesn't",
+            "title": "Dispute Count",
+            "type": "integer"
           },
           "id": {
             "title": "Id",
@@ -426,6 +438,18 @@
                 "type": "null"
               }
             ]
+          },
+          "my_vote": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "True: fits. Only filled in by the library endpoints",
+            "title": "My Vote"
           },
           "source": {
             "title": "Source",
@@ -477,7 +501,10 @@
           "confidence",
           "source",
           "source_url",
-          "check_note"
+          "check_note",
+          "confirm_count",
+          "dispute_count",
+          "my_vote"
         ],
         "title": "FitmentOut",
         "type": "object"
@@ -599,6 +626,12 @@
             "title": "Fitments",
             "type": "array"
           },
+          "is_public": {
+            "default": false,
+            "description": "Let every user see it, use it and vote on its fitments",
+            "title": "Is Public",
+            "type": "boolean"
+          },
           "name": {
             "maxLength": 120,
             "minLength": 1,
@@ -650,8 +683,17 @@
             "title": "Id",
             "type": "integer"
           },
+          "is_mine": {
+            "title": "Is Mine",
+            "type": "boolean"
+          },
+          "is_public": {
+            "description": "A user shares it with everyone",
+            "title": "Is Public",
+            "type": "boolean"
+          },
           "is_retired": {
-            "description": "Withdrawn from the shared library: matches nothing",
+            "description": "Withdrawn or no longer shared: matches nothing",
             "title": "Is Retired",
             "type": "boolean"
           },
@@ -699,6 +741,8 @@
           "notes",
           "is_sample",
           "is_shared",
+          "is_mine",
+          "is_public",
           "is_retired",
           "fitments"
         ],
@@ -816,6 +860,8 @@
               "high",
               "medium",
               "low",
+              "confirmed",
+              "disputed",
               "sample"
             ],
             "title": "Confidence",
@@ -1457,6 +1503,27 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VoteIn": {
+        "properties": {
+          "fits": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "True: it fits. False: it doesn't. Null: no vote",
+            "title": "Fits"
+          }
+        },
+        "required": [
+          "fits"
+        ],
+        "title": "VoteIn",
         "type": "object"
       },
       "WantedPartCreate": {
@@ -2722,6 +2789,79 @@
           }
         ],
         "summary": "Replace Interchange Part",
+        "tags": [
+          "interchange"
+        ]
+      }
+    },
+    "/api/v1/interchange-parts/{part_id}/fitments/{fitment_id}/vote": {
+      "put": {
+        "description": "Confirm or dispute a fitment that another user shared.",
+        "operationId": "vote_on_fitment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "title": "Part Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fitment_id",
+            "required": true,
+            "schema": {
+              "title": "Fitment Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterchangePartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "The shared library can't be edited here"
+          },
+          "404": {
+            "description": "No such part (or not yours)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Vote On Fitment",
         "tags": [
           "interchange"
         ]

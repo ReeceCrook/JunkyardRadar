@@ -5,7 +5,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, status
 
 from app.api.deps import CurrentUser, DbSession
-from app.schemas.interchange import InterchangePartIn, InterchangePartOut
+from app.schemas.interchange import InterchangePartIn, InterchangePartOut, VoteIn
 from app.services import interchange
 from app.services.catalog import CatalogIndex
 
@@ -23,7 +23,8 @@ def _http_error(exc: Exception) -> HTTPException:
             return HTTPException(status.HTTP_404_NOT_FOUND, "Library part not found")
         case interchange.InterchangePartReadOnlyError():
             return HTTPException(
-                status.HTTP_403_FORBIDDEN, "Shared library parts can't be edited here"
+                status.HTTP_403_FORBIDDEN,
+                "Only the person who added a part can change it, and only others can vote on it",
             )
         case interchange.InterchangePartInUseError():
             return HTTPException(status.HTTP_409_CONFLICT, str(exc))
@@ -40,8 +41,10 @@ _ERRORS = (
 
 @router.get("")
 def list_interchange_parts(user: CurrentUser, db: DbSession) -> list[InterchangePartOut]:
-    idx = CatalogIndex.load(db)
-    return [InterchangePartOut.build(idx, p) for p in interchange.list_visible(db, user)]
+    idx, votes = CatalogIndex.load(db), interchange.votes_by(db, user)
+    return [
+        InterchangePartOut.build(idx, p, user.id, votes) for p in interchange.list_visible(db, user)
+    ]
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
@@ -53,11 +56,11 @@ def create_interchange_part(
         part = interchange.create_part(
             db, user, idx,
             name=body.name, part_number=body.part_number or None, notes=body.notes or None,
-            fitments=[f.to_input() for f in body.fitments],
+            fitments=[f.to_input() for f in body.fitments], is_public=body.is_public,
         )  # fmt: skip
     except _ERRORS as exc:
         raise _http_error(exc) from None
-    return InterchangePartOut.build(idx, part)
+    return InterchangePartOut.build(idx, part, user.id)
 
 
 @router.get("/{part_id}", responses=_NOT_FOUND)
@@ -66,7 +69,9 @@ def get_interchange_part(part_id: int, user: CurrentUser, db: DbSession) -> Inte
         part = interchange.get_visible(db, user, part_id)
     except _ERRORS as exc:
         raise _http_error(exc) from None
-    return InterchangePartOut.build(CatalogIndex.load(db), part)
+    return InterchangePartOut.build(
+        CatalogIndex.load(db), part, user.id, interchange.votes_by(db, user)
+    )
 
 
 @router.put("/{part_id}", responses={**_NOT_FOUND, **_READ_ONLY})
@@ -78,11 +83,11 @@ def replace_interchange_part(
         part = interchange.replace_part(
             db, user, idx, part_id,
             name=body.name, part_number=body.part_number or None, notes=body.notes or None,
-            fitments=[f.to_input() for f in body.fitments],
+            fitments=[f.to_input() for f in body.fitments], is_public=body.is_public,
         )  # fmt: skip
     except _ERRORS as exc:
         raise _http_error(exc) from None
-    return InterchangePartOut.build(idx, part)
+    return InterchangePartOut.build(idx, part, user.id)
 
 
 @router.delete(
@@ -95,3 +100,17 @@ def delete_interchange_part(part_id: int, user: CurrentUser, db: DbSession) -> N
         interchange.delete_part(db, user, part_id)
     except _ERRORS as exc:
         raise _http_error(exc) from None
+
+
+@router.put("/{part_id}/fitments/{fitment_id}/vote", responses={**_NOT_FOUND, **_READ_ONLY})
+def vote_on_fitment(
+    part_id: int, fitment_id: int, body: VoteIn, user: CurrentUser, db: DbSession
+) -> InterchangePartOut:
+    """Confirm or dispute a fitment that another user shared."""
+    try:
+        part = interchange.vote(db, user, part_id, fitment_id, body.fits)
+    except _ERRORS as exc:
+        raise _http_error(exc) from None
+    return InterchangePartOut.build(
+        CatalogIndex.load(db), part, user.id, interchange.votes_by(db, user)
+    )

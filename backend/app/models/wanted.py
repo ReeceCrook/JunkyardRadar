@@ -45,9 +45,9 @@ class WantedPart(TimestampMixin, Base):
     notes: Mapped[str | None] = mapped_column(Text)
     # Paused parts keep their criteria but don't alert (found one, or on hold).
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
-    # Never deleted while in use (services.interchange), hence no ON DELETE.
+    # Parts are retired, not deleted, so this only fires if the part's owner is deleted.
     interchange_part_id: Mapped[int | None] = mapped_column(
-        ForeignKey("interchange_parts.id"), index=True
+        ForeignKey("interchange_parts.id", ondelete="SET NULL"), index=True
     )
     # NULL = needs matching against current inventory. Reset (always with a SQL UPDATE, see
     # services.matching) when the criteria, the interchange part or

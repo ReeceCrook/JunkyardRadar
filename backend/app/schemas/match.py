@@ -21,12 +21,12 @@ class MatchFit(BaseModel):
     check_note: str | None
 
     @classmethod
-    def from_model(cls, f: PartFitment) -> Self:
+    def from_model(cls, f: PartFitment, viewer_id: int) -> Self:
         return cls(
             part_name=f.interchange_part.name,
-            confidence=interchange.confidence(f.interchange_part, f),
+            confidence=interchange.confidence(f.interchange_part, f, viewer_id),
             source=f.source,
-            source_url=f.source_url,
+            source_url=interchange.link_for(f.interchange_part, f, viewer_id),
             check_note=f.check_note,
         )
 
@@ -47,7 +47,7 @@ class MatchedPart(BaseModel):
             name=m.wanted_part.name,
             unconfirmed=m.unconfirmed,
             listed=m.listed,
-            fit=MatchFit.from_model(m.fitment) if m.fitment else None,
+            fit=MatchFit.from_model(m.fitment, m.wanted_part.user_id) if m.fitment else None,
         )
 
 

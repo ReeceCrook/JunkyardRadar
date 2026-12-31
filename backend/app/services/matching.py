@@ -44,7 +44,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models.catalog import ModelGeneration
-from app.models.interchange import PartFitment
+from app.models.interchange import InterchangePart, PartFitment
 from app.models.notification import Notification, NotificationMatch
 from app.models.user import User
 from app.models.wanted import WantedPart, WantedPartCriterion
@@ -54,6 +54,8 @@ logger = logging.getLogger(__name__)
 
 VEHICLE_BATCH = 500
 PART_BATCH = 200
+# Users who must say a shared fitment is wrong (and outnumber those who confirm it).
+DISPUTES_TO_STOP = 2
 
 
 @dataclass
@@ -197,10 +199,27 @@ def _criterion_fits_vehicle() -> ColumnElement[bool]:
 
 
 def _fitment_fits_vehicle() -> ColumnElement[bool]:
-    f, v = PartFitment, YardVehicle
+    f, p, v = PartFitment, InterchangePart, YardVehicle
     return and_(
         f.interchange_part_id == WantedPart.interchange_part_id,
         f.retired_at.is_(None),
+        # Checked here too, because an owner can stop sharing a part others have linked to.
+        exists().where(
+            p.id == f.interchange_part_id,
+            p.retired_at.is_(None),
+            or_(
+                p.owner_id.is_(None),
+                p.owner_id == WantedPart.user_id,
+                # Enough people said it's wrong: stop sending others to look at it.
+                and_(
+                    p.is_public,
+                    or_(
+                        f.dispute_count < DISPUTES_TO_STOP,
+                        f.dispute_count <= f.confirm_count,
+                    ),
+                ),
+            ),
+        ),
         f.model_id == v.model_id,
         v.year.between(f.year_start, f.year_end),
         _body_fits(f.body_style_id.expression),
