@@ -36,14 +36,30 @@ class _Strict(BaseModel):
 
 
 class FitmentSpec(_Strict):
-    make: str
-    model: str
+    """One vehicle (`make` and `model`), or several that share the rest (`vehicles`)."""
+
+    make: str | None = None
+    model: str | None = None
+    vehicles: dict[str, list[str]] | None = Field(default=None, min_length=1)
     years: tuple[int, int]
     body_style: str | None = None
     source_kind: SourceKind
     source: str = Field(min_length=3, max_length=300)
     source_url: HttpUrl | None = None
     check: str | None = Field(default=None, max_length=300)
+
+    @model_validator(mode="after")
+    def _one_way(self) -> Self:
+        if (self.make is None) != (self.model is None) or (self.make is None) == (
+            self.vehicles is None
+        ):
+            raise ValueError("give a make and model, or vehicles, not both")
+        return self
+
+    def names(self) -> list[tuple[str, str]]:
+        if self.make is not None and self.model is not None:
+            return [(self.make, self.model)]
+        return [(make, m) for make, models in (self.vehicles or {}).items() for m in models]
 
 
 class PartSpec(_Strict):
@@ -94,7 +110,9 @@ def _load(db: Session, spec: LibrarySpec, *, sample: bool) -> int:
         ) or InterchangePart(slug=ps.slug, is_sample=sample)
         if part.is_sample != sample:
             raise InterchangeValidationError(f"{ps.slug} is in both the library and the samples")
-        fitments = [_to_input(db, ps.slug, f) for f in ps.fitments]
+        fitments = [
+            _to_input(db, ps.slug, f, make, model) for f in ps.fitments for make, model in f.names()
+        ]
         validate_vehicles(idx, [f.vehicle() for f in fitments], InterchangeValidationError)
         part.name, part.part_number, part.notes = ps.name, ps.part_number, ps.notes
         part.retired_at = None
@@ -118,14 +136,16 @@ def _load(db: Session, spec: LibrarySpec, *, sample: bool) -> int:
     return len(spec.parts)
 
 
-def _to_input(db: Session, slug: str, f: FitmentSpec) -> FitmentInput:
+def _to_input(
+    db: Session, slug: str, f: FitmentSpec, make_name: str, model_name: str
+) -> FitmentInput:
     model = db.scalar(
         select(Model)
         .join(Make)
-        .where(Make.name == f.make, Model.name == f.model, Model.retired_at.is_(None))
+        .where(Make.name == make_name, Model.name == model_name, Model.retired_at.is_(None))
     )
     if model is None:
-        raise InterchangeValidationError(f"{slug}: no {f.make} {f.model} in the catalog")
+        raise InterchangeValidationError(f"{slug}: no {make_name} {model_name} in the catalog")
     body_id = None
     if f.body_style is not None:
         body_id = db.scalar(select(BodyStyle.id).where(BodyStyle.code == f.body_style))

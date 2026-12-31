@@ -2,8 +2,8 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has nine 1973 Mopar axle shafts, read by eye
-from the maker's parts book. No single free source covers classic vehicles broadly. The rest of
+The shared library (`backend/data/interchange.yaml`) has 136 parts for 1972–74 Chrysler Corp. cars,
+read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
 ## Usable
@@ -37,7 +37,7 @@ name the publisher. We don't copy from those.
 
 **The 1973 book reads well by machine.** It's a clean 1,276-page scan with a column for each car
 line, and page INF-7 says which models each line covers. `tools/parts_books/read_1973_mopar.py`
-was compared by eye on four pages (about 150 rows):
+was first compared by eye on four pages (about 150 rows):
 
 - The car-line marks were right on every row. Two part numbers had a wrong digit (neither is in the
   book's own number index, so checking against it catches them), and a few rows were missed.
@@ -46,6 +46,18 @@ was compared by eye on four pages (about 150 rows):
 - It doesn't read the conditions beside each number ("w/8 3/4 gear", "except station wagon"). They
   decide whether the part fits, so each entry still has to be checked against the page.
 - One book covers one year. A part gains other years only when their books list the same number.
+
+**The first batch** (2026-12-31) covers axles, brakes, suspension, steering, transmissions and steel
+wheels on 17 models. All 136 parts were read from the 1973 book. The axle and front suspension
+pages of the 1972 and 1974 books were read too, which gave 51 parts more than one year. The
+other groups haven't been checked in those books, so those parts claim 1973 only.
+
+- Each entry was read from the page image, then compared with the machine's separate reading of
+  the 1973 page. Where the machine disagreed or missed a row, the page was looked at again.
+- A car line covers several models. If the page's condition rules one out (a four-door spring on
+  a Duster, a 340 gearbox on a Satellite), it's left out, using the book's own model chart.
+- Left out as unclear: 1974 strut 3402863 (overwritten by hand), 1974 carrier 3723072 (listed for
+  cars whose housing isn't), and some 1972 carriers marked "P2, D2".
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

@@ -278,7 +278,7 @@ Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 - [x] M5 matching + alerts + email
 - [x] M6 dashboard, map, match feed UI
 - [x] M7 seed, polish, README screenshots
-- [ ] M8 part interchange: built, but the shared library has only nine sourced parts so far
+- [ ] M8 part interchange: built, but the shared library covers only 1972–74 Mopar cars so far
 
 ## Decisions (agreed 2026-11-29)
 

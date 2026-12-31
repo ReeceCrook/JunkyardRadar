@@ -541,6 +541,19 @@ makes:
       - name: Coronet
         generations:
           - { years: [1965, 1976], platform: MOPAR-B }
+      - name: Polara
+        generations:
+          - { years: [1960, 1961] }
+          - { years: [1962, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+      - name: Monaco
+        aliases: [ROYAL MONACO]
+        generations:
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1978] }
+          - { years: [1990, 1992] }
       - name: Super Bee
         aliases: [SUPERBEE]
         generations:
@@ -617,6 +630,15 @@ makes:
   - name: Plymouth
     aliases: [PLYM]
     models:
+      - name: Fury
+        aliases: [FURY I, FURY II, FURY III, SPORT FURY]
+        generations:
+          - { years: [1956, 1961] }
+          - { years: [1962, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1974] }
+          - { years: [1975, 1978] }
       - name: Road Runner
         aliases: [ROADRUNNER]
         generations:
@@ -659,7 +681,28 @@ makes:
       - name: Town & Country
         aliases: [TOWN AND COUNTRY, TOWN COUNTRY]
         generations:
+          - { years: [1941, 1988] }
           - { years: [1990, 2016] }
+      - name: Newport
+        generations:
+          - { years: [1961, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1978] }
+          - { years: [1979, 1981] }
+      - name: New Yorker
+        generations:
+          - { years: [1946, 1964] }
+          - { years: [1965, 1968] }
+          - { years: [1969, 1973] }
+          - { years: [1974, 1978] }
+          - { years: [1979, 1996] }
+      # Its own make when new; the parts books list it with Chrysler.
+      - name: Imperial
+        aliases: [IMPERIAL LEBARON]
+        generations:
+          - { years: [1955, 1975] }
+          - { years: [1981, 1983] }
       - name: PT Cruiser
         generations:
           - { years: [2001, 2010] }

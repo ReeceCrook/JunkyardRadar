@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -244,6 +245,20 @@ def test_the_committed_library_loads_and_holds_no_samples(db: Session) -> None:
     for part in read_library(SAMPLE_PATH).parts:
         assert part.name.startswith("SAMPLE ")
         assert all("Invented" in f.source for f in part.fitments)
+
+
+def test_one_entry_can_name_several_vehicles(db: Session) -> None:
+    both = {"vehicles": {"Dodge": ["W100", "D100"]}, "years": [1973, 1973], "check": "Lugs"}
+    load_library(db, _spec(both))
+    rows = db.scalars(select(PartFitment)).all()
+    assert len({f.model_id for f in rows}) == 2
+    assert {(f.source, f.check_note) for f in rows} == {("Test book, p. 1", "Lugs")}
+
+
+@pytest.mark.parametrize("extra", [{"vehicles": {"Dodge": ["D100"]}}, {"model": None}])
+def test_an_entry_names_vehicles_one_way(extra: dict[str, Any]) -> None:
+    with pytest.raises(ValidationError, match="not both"):
+        _spec({**W100, **extra})
 
 
 def test_samples_never_load_in_production(db: Session, monkeypatch: pytest.MonkeyPatch) -> None:
