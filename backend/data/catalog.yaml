@@ -562,10 +562,32 @@ makes:
         generations:
           - { years: [1970, 1974], platform: MOPAR-E }
           - { years: [2008, 2023], platform: MOPAR-LC }
+      # Full-size 1960-61 and mid-size 1962 Darts aren't A-bodies (1961 and 1962 model charts).
       - name: Dart
         generations:
+          - { years: [1960, 1961] }
+          - { years: [1962, 1962] }
           - { years: [1963, 1976], platform: MOPAR-A }
           - { years: [2013, 2016] }
+      # The Valiant-based compact; 1955-59 "Lancer" was only a hardtop trim name. 1961-62 model
+      # charts in the parts books; 1985-89 from en.wikipedia.org, checked 2026-12-31.
+      - name: Lancer
+        generations:
+          - { years: [1961, 1962], platform: MOPAR-A }
+          - { years: [1985, 1989] }
+      # Sold as the Dart 330 and Dart 440 in 1962. Years from the 1962-65 parts books' model charts.
+      - name: "330"
+        aliases: [DART 330]
+        generations:
+          - { years: [1962, 1964] }
+      - name: "440"
+        aliases: [DART 440]
+        generations:
+          - { years: [1962, 1964] }
+      - name: "880"
+        aliases: [CUSTOM 880]
+        generations:
+          - { years: [1962, 1965] }
       - name: Demon
         generations:
           - { years: [1971, 1972], platform: MOPAR-A }
@@ -703,6 +725,11 @@ makes:
           - { years: [1954, 1961] }
           - { years: [1962, 1964] }
           - { years: [1965, 1970], platform: MOPAR-B }
+      # 1954-64 (en.wikipedia.org, checked 2026-12-31; 1961-64 also in the parts books).
+      - name: Savoy
+        generations:
+          - { years: [1954, 1961] }
+          - { years: [1962, 1964] }
       - name: Satellite
         generations:
           - { years: [1965, 1974], platform: MOPAR-B }
