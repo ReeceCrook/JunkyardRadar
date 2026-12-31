@@ -28,7 +28,7 @@
 #         source: "Dodge truck parts catalog, 19XX-XX, group 3, page X"
 #         check: 5-lug or 8-lug, and which side of the axle
 parts:
-  # 1960-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
+  # 1959-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
   # on 2026-12-31. Only years whose book was checked are claimed. Car lines map to models on page
   # INF-7 of each book. Where a line's models didn't all come with the engine or body an entry
   # needs, only those that did are listed. Paired numbers are right / left.
@@ -19329,10 +19329,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
   - slug: mopar-1829266
-    name: "Rear axle shaft, 1960-64 B-body and Chrysler"
+    name: "Rear axle shaft, 1959-64 B-body and Chrysler"
     part_number: "1829266"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Sure-Grip axle."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip axle."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-6"
@@ -19344,7 +19356,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-6"
         source_url: https://mymopar.com/parts-manuals/
         check: "Sure-Grip axle."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
@@ -19403,9 +19415,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "426 maximum-performance engine."
   - slug: mopar-1829267
-    name: "Rear axle shaft, 1960-64 Imperial"
+    name: "Rear axle shaft, 1959-64 Imperial"
     part_number: "1829267"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip axle."
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -20185,10 +20203,28 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Heavy-duty suspension. Left side."
   - slug: mopar-1671437
-    name: "Front sway bar, 1960-64 full-size"
+    name: "Front sway bar, 1959-64 full-size"
     part_number: "1671437"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. The car must have a sway bar; not all do."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do. Windsor wagon only."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-5"
@@ -20231,9 +20267,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
   - slug: mopar-1672964
-    name: "Front sway bar, 1960-65 Imperial and 1960-62 New Yorker"
+    name: "Front sway bar, 1959-65 Imperial, 1959-62 New Yorker and 1959 DeSoto"
     part_number: "1672964"
     fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer], Chrysler: [Saratoga, New Yorker, "300", Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do. New Yorker wagon only."
       - vehicles: { Chrysler: [Saratoga, New Yorker, "300", Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -20280,7 +20328,7 @@ parts:
     name: "Manual steering gear, 1960-64 full-size"
     part_number: "2201622"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 19, text page 19-3"
@@ -20292,7 +20340,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 19, text page 19-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) steering. The type with a steering gear coupling. Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-5"
@@ -20367,10 +20415,16 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "V8 car with power steering."
   - slug: mopar-1733763
-    name: "Power steering gear, 1960-64 full-size"
+    name: "Power steering gear, 1959-64 full-size"
     part_number: "1733763"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 19, text page 19-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 19, text page 19-8"
@@ -20382,7 +20436,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 19, text page 19-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power steering, without the ram intake manifold."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 19, text page 19-10"
@@ -20793,9 +20847,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "426 engine. 14 x 6 1/2 in. Check the size stamped on the wheel."
   - slug: mopar-1948155
-    name: "Steel wheel, 15 x 6 in., 1962-66 Imperial"
+    name: "Steel wheel, 15 x 6 in., 1959-66 Imperial"
     part_number: "1948155"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in. Check the size stamped on the wheel."
       - vehicles: { Chrysler: [Imperial] }
         years: [1962, 1962]
         source_kind: factory_book
@@ -21291,10 +21351,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.55 ratio, without Sure-Grip. Small 1 3/8 in. pinion stem. Not a Polara 500. The ratio is on a metal tag."
   - slug: mopar-1828517
-    name: "Differential and carrier, 8 3/4 in., 3.91, 1960-63 (1828517)"
+    name: "Differential and carrier, 8 3/4 in., 3.91, 1959-63 (1828517)"
     part_number: "1828517"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.91 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.91 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -21306,7 +21378,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.91 ratio, without Sure-Grip. V8 car. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -21482,16 +21554,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "V8 car. Large 1 3/4 in. pinion stem. Sure-Grip cars have a different shaft."
   - slug: mopar-1675448
-    name: "Rear axle shaft, 1960-63 full-size"
+    name: "Rear axle shaft, 1959-63 full-size"
     part_number: "1675448"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip cars have a different shaft."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-6"
         source_url: https://mymopar.com/parts-manuals/
         check: "Sure-Grip cars have a different shaft."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-10"
@@ -21510,9 +21588,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Sure-Grip cars have a different shaft."
   - slug: mopar-1675449
-    name: "Rear axle shaft, 1960-63 Imperial"
+    name: "Rear axle shaft, 1959-63 Imperial"
     part_number: "1675449"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Sure-Grip cars have a different shaft."
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -21957,9 +22041,14 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) steering."
   - slug: mopar-2122032
-    name: "Power steering gear, 1960-63 Imperial"
+    name: "Power steering gear, 1959-63 Imperial"
     part_number: "2122032"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 19, text page 19-5"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -22305,10 +22394,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder station wagon with the heavy-duty suspension. Right side."
   - slug: mopar-1671362
-    name: "Steering knuckle, 1960-62 full-size (1671362)"
+    name: "Steering knuckle, 1959-62 full-size (1671362)"
     part_number: "1671362"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Windsor wagon only."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-3"
@@ -22319,7 +22419,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
@@ -22342,9 +22442,20 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Newport wagon only."
   - slug: mopar-1670320
-    name: "Steering knuckle, 1960-62 New Yorker, 1960 Saratoga and 300"
+    name: "Steering knuckle, 1959-62 New Yorker, 1959-60 Saratoga, 1959 DeSoto and 1959-61 300"
     part_number: "1670320"
     fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer], Chrysler: [Saratoga, New Yorker, "300"] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only."
       - vehicles: { Chrysler: [Saratoga, New Yorker, "300"] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -22379,9 +22490,14 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "New Yorker wagon only."
   - slug: mopar-1671363
-    name: "Steering knuckle, 1960-62 Imperial"
+    name: "Steering knuckle, 1959-62 Imperial"
     part_number: "1671363"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -22398,10 +22514,22 @@ parts:
         source: "1962 Chrysler Corp. Passenger Car Parts Catalog (Mar 1963), group 2, text page 2-3"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-1825306-7
-    name: "Upper control arm, 1960-62 full-size (1825306-7)"
+    name: "Upper control arm, 1959-62 full-size (1825306-7)"
     part_number: "1825306 / 1825307"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. Windsor wagon only."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-3"
@@ -22413,7 +22541,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-5"
@@ -22478,10 +22606,47 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. New Yorker wagon only."
   - slug: mopar-1671418-9
-    name: "Lower control arm strut, 1960-62 full-size (1671418-9)"
+    name: "Lower control arm strut, 1959-62 full-size (1671418-9)"
     part_number: "1671418 / 1671419"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8. Right and left differ."
+      - vehicles: { Dodge: [Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Dodge: [Coronet, Royal, Custom Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Air suspension. Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Windsor wagon only. Right and left differ."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible, heavy-duty or air suspension, or an early car with a serial number up to 109321 (Detroit) or 100956 (Los Angeles). Right and left differ."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-4"
@@ -22499,7 +22664,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "Front sway bar, or a three-seat station wagon. Windsor wagon only. Right and left differ."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
@@ -22530,10 +22695,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front sway bar. Newport wagon only. Right and left differ."
   - slug: mopar-1731402-3
-    name: "Lower control arm strut, 1960-62 full-size (1731402-3)"
+    name: "Lower control arm strut, 1959-62 full-size (1731402-3)"
     part_number: "1731402 / 1731403"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Coronet, Royal, Custom Royal], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a station wagon. Right and left differ."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a convertible or a station wagon, serial number after 109321 (Detroit) or 100956 (Los Angeles). Right and left differ."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-4"
@@ -22545,7 +22722,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "No front sway bar, and not a three-seat station wagon. Right and left differ. Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
@@ -22580,9 +22757,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "413 engine and a front sway bar. Right and left differ."
   - slug: mopar-1672962-3
-    name: "Lower control arm strut, 1960-62 New Yorker, Imperial, Saratoga and 300"
+    name: "Lower control arm strut, 1959-62 New Yorker, Imperial, Saratoga, 300 and 1959 DeSoto"
     part_number: "1672962 / 1672963"
     fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer], Chrysler: [Saratoga, New Yorker, "300", Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. New Yorker wagon only."
       - vehicles: { Chrysler: [Saratoga, New Yorker, "300", Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -22637,7 +22826,7 @@ parts:
     name: "Rear axle housing, 1961-62 full-size (2070270)"
     part_number: "2070270"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -22773,10 +22962,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
   - slug: mopar-1943838-9
-    name: "Front brake backing plate, 1960-62 full-size 11 in."
+    name: "Front brake backing plate, 1959-62 full-size 11 in."
     part_number: "1943838 / 1943839"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. The type with three platform guides. Right and left differ."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. The type with three platform guides. Right and left differ. Not a station wagon."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-7"
@@ -22788,7 +22989,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 in. front drum brakes. Right and left differ. Not a station wagon."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
@@ -22807,10 +23008,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. front drum brakes. Not a station wagon. Right and left differ."
   - slug: mopar-1943813
-    name: "Rear brake backing plate, 1960-62 full-size 11 in."
+    name: "Rear brake backing plate, 1959-62 full-size 11 in."
     part_number: "1943813"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes. The type with three platform guides."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes. The type with three platform guides. Not a station wagon."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-7"
@@ -22822,7 +23035,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 in. rear brakes. Not a station wagon."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
@@ -22841,16 +23054,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. rear brakes. Not a station wagon."
   - slug: mopar-1943796-7
-    name: "Front brake backing plate, 1960-62 full-size 12 in."
+    name: "Front brake backing plate, 1959-62 full-size 12 in."
     part_number: "1943796 / 1943797"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. The type with three platform guides. Right and left differ."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "12 in. front drum brakes. Right and left differ."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
@@ -22863,9 +23082,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
   - slug: mopar-1943798-9
-    name: "Front brake backing plate, 1960-62 Imperial"
+    name: "Front brake backing plate, 1959-62 Imperial, 1959-60 300"
     part_number: "1943798 / 1943799"
     fitments:
+      - vehicles: { Chrysler: ["300", Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. The type with three platform guides. Right and left differ."
       - vehicles: { Chrysler: ["300", Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -22885,16 +23110,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
   - slug: mopar-1943832
-    name: "Rear brake backing plate, 1960-62 full-size 12 in."
+    name: "Rear brake backing plate, 1959-62 full-size 12 in."
     part_number: "1943832"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. rear brakes. The type with three platform guides."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "12 in. rear brakes."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-8"
@@ -23314,9 +23545,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Heavy-duty suspension. Right side."
   - slug: mopar-2196793
-    name: "Rear leaf spring, 1960-62 Imperial, heavy duty, left"
+    name: "Rear leaf spring, 1959-62 Imperial, heavy duty, left"
     part_number: "2196793"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Left side."
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -23523,7 +23760,7 @@ parts:
     name: "Steel wheel, 14 x 5 1/2 in., 1960-62 full-size"
     part_number: "2084628"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
@@ -23535,7 +23772,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 1/2 in. Check the size stamped on the wheel. Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
@@ -23557,7 +23794,7 @@ parts:
     name: "Steel wheel, 14 x 6 in., 1961-62 full-size"
     part_number: "2275898"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
@@ -23623,7 +23860,7 @@ parts:
     name: "Rear hub and brake drum, 1960-62 full-size 12 in."
     part_number: "1732512 / 1732513"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
@@ -23636,9 +23873,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. rear brakes. Right and left differ."
   - slug: mopar-1732296-7
-    name: "Rear hub and brake drum, 1960-62 Imperial"
+    name: "Rear hub and brake drum, 1959-62 Imperial"
     part_number: "1732296 / 1732297"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -23682,10 +23925,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
   - slug: mopar-1825138-9
-    name: "Lower control arm, 1960-61 full-size (1825138-9)"
+    name: "Lower control arm, 1959-61 full-size (1825138-9)"
     part_number: "1825138 / 1825139"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. Windsor wagon only."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-3"
@@ -23697,7 +23952,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 2, text page 2-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 2, text page 2-6"
@@ -23710,9 +23965,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ. Newport wagon only."
   - slug: mopar-1824974-5
-    name: "Lower control arm, 1960-61 New Yorker, Imperial, Saratoga and 300"
+    name: "Lower control arm, 1959-61 New Yorker, Imperial, Saratoga, 300 and 1959 DeSoto"
     part_number: "1824974 / 1824975"
     fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer], Chrysler: [Saratoga, New Yorker, "300", Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. New Yorker wagon only."
       - vehicles: { Chrysler: [Saratoga, New Yorker, "300", Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -23751,7 +24018,7 @@ parts:
     name: "Rear axle housing, 1961 Plymouth six 8 1/4 in."
     part_number: "2070269"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23761,13 +24028,13 @@ parts:
     name: "Differential and carrier, 8 1/4 in., 3.31, 1960-61 Plymouth and Dart six (2070262)"
     part_number: "2070262"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 1/4 in. ring gear, 3.31 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23777,7 +24044,7 @@ parts:
     name: "Differential and carrier, 8 1/4 in., 3.54, 1961 Plymouth six (2070629)"
     part_number: "2070629"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23787,33 +24054,51 @@ parts:
     name: "Differential and carrier, 8 1/4 in., 3.9, 1961 Plymouth six (2070643)"
     part_number: "2070643"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 1/4 in. ring gear, 3.9 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
   - slug: mopar-1828516
-    name: "Differential and carrier, 8 3/4 in., 3.73, 1960-61 Plymouth (1828516)"
+    name: "Differential and carrier, 8 3/4 in., 3.73, 1959-61 Plymouth (1828516)"
     part_number: "1828516"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.73 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.73 ratio, without Sure-Grip. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.73 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
   - slug: mopar-1829338
-    name: "Differential and carrier, 8 3/4 in., 2.93, 1960-61 (1829338)"
+    name: "Differential and carrier, 8 3/4 in., 2.93, 1959-61 (1829338)"
     part_number: "1829338"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 2.93 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "2.93 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -23825,17 +24110,29 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.93 ratio, without Sure-Grip. V8 car. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.93 ratio, without Sure-Grip. The ratio is on a metal tag."
   - slug: mopar-1850732
-    name: "Differential and carrier, 8 3/4 in., 3.31, 1960-61 (1850732)"
+    name: "Differential and carrier, 8 3/4 in., 3.31, 1959-61 (1850732)"
     part_number: "1850732"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.31 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.31 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -23847,7 +24144,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.31 ratio, without Sure-Grip. V8 car. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23857,7 +24154,7 @@ parts:
     name: "Differential and carrier, 8 3/4 in., 3.58, 1960-61 (2070333)"
     part_number: "2070333"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Matador], DeSoto: [Fireflite], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Matador], DeSoto: [Fireflite], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -23875,7 +24172,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.58 ratio, without Sure-Grip. Windsor wagon only. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [New Yorker] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [New Yorker] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23897,7 +24194,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23910,10 +24207,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. The ratio is on a metal tag."
   - slug: mopar-1829496
-    name: "Differential and carrier, 8 3/4 in., 2.93 Sure-Grip, 1960-61 (1829496)"
+    name: "Differential and carrier, 8 3/4 in., 2.93 Sure-Grip, 1959-61 (1829496)"
     part_number: "1829496"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -23925,7 +24234,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 2.93 ratio, with Sure-Grip. The ratio is on a metal tag."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23963,7 +24272,7 @@ parts:
     name: "Differential and carrier, 8 3/4 in., 4.1 Sure-Grip, 1961 Plymouth police (1829502)"
     part_number: "1829502"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 3, text page 3-5"
@@ -23980,10 +24289,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Without power brakes. Hydraulic brake-light switch."
   - slug: mopar-1829400
-    name: "Brake master cylinder, 1960-61 full-size, hydraulic switch"
+    name: "Brake master cylinder, 1959-61 full-size, hydraulic switch"
     part_number: "1829400"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Without power brakes."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Without power brakes. Windsor wagon only."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-9"
@@ -23995,7 +24316,7 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-9"
         source_url: https://mymopar.com/parts-manuals/
         check: "Without power brakes. Windsor wagon only."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
@@ -24005,7 +24326,7 @@ parts:
     name: "Brake master cylinder, 1961 Plymouth, DeSoto and Chrysler, mechanical switch"
     part_number: "2275370"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
@@ -24015,39 +24336,51 @@ parts:
     name: "Brake master cylinder, 1961 full-size, power brakes"
     part_number: "2275371"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-10"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes."
   - slug: mopar-1675213
-    name: "Power brake booster, 1960-61 full-size, bellows type"
+    name: "Power brake booster, 1959-61 full-size, bellows type"
     part_number: "1675213"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes, bellows type."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-12"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes, bellows type."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes, bellows type."
   - slug: mopar-1735620
-    name: "Power brake booster, 1960-61 full-size, cylinder type"
+    name: "Power brake booster, 1959-61 full-size, cylinder type"
     part_number: "1735620"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes, cylinder type."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-12"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes, cylinder type."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country, Imperial] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
@@ -24057,13 +24390,13 @@ parts:
     name: "Power brake booster, 1960-61 full-size, cylinder type, ram manifold"
     part_number: "2123040"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: ["300"] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: ["300"] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-12"
         source_url: https://mymopar.com/parts-manuals/
         check: "V8 with the ram intake manifold. Cylinder type."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 5, text page 5-13"
@@ -24138,6 +24471,12 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-door station wagon, right side. Two-door station wagon, both sides. Standard suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1960, 1960]
+        source_kind: factory_book
+        source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-door station wagon, right side. Two-door station wagon, both sides. Standard suspension."
       - vehicles: { Dodge: [Dart, Matador, Polara] }
         years: [1960, 1960]
         body_style: WAGON
@@ -24152,9 +24491,21 @@ parts:
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder or two-door station wagon, both sides. Standard suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder or two-door station wagon, both sides. Standard suspension."
       - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
         years: [1961, 1961]
         body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 four-door station wagon. Right side. Standard suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
@@ -24183,6 +24534,12 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-door station wagon. Left side. Standard suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1960, 1960]
+        source_kind: factory_book
+        source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-door station wagon. Left side. Standard suspension."
       - vehicles: { Dodge: [Dart, Matador, Polara] }
         years: [1960, 1960]
         body_style: WAGON
@@ -24206,6 +24563,12 @@ parts:
       - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
         years: [1961, 1961]
         body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 four-door station wagon. Left side. Standard suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
@@ -24266,6 +24629,12 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon with the heavy-duty suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1960, 1960]
+        source_kind: factory_book
+        source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon with the heavy-duty suspension."
       - vehicles: { Chrysler: [Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -24275,6 +24644,12 @@ parts:
       - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Chrysler: [Newport] }
         years: [1961, 1961]
         body_style: WAGON
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon with the heavy-duty suspension."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 17, text page 17-3"
         source_url: https://mymopar.com/parts-manuals/
@@ -24490,7 +24865,7 @@ parts:
     name: "Three-speed manual transmission, 1961 Plymouth six"
     part_number: "2125212"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
@@ -24500,7 +24875,7 @@ parts:
     name: "Three-speed manual transmission, 1961 Plymouth six, heavy duty"
     part_number: "2204472"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
@@ -24510,13 +24885,13 @@ parts:
     name: "Three-speed manual transmission, 1960-61 Plymouth and Dart V8"
     part_number: "2124377"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "V8, but not a 361 or 383. Engine number after 261116."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
@@ -24526,7 +24901,7 @@ parts:
     name: "Three-speed manual transmission, 1961 DeSoto and Plymouth V8 heavy duty"
     part_number: "2124768"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-15"
@@ -24578,7 +24953,7 @@ parts:
     name: "Three-speed automatic transmission, 1961 Plymouth six"
     part_number: "2204986"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
@@ -24588,7 +24963,7 @@ parts:
     name: "Three-speed automatic transmission, 1961 Plymouth V8"
     part_number: "2204752"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
@@ -24620,7 +24995,7 @@ parts:
     name: "Three-speed automatic transmission, 1961 383 and 413 police and heavy duty"
     part_number: "2204692"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Chrysler: [Newport, Windsor] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Chrysler: [Newport, Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
@@ -24636,7 +25011,7 @@ parts:
     name: "Three-speed automatic transmission, 1961 ram manifold 383 and 300-G"
     part_number: "2204693"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
@@ -24652,7 +25027,7 @@ parts:
     name: "Three-speed automatic transmission, 1961 high-performance 361 and 383"
     part_number: "2204695"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-26"
@@ -24662,7 +25037,7 @@ parts:
     name: "Steel wheel, 14 x 5 in., 1961 Plymouth"
     part_number: "2260651"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
@@ -24672,13 +25047,13 @@ parts:
     name: "Steel wheel, 15 x 5 1/2 in., 1960-61 Plymouth"
     part_number: "2122453"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "15 x 5 1/2 in. Check the size stamped on the wheel."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
@@ -24737,6 +25112,12 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. front drum brakes. Car not built in California. Right and left differ."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1960, 1960]
+        source_kind: factory_book
+        source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Car not built in California. Right and left differ."
       - vehicles: { Dodge: [Matador, Polara] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -24756,13 +25137,43 @@ parts:
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. front drum brakes. Car not built in California. Right and left differ."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Car not built in California. Right and left differ."
   - slug: mopar-1948112-3
-    name: "Front hub and brake drum, 1960-61 full-size 11 x 2 1/2 in."
+    name: "Front hub and brake drum, 1959-61 full-size 11 x 2 1/2 in."
     part_number: "1948112 / 1948113"
     fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 11 in. front drum brakes. Right and left differ."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Right and left differ."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Not a station wagon. Some cars have 1730824-5 instead, so compare. Right and left differ."
       - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
         years: [1960, 1960]
         body_style: WAGON
+        source_kind: factory_book
+        source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Car built in California. Right and left differ."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
         source_url: https://mymopar.com/parts-manuals/
@@ -24792,6 +25203,12 @@ parts:
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. front drum brakes. Car built in California. Right and left differ."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1961, 1961]
+        source_kind: factory_book
+        source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Car built in California. Right and left differ."
       - vehicles: { DeSoto: [DeSoto], Chrysler: [Windsor] }
         years: [1961, 1961]
         source_kind: factory_book
@@ -24805,25 +25222,43 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. front drum brakes. Not a station wagon. Right and left differ."
   - slug: mopar-2084798-9
-    name: "Front hub and brake drum, 1960-61 full-size 12 in."
+    name: "Front hub and brake drum, 1959-61 full-size 12 in."
     part_number: "2084798 / 2084799"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 12 in. front drum brakes. Right and left differ."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. Right and left differ."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], DeSoto: [DeSoto], Chrysler: [Newport, Windsor, New Yorker, "300", Town & Country] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "12 x 2 1/2 in. front drum brakes. Right and left differ."
   - slug: mopar-1732294-5
-    name: "Front hub and brake drum, 1960-61 Imperial"
+    name: "Front hub and brake drum, 1959-61 Imperial"
     part_number: "1732294 / 1732295"
     fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Chrysler: [Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -24840,7 +25275,7 @@ parts:
     name: "Rear hub and brake drum, 1960-61 Plymouth and Dart 11 x 2 in."
     part_number: "2200134 / 2200135"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
@@ -24852,32 +25287,62 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 in. rear brakes. Car not built in Detroit. Right and left differ."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 in. rear brakes. Right and left differ."
   - slug: mopar-1734162-3
-    name: "Rear hub and brake drum, 1960-61 Plymouth and Dart 11 x 2 in. (1734162-3)"
+    name: "Rear hub and brake drum, 1959-61 Plymouth, Dart and Dodge 11 x 2 in. (1734162-3)"
     part_number: "1734162 / 1734163"
     fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 two-door or four-door sedan or two-door hardtop. 11 x 2 in. rear brakes. Right and left differ."
+      - vehicles: { Dodge: [Royal, Custom Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door hardtop or four-door sedan. 11 x 2 in. rear brakes. Right and left differ."
       - vehicles: { Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 in. rear brakes. Car built in Detroit. Right and left differ."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 in. rear brakes. Cast iron. Right and left differ."
   - slug: mopar-1730826-7
-    name: "Rear hub and brake drum, 1960-61 full-size 11 x 2 1/2 in."
+    name: "Rear hub and brake drum, 1959-61 full-size 11 x 2 1/2 in."
     part_number: "1730826 / 1730827"
     fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 11 x 2 1/2 in. rear brakes. Right and left differ."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Right and left differ."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Not a station wagon. Right and left differ."
       - vehicles: { Dodge: [Matador, Polara], DeSoto: [Fireflite, Adventurer] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -24921,7 +25386,7 @@ parts:
     name: "Rear axle housing, 1960 Plymouth and Dart six 8 1/4 in."
     part_number: "1945744"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -24931,7 +25396,7 @@ parts:
     name: "Rear axle housing, 1960 full-size 8 3/4 in."
     part_number: "1945745"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -24943,10 +25408,16 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-1828699
-    name: "Differential and carrier, 8 1/4 in., 3.73, 1960 Plymouth and Dart six (1828699)"
+    name: "Differential and carrier, 3.73, 1959-60 Plymouth and Dodge six (1828699)"
     part_number: "1828699"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.73 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -24956,26 +25427,44 @@ parts:
     name: "Differential and carrier, 8 1/4 in., 3.54, 1960 Plymouth and Dart six (2070249)"
     part_number: "2070249"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 1/4 in. ring gear, 3.54 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
   - slug: mopar-1828700
-    name: "Differential and carrier, 8 1/4 in., 3.9, 1960 Plymouth and Dart six (1828700)"
+    name: "Differential and carrier, 3.9, 1959-60 Plymouth and Dodge six (1828700)"
     part_number: "1828700"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.9 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "8 1/4 in. ring gear, 3.9 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag."
   - slug: mopar-1850758
-    name: "Differential and carrier, 8 3/4 in., 3.31 Sure-Grip, 1960 full-size (1850758)"
+    name: "Differential and carrier, 8 3/4 in., 3.31 Sure-Grip, 1959-60 full-size (1850758)"
     part_number: "1850758"
     fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.31 ratio, with Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.31 ratio, with Sure-Grip. The ratio is on a metal tag."
       - vehicles: { Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
@@ -24992,7 +25481,7 @@ parts:
     name: "Differential and carrier, 8 3/4 in., 3.58 Sure-Grip, 1960 Plymouth, Dart and Matador (2070340)"
     part_number: "2070340"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 3, text page 3-3"
@@ -25005,10 +25494,16 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.58 ratio, with Sure-Grip. The ratio is on a metal tag."
   - slug: mopar-1843413
-    name: "Brake master cylinder, 1960 full-size, power brakes"
+    name: "Brake master cylinder, 1959-60 full-size, power brakes"
     part_number: "1843413"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 5, text page 5-9"
@@ -25048,7 +25543,7 @@ parts:
     name: "Manual steering gear without coupling, 1960 Plymouth and Dodge"
     part_number: "1948695"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 19, text page 19-3"
@@ -25100,17 +25595,29 @@ parts:
     name: "Three-speed manual transmission, 1960 Plymouth and Dart six"
     part_number: "2124376"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car."
   - slug: mopar-1853841
-    name: "Three-speed manual transmission, 1960 early V8"
+    name: "Three-speed manual transmission, 1959-60 V8 (1853841)"
     part_number: "1853841"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed manual, no overdrive."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed manual, no overdrive."
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-7"
@@ -25120,7 +25627,7 @@ parts:
     name: "Three-speed manual transmission, 1960 361 and 383"
     part_number: "2124540"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-7"
@@ -25142,13 +25649,13 @@ parts:
     name: "Two-speed automatic transmission (PowerFlite), 1960-61 Plymouth and 1960 Dart V8"
     part_number: "1949388"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-13"
         source_url: https://mymopar.com/parts-manuals/
         check: "V8. Two-speed PowerFlite."
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1961, 1961]
         source_kind: factory_book
         source: "1961 Chrysler Corp. Passenger Car Parts Catalog (Mar 1962), group 21, text page 21-20"
@@ -25168,7 +25675,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 early six"
     part_number: "2124441"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25178,7 +25685,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 early six, heavy duty"
     part_number: "2124725"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25188,7 +25695,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 late six"
     part_number: "2125075"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25198,7 +25705,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 Plymouth and Dart V8"
     part_number: "1949902"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25208,7 +25715,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 Plymouth V8, high performance"
     part_number: "1949907"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25233,7 +25740,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 ram manifold"
     part_number: "1949808"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25248,7 +25755,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 Plymouth and Dart V8, heavy duty"
     part_number: "1949905"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25258,7 +25765,7 @@ parts:
     name: "Three-speed automatic transmission, 1960 V8, heavy duty"
     part_number: "1949906"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 21, text page 21-19"
@@ -25268,7 +25775,7 @@ parts:
     name: "Steel wheel, 14 x 5 in., 1960 Plymouth and Dart"
     part_number: "2122448"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
@@ -25278,7 +25785,7 @@ parts:
     name: "Steel wheel, 14 x 6 in., 1960 full-size"
     part_number: "2122433"
     fitments:
-      - vehicles: { Plymouth: [Savoy, Belvedere, Fury], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga] }
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Dart, Matador, Polara], DeSoto: [Fireflite, Adventurer], Chrysler: [Windsor, Saratoga] }
         years: [1960, 1960]
         source_kind: factory_book
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
@@ -25300,3 +25807,1233 @@ parts:
         source: "1960 Chrysler Corp. Passenger Car Parts Catalog (Dec 1960), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 in. front drum brakes. Not a station wagon. Right and left differ."
+  - slug: mopar-1825144-5
+    name: "Upper control arm, 1959 DeSoto, Saratoga, New Yorker, 300 and Imperial"
+    part_number: "1825144 / 1825145"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer], Chrysler: [Saratoga, New Yorker, "300", Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ. New Yorker wagon only."
+  - slug: mopar-1673401
+    name: "Rear axle housing, 1959 Plymouth and Coronet six"
+    part_number: "1673401"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car."
+  - slug: mopar-1673402
+    name: "Rear axle housing, 1959 full-size V8"
+    part_number: "1673402"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1673395
+    name: "Rear axle housing, 1959 Imperial"
+    part_number: "1673395"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not air suspension."
+  - slug: mopar-1940614
+    name: "Rear axle housing, 1959 Imperial, air suspension"
+    part_number: "1940614"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Air suspension."
+  - slug: mopar-1828515
+    name: "Differential and carrier, 3.54, 1959 Plymouth, Dodge and Firesweep V8 (1828515)"
+    part_number: "1828515"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.54 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.54 ratio, without Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-1850364
+    name: "Differential and carrier, 3.73 Sure-Grip, 1959 Plymouth V8 (1850364)"
+    part_number: "1850364"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.73 ratio, with Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-1850730
+    name: "Differential and carrier, 3.15, 1959 Plymouth V8, Dodge and Town & Country (1850730)"
+    part_number: "1850730"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 3.15 ratio, without Sure-Grip. The ratio is on a metal tag."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "3.15 ratio, without Sure-Grip. The ratio is on a metal tag."
+  - slug: mopar-1635506-7
+    name: "Front brake backing plate, 1959 full-size 11 in., early"
+    part_number: "1635506 / 1635507"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Not the type with three platform guides. Right and left differ."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Not the type with three platform guides. Right and left differ. Not a station wagon."
+  - slug: mopar-1635510
+    name: "Rear brake backing plate, 1959 full-size 11 in., early"
+    part_number: "1635510"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes. Not the type with three platform guides."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes. Not the type with three platform guides. Not a station wagon."
+  - slug: mopar-1676050-1
+    name: "Front brake backing plate, 1959 full-size 12 in., early"
+    part_number: "1676050 / 1676051"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 12 in. front drum brakes. Not the type with three platform guides. Right and left differ."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. Not the type with three platform guides. Right and left differ."
+  - slug: mopar-1676052-3
+    name: "Front brake backing plate, 1959 300-E and Imperial, early"
+    part_number: "1676052 / 1676053"
+    fitments:
+      - vehicles: { Chrysler: ["300", Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. front drum brakes. Not the type with three platform guides. Right and left differ."
+  - slug: mopar-1676056
+    name: "Rear brake backing plate, 1959 full-size 12 in., early"
+    part_number: "1676056"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 12 in. rear brakes. Not the type with three platform guides."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, "300", Town & Country, Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. rear brakes. Not the type with three platform guides."
+  - slug: mopar-1828377
+    name: "Power brake booster, 1959 Adventurer, bellows type"
+    part_number: "1828377"
+    fitments:
+      - vehicles: { DeSoto: [Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes, bellows type."
+  - slug: mopar-1821002
+    name: "Rear leaf spring, 1959 Plymouth two-door, right"
+    part_number: "1821002"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side of a six (not a four-door hardtop), or of a V8 two-door sedan or two-door hardtop. Not a station wagon. Standard suspension."
+  - slug: mopar-1821003
+    name: "Rear leaf spring, 1959 Plymouth (1821003)"
+    part_number: "1821003"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side of a six (not a four-door hardtop) or a V8 two-door. Right side of a six four-door hardtop, or a V8 four-door or convertible. Not a station wagon. Standard suspension."
+  - slug: mopar-1731784
+    name: "Rear leaf spring, 1959 Plymouth six four-door hardtop, left"
+    part_number: "1731784"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder four-door hardtop. Left side. Standard suspension."
+  - slug: mopar-1821004
+    name: "Rear leaf spring, 1959 Plymouth V8 four-door and convertible, left"
+    part_number: "1821004"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 four-door sedan, four-door hardtop or convertible. Left side. Standard suspension."
+  - slug: mopar-1850270
+    name: "Rear leaf spring, 1959 two-door Suburban, right"
+    part_number: "1850270"
+    fitments:
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door wagon. Right side. Standard suspension."
+  - slug: mopar-1850271
+    name: "Rear leaf spring, 1959 Suburban, Sierra and Firesweep wagon, right"
+    part_number: "1850271"
+    fitments:
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-door wagon, right side. Two-door wagon, left side. Standard suspension."
+      - vehicles: { Dodge: [Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Standard suspension."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Right side. Standard suspension."
+  - slug: mopar-1850272
+    name: "Rear leaf spring, 1959 Suburban, Sierra, Firesweep and Windsor wagon"
+    part_number: "1850272"
+    fitments:
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-door wagon. Left side. Standard suspension."
+      - vehicles: { Dodge: [Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Standard suspension."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Left side. Standard suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Windsor wagon only. Both sides. Standard suspension."
+  - slug: mopar-1829843
+    name: "Rear leaf spring, 1959 Coronet six"
+    part_number: "1829843"
+    fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car. Standard suspension."
+  - slug: mopar-1829892
+    name: "Rear leaf spring, 1959 Coronet V8, right"
+    part_number: "1829892"
+    fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8, not a convertible. Right side. Standard suspension."
+  - slug: mopar-1829893
+    name: "Rear leaf spring, 1959 Dodge (1829893)"
+    part_number: "1829893"
+    fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8: left side, or right side of a convertible. Standard suspension."
+      - vehicles: { Dodge: [Royal, Custom Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a convertible. Right side. Standard suspension."
+  - slug: mopar-1829894
+    name: "Rear leaf spring, 1959 Dodge, Firesweep and Windsor (1829894)"
+    part_number: "1829894"
+    fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 convertible. Left side. Standard suspension."
+      - vehicles: { Dodge: [Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Standard suspension."
+      - vehicles: { Dodge: [Custom Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side, or right side of a convertible. Standard suspension."
+      - vehicles: { DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Not a station wagon. Standard suspension."
+  - slug: mopar-1829895
+    name: "Rear leaf spring, 1959 Firesweep, Windsor and Custom Royal convertible, left"
+    part_number: "1829895"
+    fitments:
+      - vehicles: { Dodge: [Custom Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible. Left side. Standard suspension."
+      - vehicles: { DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Not a station wagon. Standard suspension."
+  - slug: mopar-1829871
+    name: "Rear leaf spring, 1959 Firedome and Fireflite, right"
+    part_number: "1829871"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Not a convertible or a station wagon. Standard suspension."
+  - slug: mopar-1829873
+    name: "Rear leaf spring, 1959 Firedome and Fireflite, left"
+    part_number: "1829873"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Not a convertible or a station wagon. Standard suspension."
+  - slug: mopar-1829872
+    name: "Rear leaf spring, 1959 Saratoga and DeSoto convertible, right"
+    part_number: "1829872"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible. Right side. Standard suspension."
+      - vehicles: { Chrysler: [Saratoga] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Standard suspension."
+  - slug: mopar-1829874
+    name: "Rear leaf spring, 1959 Saratoga and DeSoto convertible, left"
+    part_number: "1829874"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible. Left side. Standard suspension."
+      - vehicles: { Chrysler: [Saratoga] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Standard suspension."
+  - slug: mopar-1829918
+    name: "Rear leaf spring, 1959 Fireflite and New Yorker wagon, right"
+    part_number: "1829918"
+    fitments:
+      - vehicles: { DeSoto: [Fireflite] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Right side. Standard suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only. Right side. Standard suspension."
+  - slug: mopar-1829919
+    name: "Rear leaf spring, 1959 Fireflite and New Yorker wagon, left"
+    part_number: "1829919"
+    fitments:
+      - vehicles: { DeSoto: [Fireflite] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Left side. Standard suspension."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only. Left side. Standard suspension."
+  - slug: mopar-1829884
+    name: "Rear leaf spring, 1959 New Yorker, right"
+    part_number: "1829884"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Not a station wagon. Standard suspension."
+  - slug: mopar-1829885
+    name: "Rear leaf spring, 1959 New Yorker, left"
+    part_number: "1829885"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Not a station wagon. Standard suspension."
+  - slug: mopar-1829912
+    name: "Rear leaf spring, 1959 300-E, right"
+    part_number: "1829912"
+    fitments:
+      - vehicles: { Chrysler: ["300"] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Not air suspension."
+  - slug: mopar-1829913
+    name: "Rear leaf spring, 1959 300-E, left"
+    part_number: "1829913"
+    fitments:
+      - vehicles: { Chrysler: ["300"] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Not air suspension."
+  - slug: mopar-1940244
+    name: "Rear leaf spring, 1959 Imperial, right"
+    part_number: "1940244"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Not with rear air conditioning, except a convertible. Standard suspension."
+  - slug: mopar-1940246
+    name: "Rear leaf spring, 1959 Imperial, left"
+    part_number: "1940246"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Not with rear air conditioning, except a convertible. Standard suspension."
+  - slug: mopar-1940245
+    name: "Rear leaf spring, 1959 Imperial, rear air conditioning, right"
+    part_number: "1940245"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side, car with rear air conditioning. Not a convertible."
+  - slug: mopar-1940247
+    name: "Rear leaf spring, 1959 Imperial, rear air conditioning, left"
+    part_number: "1940247"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side, car with rear air conditioning. Not a convertible."
+  - slug: mopar-1731814
+    name: "Rear leaf spring, 1959 Plymouth, heavy duty"
+    part_number: "1731814"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a station wagon."
+  - slug: mopar-1850289
+    name: "Rear leaf spring, 1959 Suburban, Sierra and Firesweep wagon, heavy duty, right"
+    part_number: "1850289"
+    fitments:
+      - vehicles: { Plymouth: [Suburban], Dodge: [Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Right side."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Heavy-duty suspension. Right side."
+  - slug: mopar-1850290
+    name: "Rear leaf spring, 1959 wagon, heavy duty (1850290)"
+    part_number: "1850290"
+    fitments:
+      - vehicles: { Plymouth: [Suburban], Dodge: [Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Left side."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Heavy-duty suspension. Left side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Windsor wagon only. Heavy-duty suspension. Right side."
+  - slug: mopar-1850291
+    name: "Rear leaf spring, 1959 Windsor wagon, heavy duty, left"
+    part_number: "1850291"
+    fitments:
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Windsor wagon only. Heavy-duty suspension. Left side."
+  - slug: mopar-1850266
+    name: "Rear leaf spring, 1959 Dodge and Firesweep, heavy duty"
+    part_number: "1850266"
+    fitments:
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8. Heavy-duty suspension."
+      - vehicles: { Dodge: [Royal, Custom Royal] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a convertible."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a convertible or a station wagon."
+  - slug: mopar-1850267
+    name: "Rear leaf spring, 1959 Windsor, and Custom Royal and Firesweep convertible, heavy duty"
+    part_number: "1850267"
+    fitments:
+      - vehicles: { Dodge: [Custom Royal], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Convertible."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a station wagon."
+  - slug: mopar-1829903
+    name: "Rear leaf spring, 1959 DeSoto and Saratoga, heavy duty, right"
+    part_number: "1829903"
+    fitments:
+      - vehicles: { DeSoto: [Firedome], Chrysler: [Saratoga] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Right side."
+      - vehicles: { DeSoto: [Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Right side. Not a station wagon."
+  - slug: mopar-1829905
+    name: "Rear leaf spring, 1959 DeSoto, Saratoga and Imperial, heavy duty (1829905)"
+    part_number: "1829905"
+    fitments:
+      - vehicles: { DeSoto: [Firedome], Chrysler: [Saratoga] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Left side."
+      - vehicles: { DeSoto: [Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Left side. Not a station wagon."
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Right side."
+  - slug: mopar-1850323
+    name: "Rear leaf spring, 1959 Fireflite and New Yorker wagon, heavy duty, right"
+    part_number: "1850323"
+    fitments:
+      - vehicles: { DeSoto: [Fireflite] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Heavy-duty suspension. Right side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only. Heavy-duty suspension. Right side."
+  - slug: mopar-1850324
+    name: "Rear leaf spring, 1959 Fireflite and New Yorker wagon, heavy duty, left"
+    part_number: "1850324"
+    fitments:
+      - vehicles: { DeSoto: [Fireflite] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Heavy-duty suspension. Left side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "New Yorker wagon only. Heavy-duty suspension. Left side."
+  - slug: mopar-1829904
+    name: "Rear leaf spring, 1959 New Yorker, heavy duty, right"
+    part_number: "1829904"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Right side. Not a station wagon."
+  - slug: mopar-1829906
+    name: "Rear leaf spring, 1959 New Yorker, heavy duty, left"
+    part_number: "1829906"
+    fitments:
+      - vehicles: { Chrysler: [New Yorker] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Left side. Not a station wagon."
+  - slug: mopar-1850526
+    name: "Manual steering gear, 1959 Plymouth"
+    part_number: "1850526"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 19, text page 19-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+  - slug: mopar-1829143
+    name: "Manual steering gear, 1959 Dodge, Firesweep and Windsor"
+    part_number: "1829143"
+    fitments:
+      - vehicles: { Dodge: [Coronet, Royal, Custom Royal, Sierra], DeSoto: [Firesweep], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 19, text page 19-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 19, text page 19-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering. Windsor wagon only."
+  - slug: mopar-1829145
+    name: "Manual steering gear, 1959 Firedome"
+    part_number: "1829145"
+    fitments:
+      - vehicles: { DeSoto: [Firedome] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 19, text page 19-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+  - slug: mopar-1853849
+    name: "Three-speed manual transmission, 1959 Plymouth and Coronet six"
+    part_number: "1853849"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car. Three-speed manual, no overdrive."
+  - slug: mopar-1853875
+    name: "Three-speed manual transmission, 1959 Plymouth with overdrive"
+    part_number: "1853875"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed manual with overdrive."
+  - slug: mopar-1853919
+    name: "Two-speed automatic transmission (PowerFlite), 1959 Plymouth and Coronet six"
+    part_number: "1853919"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car. Two-speed PowerFlite."
+  - slug: mopar-1853712
+    name: "Two-speed automatic transmission (PowerFlite), 1959 Plymouth and Coronet V8"
+    part_number: "1853712"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Two-speed PowerFlite."
+  - slug: mopar-1824491
+    name: "Two-speed automatic transmission (PowerFlite), 1959 Royal and Firesweep"
+    part_number: "1824491"
+    fitments:
+      - vehicles: { Dodge: [Royal], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-speed PowerFlite."
+  - slug: mopar-1854125
+    name: "Three-speed automatic transmission, 1959 early Plymouth and Coronet V8"
+    part_number: "1854125"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed automatic. Number above the filler tube up to 1285857. Heavy-duty and high-performance cars have different ones."
+  - slug: mopar-1942293
+    name: "Three-speed automatic transmission, 1959 early Plymouth and Coronet V8, heavy duty"
+    part_number: "1942293"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed automatic. Number above the filler tube up to 1285857. Heavy-duty type."
+  - slug: mopar-1942291
+    name: "Three-speed automatic transmission, 1959 early Plymouth V8, high performance"
+    part_number: "1942291"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed automatic. Number above the filler tube up to 1285857. High-performance type."
+  - slug: mopar-1854165
+    name: "Three-speed automatic transmission, 1959 early Royal, Custom Royal, Sierra and Firesweep"
+    part_number: "1854165"
+    fitments:
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube up to 1285857. Heavy-duty and high-performance cars have different ones."
+  - slug: mopar-1942296
+    name: "Three-speed automatic transmission, 1959 early Royal, Custom Royal, Sierra and Firesweep, heavy duty"
+    part_number: "1942296"
+    fitments:
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube up to 1285857. Heavy-duty type."
+  - slug: mopar-1949263
+    name: "Three-speed automatic transmission, 1959 late Plymouth and Coronet V8"
+    part_number: "1949263"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed automatic. Number above the filler tube after 1285857. Heavy-duty and high-performance cars have different ones."
+  - slug: mopar-1949270
+    name: "Three-speed automatic transmission, 1959 late Plymouth and Coronet V8, heavy duty"
+    part_number: "1949270"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed automatic. Number above the filler tube after 1285857. Heavy-duty type."
+  - slug: mopar-1949385
+    name: "Three-speed automatic transmission, 1959 late Plymouth V8, high performance"
+    part_number: "1949385"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. Three-speed automatic. Number above the filler tube after 1285857. High-performance type."
+  - slug: mopar-1854123
+    name: "Three-speed automatic transmission, 1959 early Chrysler and DeSoto, and Imperial"
+    part_number: "1854123"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube up to 1285857. Heavy-duty and high-performance cars have different ones."
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic."
+  - slug: mopar-1942300
+    name: "Three-speed automatic transmission, 1959 early Chrysler and DeSoto, heavy duty"
+    part_number: "1942300"
+    fitments:
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube up to 1285857. Heavy-duty type."
+  - slug: mopar-1949277
+    name: "Three-speed automatic transmission, 1959 late full-size, heavy duty"
+    part_number: "1949277"
+    fitments:
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube after 1285857. Heavy-duty type."
+  - slug: mopar-1949256
+    name: "Three-speed automatic transmission, 1959 late full-size"
+    part_number: "1949256"
+    fitments:
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube after 1285857. Heavy-duty and high-performance cars have different ones."
+  - slug: mopar-1854167
+    name: "Three-speed automatic transmission, 1959 early high performance"
+    part_number: "1854167"
+    fitments:
+      - vehicles: { Dodge: [Coronet, Royal, Custom Royal, Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "D-500. Three-speed automatic. Number above the filler tube up to 1285857."
+      - vehicles: { DeSoto: [Firesweep, Firedome, Fireflite], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube up to 1285857. High-performance type."
+      - vehicles: { DeSoto: [Adventurer], Chrysler: ["300"] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube up to 1285857."
+  - slug: mopar-1949267
+    name: "Three-speed automatic transmission, 1959 late high performance"
+    part_number: "1949267"
+    fitments:
+      - vehicles: { Dodge: [Coronet, Royal, Custom Royal, Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "D-500. Three-speed automatic. Number above the filler tube after 1285857."
+      - vehicles: { DeSoto: [Firedome, Fireflite], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube after 1285857. High-performance type."
+      - vehicles: { DeSoto: [Adventurer], Chrysler: ["300"] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 21, text page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-speed automatic. Number above the filler tube after 1285857."
+  - slug: mopar-1881979
+    name: "Steel wheel, 14 x 5 in., 1959 Plymouth and Coronet V8"
+    part_number: "1881979"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 in. Not a three-seat wagon. Check the size stamped on the wheel."
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8, not a convertible. 14 x 5 in. Check the size stamped on the wheel."
+  - slug: mopar-1881978
+    name: "Steel wheel, 14 x 5 1/2 in., 1959 Plymouth and Windsor"
+    part_number: "1881978"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Not a car built in Delaware or a three-seat wagon. Check the size stamped on the wheel."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Not a car built in California. Not a station wagon. Check the size stamped on the wheel."
+  - slug: mopar-1829636
+    name: "Steel wheel, 14 x 5 1/2 in., 1959 (1829636)"
+    part_number: "1829636"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Car built in Delaware. Not a three-seat wagon. Check the size stamped on the wheel."
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8. 14 x 5 1/2 in. Check the size stamped on the wheel."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Car built in California. Check the size stamped on the wheel."
+      - vehicles: { DeSoto: [Firesweep] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Check the size stamped on the wheel."
+  - slug: mopar-1850887
+    name: "Steel wheel, 14 x 6 in., 1959 Plymouth and DeSoto"
+    part_number: "1850887"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Not a car built in California or Delaware. Check the size stamped on the wheel."
+      - vehicles: { DeSoto: [Firedome, Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Car built in California. Check the size stamped on the wheel."
+  - slug: mopar-1881980
+    name: "Steel wheel, 14 x 6 in., 1959 full-size"
+    part_number: "1881980"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Car built in Delaware. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Built in Delaware, or a three-seat wagon built in California. Check the size stamped on the wheel."
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8. 14 x 6 in. Car built in Delaware. Check the size stamped on the wheel."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Car built in Delaware or California. Check the size stamped on the wheel."
+      - vehicles: { DeSoto: [Firesweep], Chrysler: [Saratoga] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Check the size stamped on the wheel."
+      - vehicles: { DeSoto: [Fireflite, Adventurer] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Not a car built in California. Not a station wagon. Check the size stamped on the wheel."
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Car built in California. Check the size stamped on the wheel."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Two-seat Windsor wagon. Check the size stamped on the wheel."
+  - slug: mopar-1856798
+    name: "Steel wheel, 14 x 5 1/2 in., 1959 Royal, Custom Royal and Sierra"
+    part_number: "1856798"
+    fitments:
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Not a car built in California or Delaware. Check the size stamped on the wheel."
+  - slug: mopar-1856773
+    name: "Steel wheel, 14 x 6 1/2 in., 1959 Chrysler and Fireflite wagon"
+    part_number: "1856773"
+    fitments:
+      - vehicles: { DeSoto: [Fireflite] }
+        years: [1959, 1959]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. 14 x 6 1/2 in. Not a car built in California. Check the size stamped on the wheel."
+      - vehicles: { Chrysler: [Saratoga, New Yorker] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 1/2 in. Not a car built in California. Check the size stamped on the wheel."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three-seat Windsor wagon, or a New Yorker wagon. 14 x 6 1/2 in. Not a car built in California. Check the size stamped on the wheel."
+  - slug: mopar-1730809
+    name: "Steel wheel, 14 x 6 1/2 in., 1959 Chrysler, California-built"
+    part_number: "1730809"
+    fitments:
+      - vehicles: { Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 1/2 in. Car built in California. Check the size stamped on the wheel."
+  - slug: mopar-1730814
+    name: "Steel wheel, 14 x 7 in., 1959 Imperial"
+    part_number: "1730814"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 7 in. Check the size stamped on the wheel."
+  - slug: mopar-1732328-9
+    name: "Front hub and brake drum, 1959 Plymouth 11 x 2 in."
+    part_number: "1732328 / 1732329"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. front drum brakes. Right and left differ."
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. front drum brakes. Early car, serial number up to about M176-103428 (six) or M276-115521 (V8). Right and left differ."
+  - slug: mopar-1948632-3
+    name: "Front hub and brake drum, 1959 Suburban 11 x 2 1/2 in."
+    part_number: "1948632 / 1948633"
+    fitments:
+      - vehicles: { Plymouth: [Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. front drum brakes. Later car, serial number after about M176-103428 (six) or M276-115521 (V8). Right and left differ."
+  - slug: mopar-1730824-5
+    name: "Front hub and brake drum, 1959 Windsor 11 in."
+    part_number: "1730824 / 1730825"
+    fitments:
+      - vehicles: { Chrysler: [Windsor] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. front drum brakes. Not a station wagon. Early cars and some later ones; others have 1948112-3, so compare. Right and left differ."
+  - slug: mopar-1732330-1
+    name: "Rear hub and brake drum, 1959 Plymouth, and Coronet six, 11 in."
+    part_number: "1732330 / 1732331"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes. Right and left differ."
+      - vehicles: { Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car. 11 in. rear brakes. Right and left differ."
+  - slug: mopar-1732290-1
+    name: "Rear hub and brake drum, 1959 full-size 12 in."
+    part_number: "1732290 / 1732291"
+    fitments:
+      - vehicles: { Plymouth: [Savoy, Belvedere, Fury, Suburban], Dodge: [Coronet] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car. 12 in. rear brakes. Right and left differ."
+      - vehicles: { Dodge: [Royal, Custom Royal, Sierra], DeSoto: [Firesweep, Firedome, Fireflite, Adventurer], Chrysler: [Windsor, Saratoga, New Yorker, Town & Country] }
+        years: [1959, 1959]
+        source_kind: factory_book
+        source: "1959 Chrysler Corp. Passenger Car Parts List (Feb 1960), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 in. rear brakes. Right and left differ."

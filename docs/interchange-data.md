@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1288 parts for 1960–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1376 parts for 1959–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -183,6 +183,14 @@ five were checked by eye again.
   its own row or where the front brake plates suggest it differs.
 - Where two rows disagree about a Dodge, only the narrower claim is entered.
 - The Valiant isn't in this book, so there's no 1960 Valiant yet.
+
+**The fourteenth batch** (2026-12-31) is the 1959 car book, laid out like 1960's. The program confirmed the
+makes for 101 of the 132 numbers; the other 31 were checked by eye again and all matched.
+
+- The Plymouth Suburban (1956–61) and Dodge Sierra (1957–59) were wagon models of their own, so they're
+  separate in the catalog. This batch also gives the Suburban its 1960 and 1961 parts.
+- "MC3-300" is the 300-E. The Adventurer takes the Fireflite (MS3) rows unless the book names it.
+- Rear springs for cars with the optional air suspension are left out.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
