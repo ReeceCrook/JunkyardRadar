@@ -19,6 +19,11 @@ export function MatchCard({ match }: { match: Match }) {
     <li className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 className="text-lg font-semibold">{vehicleName(vehicle)}</h3>
+        {match.is_new && !vehicle.removed_at && (
+          <span className="mr-auto rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold">
+            New
+          </span>
+        )}
         {vehicle.removed_at ? (
           <span className="rounded bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-700">
             Left {formatDay(vehicle.removed_at)}
@@ -37,7 +42,12 @@ export function MatchCard({ match }: { match: Match }) {
         <span className="text-stone-600"> · {place.join(' · ')}</span>
       </p>
       <p className="mt-1 text-sm text-stone-600">{details.join(' · ')}</p>
-      <ul className="mt-3 flex flex-wrap gap-2 text-sm" aria-label="Wanted parts">
+      {parts.length > 1 && (
+        <p className="mt-3 text-sm font-semibold text-green-800">
+          Could supply {parts.length} of your parts
+        </p>
+      )}
+      <ul className="mt-2 flex flex-wrap gap-2 text-sm" aria-label="Wanted parts">
         {parts.map((part) => (
           <li key={part.id} className="rounded bg-amber-100 px-2 py-0.5 text-amber-900">
             {part.name}

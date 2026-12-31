@@ -111,6 +111,40 @@ describe('matches page', () => {
     expect(await cars()).toHaveLength(1);
   });
 
+  it('counts new cars in the menu until they’ve been on screen', async () => {
+    mockMatches({ matches: [match(1, { isNew: true }), match(2)], yards: [yard(1)] });
+    renderRoute('/');
+    await userEvent.click(await screen.findByRole('link', { name: 'Matches 1 new' }));
+    expect(await cars()).toHaveLength(2);
+    expect(screen.getAllByText('New')).toHaveLength(1);
+    expect(await screen.findByRole('link', { name: 'Matches' })).toBeInTheDocument();
+  });
+
+  it('flags a car that covers several parts, and can show only those', async () => {
+    const wants = ['Hood', 'Fender'].map((name, i) => ({
+      id: i + 1,
+      name,
+      unconfirmed: false,
+      listed: true,
+      fit: null,
+    }));
+    mockMatches({
+      matches: [match(1), match(2, { parts: wants, vehicle: { year: 1971 } })],
+      yards: [yard(1)],
+    });
+    const { router } = renderRoute('/');
+    const stat = await screen.findByRole('link', { name: 'Cars with several of your parts' });
+    expect(stat.closest('div')).toHaveTextContent(/1$/);
+    await userEvent.click(stat);
+    expect(await cars()).toEqual(['1971 Chevrolet Chevelle']);
+    expect(screen.getByText('Could supply 2 of your parts')).toBeInTheDocument();
+    await userEvent.click(screen.getByLabelText('Only cars with several of my parts'));
+    await waitFor(async () => {
+      expect(await cars()).toHaveLength(2);
+    });
+    expect(router.state.location.search).toBe('');
+  });
+
   it('says so when the feed fails', async () => {
     server.use(
       http.get('*/api/v1/matches', () =>

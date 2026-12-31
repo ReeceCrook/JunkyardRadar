@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 
+import { useMatchSummary } from '@/api/matches';
 import { useMe } from '@/api/me';
 
 import { HealthBadge } from './HealthBadge';
@@ -8,6 +9,7 @@ import { UserMenu } from './UserMenu';
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/wanted', label: 'Wanted list' },
+  { to: '/lookup', label: 'Look up a number' },
   { to: '/library', label: 'Part library' },
   { to: '/map', label: 'Map' },
   { to: '/matches', label: 'Matches' },
@@ -19,6 +21,7 @@ export function Layout() {
   // only bounce the user back. Hide them rather than offer dead ends.
   const { data: user } = useMe();
   const showNav = user?.has_location === true;
+  const unseen = useMatchSummary({ enabled: showNav }).data?.unseen ?? 0;
 
   return (
     <div className="min-h-screen">
@@ -36,7 +39,12 @@ export function Layout() {
                     isActive ? 'text-amber-400' : 'text-stone-300 hover:text-white'
                   }
                 >
-                  {item.label}
+                  {item.label}{' '}
+                  {item.to === '/matches' && unseen > 0 && (
+                    <span className="ml-0.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-xs font-semibold text-stone-900">
+                      {unseen} new
+                    </span>
+                  )}
                 </NavLink>
               ))}
             </nav>

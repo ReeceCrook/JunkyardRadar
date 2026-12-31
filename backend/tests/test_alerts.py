@@ -222,3 +222,35 @@ def test_failing_to_connect_means_unavailable() -> None:
         pytest.raises(MailServerUnavailableError),
     ):
         SmtpMailer().send(EmailMessage())
+
+
+# --- cars that cover several parts ----------------------------------------------------------
+
+
+def test_a_car_with_several_parts_says_so_in_the_subject(
+    db: Session, world: World, user: User
+) -> None:
+    world.want(user, world.chevelle())
+    world.want(user, world.platform("GM-A", 1968, 1972))
+    paused = world.want(user, world.chevelle())
+    world.arrive(car())
+    match_pending(db)
+    world.edit(user, paused, is_active=False)
+    outbox = Outbox()
+    send_pending(db, outbox)
+    (message,) = outbox.sent
+    assert message["Subject"] == "2 of your parts: 1970 Chevrolet Chevelle at Tumbleweed Auto"
+    assert "Could supply 2 of your parts:" in text_of(message)
+
+
+def test_cars_with_the_most_parts_lead_the_email(db: Session, world: World, user: User) -> None:
+    world.want(user, world.chevelle(1968, 1972))
+    world.want(user, world.chevelle(1971, 1971))
+    world.arrive(car("BOTH", 1971))
+    world.arrive(car("BOTH", 1971), car("NEWER", 1970))
+    match_pending(db)
+    outbox = Outbox()
+    send_pending(db, outbox)
+    body = text_of(outbox.sent[0])
+    assert "1 of them could supply more than one part on your list." in body
+    assert body.index("BOTH") < body.index("NEWER")

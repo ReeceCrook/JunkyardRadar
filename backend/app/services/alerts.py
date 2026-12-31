@@ -135,9 +135,14 @@ def _compose(db: Session, user_id: int, ids: Sequence[int]) -> EmailMessage:
         .execution_options(populate_existing=True)
     ).all()
 
+    # The trips most worth making first. The sort is stable, so otherwise newest first.
+    rows = sorted(rows, key=lambda row: -len(_wanted(row[0])))
+    several = sum(len(_wanted(n)) > 1 for n, _ in rows)
     settings = get_settings()
     lines = ["A car on your radar has turned up." if len(ids) == 1 else
              f"{len(ids)} cars on your radar have turned up."]  # fmt: skip
+    if len(ids) > 1 and several:
+        lines += ["", f"{several} of them could supply more than one part on your list."]
     for notification, distance_m in rows:
         lines += ["", *_describe(notification, distance_m)]
     lines += [
@@ -154,11 +159,20 @@ def _compose(db: Session, user_id: int, ids: Sequence[int]) -> EmailMessage:
     message["To"] = user.email
     if len(ids) == 1:
         vehicle = rows[0][0].yard_vehicle
-        message["Subject"] = _one_line(f"{_car_name(vehicle)} at {vehicle.yard.name}")
+        subject = f"{_car_name(vehicle)} at {vehicle.yard.name}"
+        if several:
+            subject = f"{len(_wanted(rows[0][0]))} of your parts: {subject}"
+        message["Subject"] = _one_line(subject)
     else:
         message["Subject"] = f"{len(ids)} cars match your wanted list"
     message.set_content("\n".join(lines))
     return message
+
+
+def _wanted(notification: Notification) -> list[NotificationMatch]:
+    """The parts it could supply that the user still wants."""
+    matches = (m for m in notification.matches if m.wanted_part.is_active)
+    return sorted(matches, key=lambda m: m.wanted_part_id)
 
 
 def _describe(notification: Notification, distance_m: float | None) -> list[str]:
@@ -175,12 +189,14 @@ def _describe(notification: Notification, distance_m: float | None) -> list[str]
     if vehicle.row_label:
         spot.insert(0, f"row {vehicle.row_label}")
     lines.append("  " + ", ".join(spot))
-    for match in sorted(notification.matches, key=lambda m: m.wanted_part_id):
-        if match.wanted_part.is_active:
-            note = " (body style or engine not confirmed)" if match.unconfirmed else ""
-            lines.append(f"  For: {match.wanted_part.name}{note}")
-            if match.fitment is not None:
-                lines += _why(match.fitment, notification.user_id, listed=match.listed)
+    matches = _wanted(notification)
+    if len(matches) > 1:
+        lines.append(f"  Could supply {len(matches)} of your parts:")
+    for match in matches:
+        note = " (body style or engine not confirmed)" if match.unconfirmed else ""
+        lines.append(f"  For: {match.wanted_part.name}{note}")
+        if match.fitment is not None:
+            lines += _why(match.fitment, notification.user_id, listed=match.listed)
     return [_one_line(line, keep_indent=True) for line in lines]
 
 

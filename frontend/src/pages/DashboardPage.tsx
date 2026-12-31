@@ -15,7 +15,7 @@ const LATEST = 5;
 export function DashboardPage() {
   const parts = useWantedParts();
   const latest = useMatches({ limit: LATEST });
-  const { yards, totalMatches, isPending, error } = useYardsWithMatches();
+  const { yards, totalMatches, severalMatches, isPending, error } = useYardsWithMatches();
 
   const problem = parts.error ?? latest.error ?? error;
   const loading = parts.isPending || latest.isPending || isPending;
@@ -29,8 +29,13 @@ export function DashboardPage() {
         <Spinner label="Checking the yards…" />
       ) : (
         <>
-          <dl className="grid gap-4 sm:grid-cols-3">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Stat to="/matches" label="Matching cars" value={totalMatches ?? 0} />
+            <Stat
+              to="/matches?several=1"
+              label="Cars with several of your parts"
+              value={severalMatches ?? 0}
+            />
             <Stat
               to="/wanted"
               label="Parts you're watching for"

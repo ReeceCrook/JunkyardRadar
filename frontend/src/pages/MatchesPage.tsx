@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { useMatches } from '@/api/matches';
+import { useMarkSeen, useMatches } from '@/api/matches';
 import { useWantedParts } from '@/api/wanted';
 import { useYards } from '@/api/yards';
 import { FormError, SelectField } from '@/components/form';
@@ -21,6 +22,7 @@ export function MatchesPage() {
   const partId = positiveInt(params.get('part'));
   const yardSlug = params.get('yard') ?? undefined;
   const includeDeparted = params.get('departed') === '1';
+  const several = params.get('several') === '1';
   const page = positiveInt(params.get('page')) ?? 1;
 
   const parts = useWantedParts();
@@ -29,9 +31,17 @@ export function MatchesPage() {
     wantedPartId: partId,
     yardSlug,
     includeDeparted,
+    several,
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
   });
+
+  const { mutate: markSeen } = useMarkSeen();
+  const shown = matches.data?.items;
+  useEffect(() => {
+    const unseen = shown?.filter((m) => m.is_new).map((m) => m.id) ?? [];
+    if (unseen.length > 0) markSeen(unseen);
+  }, [shown, markSeen]);
 
   const update = (key: string, value: string) => {
     setParams((prev) => {
@@ -43,7 +53,7 @@ export function MatchesPage() {
     });
   };
 
-  const filtered = partId !== undefined || yardSlug !== undefined;
+  const filtered = partId !== undefined || yardSlug !== undefined || several;
   const activeParts = parts.data?.filter((p) => p.is_active) ?? [];
   const pages = matches.data ? Math.max(1, Math.ceil(matches.data.total / PAGE_SIZE)) : 1;
 
@@ -81,6 +91,18 @@ export function MatchesPage() {
         </SelectField>
         <div className="flex items-center gap-2 pb-2 text-sm">
           <input
+            id="several"
+            type="checkbox"
+            className="h-4 w-4 accent-amber-600"
+            checked={several}
+            onChange={(e) => {
+              update('several', e.target.checked ? '1' : '');
+            }}
+          />
+          <label htmlFor="several">Only cars with several of my parts</label>
+        </div>
+        <div className="flex items-center gap-2 pb-2 text-sm">
+          <input
             id="departed"
             type="checkbox"
             className="h-4 w-4 accent-amber-600"
@@ -104,7 +126,7 @@ export function MatchesPage() {
               ? filtered
                 ? 'No cars match these filters.'
                 : 'No matches yet. We check the yards all day and email you when one turns up.'
-              : countOf(matches.data.total, 'car')}
+              : `${countOf(matches.data.total, 'car')}${several ? ', most parts first' : ''}`}
           </p>
           <ul className="space-y-4" aria-label="Matching cars">
             {matches.data.items.map((m) => (

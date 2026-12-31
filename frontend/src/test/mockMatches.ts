@@ -28,11 +28,16 @@ interface MatchOptions {
   at?: Yard;
   parts?: Match['parts'];
   vehicle?: Partial<Match['vehicle']>;
+  isNew?: boolean;
 }
 
-export function match(id: number, { at = yard(1), parts, vehicle }: MatchOptions = {}): Match {
+export function match(
+  id: number,
+  { at = yard(1), parts, vehicle, isNew = false }: MatchOptions = {},
+): Match {
   return {
     id,
+    is_new: isNew,
     vehicle: {
       id,
       external_id: `S${String(id)}`,
@@ -71,17 +76,25 @@ export function mockMatches({
   matches = [],
   yards = [],
 }: { matches?: Match[]; yards?: Yard[] } = {}) {
+  const seen = new Set<number>();
   const here = matches.filter((m) => m.vehicle.removed_at === null);
   server.use(
     http.get('*/api/v1/yards', () => HttpResponse.json(yards)),
     http.get('*/api/v1/matches/summary', () =>
       HttpResponse.json({
         total: here.length,
+        unseen: here.filter((m) => m.is_new && !seen.has(m.id)).length,
+        several: here.filter((m) => m.parts.length > 1).length,
         by_yard: yards
           .map((y) => ({ yard_id: y.id, count: here.filter((m) => m.yard.id === y.id).length }))
           .filter((y) => y.count > 0),
       }),
     ),
+    http.post('*/api/v1/matches/seen', async ({ request }) => {
+      const { ids } = (await request.json()) as S['SeenIn'];
+      for (const id of ids) seen.add(id);
+      return new HttpResponse(null, { status: 204 });
+    }),
     http.get('*/api/v1/matches', ({ request }) => {
       const q = new URL(request.url).searchParams;
       const part = q.get('wanted_part_id');
@@ -90,6 +103,7 @@ export function mockMatches({
       const offset = Number(q.get('offset') ?? 0);
       const found = (q.get('include_departed') === 'true' ? matches : here).filter(
         (m) =>
+          (q.get('several') !== 'true' || m.parts.length > 1) &&
           (part === null || m.parts.some((p) => p.id === Number(part))) &&
           (slug === null || m.yard.slug === slug),
       );

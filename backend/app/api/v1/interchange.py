@@ -1,12 +1,12 @@
 """The part library: which vehicles carry the same part, and who says so."""
 
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Query, status
 
 from app.api.deps import CurrentUser, DbSession
-from app.schemas.interchange import InterchangePartIn, InterchangePartOut, VoteIn
-from app.services import interchange
+from app.schemas.interchange import InterchangePartIn, InterchangePartOut, NumberMatchOut, VoteIn
+from app.services import interchange, part_numbers
 from app.services.catalog import CatalogIndex
 
 router = APIRouter(prefix="/interchange-parts", tags=["interchange"])
@@ -55,12 +55,28 @@ def create_interchange_part(
     try:
         part = interchange.create_part(
             db, user, idx,
-            name=body.name, part_number=body.part_number or None, notes=body.notes or None,
+            name=body.name, part_number=body.part_number or None,
+            casting_numbers=body.casting_numbers or None, notes=body.notes or None,
             fitments=[f.to_input() for f in body.fitments], is_public=body.is_public,
         )  # fmt: skip
     except _ERRORS as exc:
         raise _http_error(exc) from None
     return InterchangePartOut.build(idx, part, user.id)
+
+
+@router.get("/by-number")
+def look_up_part_number(
+    number: Annotated[str, Query(max_length=60, description="Off a casting, tag or parts book")],
+    user: CurrentUser,
+    db: DbSession,
+) -> list[NumberMatchOut]:
+    """Library parts with exactly this number, each with the vehicles it came from."""
+    try:
+        found = part_numbers.lookup(db, user, number)
+    except part_numbers.PartNumberError as exc:
+        raise _http_error(exc) from None
+    idx, votes = CatalogIndex.load(db), interchange.votes_by(db, user)
+    return [NumberMatchOut.build(idx, m, user.id, votes) for m in found]
 
 
 @router.get("/{part_id}", responses=_NOT_FOUND)
@@ -82,7 +98,8 @@ def replace_interchange_part(
     try:
         part = interchange.replace_part(
             db, user, idx, part_id,
-            name=body.name, part_number=body.part_number or None, notes=body.notes or None,
+            name=body.name, part_number=body.part_number or None,
+            casting_numbers=body.casting_numbers or None, notes=body.notes or None,
             fitments=[f.to_input() for f in body.fitments], is_public=body.is_public,
         )  # fmt: skip
     except _ERRORS as exc:

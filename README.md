@@ -45,14 +45,18 @@ what to check. You can share a part, and other users then confirm or dispute eac
 shared claim counts as unconfirmed until two others agree. The library ships with 788 parts for 1967–74 Chrysler, Dodge and Plymouth cars and 1978–81 Dodge trucks, read from factory books, plus an invented sample in the demo: see
 [where the data can come from](docs/interchange-data.md).
 
+**Number lookup.** Enter the number off a casting, a tag or a parts book to see every car the part
+came from, then watch the yards for all of them. Only exact numbers match.
+
 **Matches.** Every car in range that could supply a part, with its yard, row and stock number.
-Filter by part or yard.
+Filter by part or
+yard. A car that could supply several of your parts is flagged, and you can list just those.
 
 ![Match feed](docs/screenshots/matches.png)
 
 **Map.** Yards within your radius, each showing how many matching cars it has.
 
-**Alerts.** Cars waiting at the same moment go out in one email, each described in full. You
+**Alerts.** The menu counts matches you haven't seen, and email tells you too. Cars waiting at the same moment go out in one email, each described in full. You
 are never alerted twice about the same car.
 
 ## Before running it for real
@@ -61,7 +65,7 @@ are never alerted twice about the same car.
 - **Map tiles:** the default OpenStreetMap server isn't meant for busy commercial sites. Set
   `VITE_TILE_URL` and `VITE_TILE_ATTRIBUTION` to use another provider.
 - **Inventory:** only the simulated source exists. Each real yard needs its own adapter, and its
-  terms of service must allow it.
+  terms of service must allow it. See [who to ask](docs/yard-inventory.md).
 
 ## Tests
 

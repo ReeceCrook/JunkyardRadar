@@ -1,6 +1,7 @@
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { ApiError } from '@/api/errors';
+import { useLibrary } from '@/api/library';
 import { useCreateWantedPart, useUpdateWantedPart, useWantedPart } from '@/api/wanted';
 import { FormError } from '@/components/form';
 import { PageHeading } from '@/components/PageHeading';
@@ -29,10 +30,16 @@ function Header({ title }: { title: string }) {
 function NewWantedPart() {
   const create = useCreateWantedPart();
   const navigate = useNavigate();
+  // ?library=12: "Watch for this part" on a looked-up number.
+  const [params] = useSearchParams();
+  const libraryId = Number(params.get('library'));
+  const library = useLibrary();
+  if (libraryId && library.isPending) return <Spinner label="Loading part…" />;
   return (
     <section className="max-w-2xl">
       <Header title="Add a wanted part" />
       <WantedPartForm
+        from={library.data?.find((p) => libraryId !== 0 && p.id === libraryId)}
         submitLabel="Save part"
         busy={create.isPending}
         serverError={create.error}

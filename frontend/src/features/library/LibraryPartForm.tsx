@@ -18,6 +18,7 @@ interface Props {
 export function LibraryPartForm({ initial, busy, serverError, onSubmit }: Props) {
   const [name, setName] = useState(initial?.name ?? '');
   const [partNumber, setPartNumber] = useState(initial?.part_number ?? '');
+  const [castings, setCastings] = useState(initial?.casting_numbers ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
   const [fitments, setFitments] = useState<FitmentDraft[]>(
     initial ? initial.fitments.map(draftFromFitment) : [emptyFitment()],
@@ -37,6 +38,7 @@ export function LibraryPartForm({ initial, busy, serverError, onSubmit }: Props)
     onSubmit({
       name: name.trim(),
       part_number: partNumber.trim() || null,
+      casting_numbers: castings.trim() || null,
       notes: notes.trim() || null,
       is_public: isPublic,
       fitments: converted.filter((f) => typeof f !== 'string'),
@@ -61,6 +63,15 @@ export function LibraryPartForm({ initial, busy, serverError, onSubmit }: Props)
         value={partNumber}
         onChange={(e) => {
           setPartNumber(e.target.value);
+        }}
+      />
+      <Field
+        label="Casting numbers (optional)"
+        hint="Cast or stamped into the metal. Separate several with a slash."
+        maxLength={200}
+        value={castings}
+        onChange={(e) => {
+          setCastings(e.target.value);
         }}
       />
       <Field

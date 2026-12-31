@@ -21,6 +21,7 @@ from datetime import datetime
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Index,
@@ -28,11 +29,20 @@ from sqlalchemy import (
     String,
     Text,
 )
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.db.mixins import TimestampMixin
 from app.models.catalog import BodyStyle, Make, Model
+
+
+def _keys_of(column: str) -> str:
+    """SQL for the normalized numbers in a text column: "3507-883 / 3507884" →
+    {3507883, 3507884}. Must agree with services.part_numbers, which does it for searches."""
+    # Upper-cased last: before that, some accented letters would turn into plain ones.
+    split = f"translate({column}, ',;&', '///')"
+    return f"string_to_array(upper(regexp_replace({split}, '[^A-Za-z0-9/]', '', 'g')), '/')"
 
 
 class InterchangePart(TimestampMixin, Base):
@@ -45,7 +55,18 @@ class InterchangePart(TimestampMixin, Base):
     # The YAML's natural key. Only shared parts have one.
     slug: Mapped[str | None] = mapped_column(String(80), unique=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
+    # One number, or several separated by "/", "," or ";" (the library's pairs are right / left).
     part_number: Mapped[str | None] = mapped_column(String(60))
+    # Numbers cast or stamped into the metal. Often not the parts-book number, and one casting
+    # can be finished into several different parts, so a hit on one is a weaker clue.
+    casting_numbers: Mapped[str | None] = mapped_column(String(200))
+    # Kept by Postgres, so nothing that writes the numbers can forget them.
+    part_number_keys: Mapped[list[str] | None] = mapped_column(
+        ARRAY(Text), Computed(_keys_of("part_number"), persisted=True)
+    )
+    casting_number_keys: Mapped[list[str] | None] = mapped_column(
+        ARRAY(Text), Computed(_keys_of("casting_numbers"), persisted=True)
+    )
     notes: Mapped[str | None] = mapped_column(Text)
     # Made up to show how the feature works. Labelled wherever it appears.
     is_sample: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
@@ -65,6 +86,8 @@ class InterchangePart(TimestampMixin, Base):
         CheckConstraint("(owner_id IS NULL) = (slug IS NOT NULL)", name="shared_has_slug"),
         CheckConstraint("owner_id IS NULL OR NOT is_sample", name="samples_are_shared"),
         CheckConstraint("owner_id IS NOT NULL OR NOT is_public", name="public_has_owner"),
+        Index("ix_interchange_parts_number_keys", "part_number_keys", postgresql_using="gin"),
+        Index("ix_interchange_parts_casting_keys", "casting_number_keys", postgresql_using="gin"),
     )
 
 

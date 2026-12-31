@@ -233,6 +233,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/interchange-parts/by-number': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Look Up Part Number
+     * @description Library parts with exactly this number, each with the vehicles it came from.
+     */
+    get: operations['look_up_part_number'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/interchange-parts/{part_id}': {
     parameters: {
       query?: never;
@@ -281,11 +301,31 @@ export interface paths {
     };
     /**
      * List Matches
-     * @description Cars that suit the user's active wanted parts, newest arrivals first.
+     * @description Cars that suit the user's active wanted parts, newest arrivals first by default.
      */
     get: operations['list_matches'];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/matches/seen': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Mark Matches Seen
+     * @description These cars have been shown to the user, so they no longer count as new.
+     */
+    post: operations['mark_matches_seen'];
     delete?: never;
     options?: never;
     head?: never;
@@ -645,6 +685,11 @@ export interface components {
     };
     /** InterchangePartIn */
     InterchangePartIn: {
+      /**
+       * Casting Numbers
+       * @description Cast or stamped into it. Separate with "/"
+       */
+      casting_numbers?: string | null;
       /** Fitments */
       fitments: components['schemas']['FitmentIn'][];
       /**
@@ -662,6 +707,8 @@ export interface components {
     };
     /** InterchangePartOut */
     InterchangePartOut: {
+      /** Casting Numbers */
+      casting_numbers: string | null;
       /** Fitments */
       fitments: components['schemas']['FitmentOut'][];
       /** Id */
@@ -752,6 +799,11 @@ export interface components {
     MatchOut: {
       /** Id */
       id: number;
+      /**
+       * Is New
+       * @description Not yet marked as seen by the user
+       */
+      is_new: boolean;
       /** Parts */
       parts: components['schemas']['MatchedPart'][];
       vehicle: components['schemas']['YardVehicleOut'];
@@ -775,8 +827,15 @@ export interface components {
     MatchSummary: {
       /** By Yard */
       by_yard: components['schemas']['YardMatches'][];
+      /**
+       * Several
+       * @description Cars that could supply more than one part
+       */
+      several: number;
       /** Total */
       total: number;
+      /** Unseen */
+      unseen: number;
     };
     /** MatchYard */
     MatchYard: {
@@ -819,6 +878,28 @@ export interface components {
       year_end: number | null;
       /** Year Start */
       year_start: number | null;
+    };
+    /**
+     * NumberMatchOut
+     * @description A library part that carries the number looked up.
+     */
+    NumberMatchOut: {
+      /** Matched Number */
+      matched_number: string;
+      /**
+       * Matched On
+       * @description One casting can be finished into different parts, so that's a weaker match
+       * @enum {string}
+       */
+      matched_on: 'part_number' | 'casting_number';
+      /**
+       * Other Numbers
+       * @description The rest of the pair, such as the other side's
+       */
+      other_numbers: string[];
+      part: components['schemas']['InterchangePartOut'];
+      /** Vehicles */
+      vehicles: components['schemas']['VehicleRunOut'][];
     };
     /** PlatformMember */
     PlatformMember: {
@@ -890,6 +971,14 @@ export interface components {
       /** Password */
       password: string;
     };
+    /** SeenIn */
+    SeenIn: {
+      /**
+       * Ids
+       * @description Matches the user has on screen
+       */
+      ids: number[];
+    };
     /** TokenResponse */
     TokenResponse: {
       /** Access Token */
@@ -949,6 +1038,19 @@ export interface components {
       msg: string;
       /** Error Type */
       type: string;
+    };
+    /** VehicleRunOut */
+    VehicleRunOut: {
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low' | 'confirmed' | 'disputed' | 'sample';
+      /**
+       * Summary
+       * @description Neighbouring years joined, e.g. "Dodge W100, 1972–1974"
+       */
+      summary: string;
     };
     /** VoteIn */
     VoteIn: {
@@ -1523,6 +1625,38 @@ export interface operations {
       };
     };
   };
+  look_up_part_number: {
+    parameters: {
+      query: {
+        /** @description Off a casting, tag or parts book */
+        number: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['NumberMatchOut'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   get_interchange_part: {
     parameters: {
       query?: never;
@@ -1718,6 +1852,8 @@ export interface operations {
         yard?: string | null;
         /** @description Also list cars that have left the yard */
         include_departed?: boolean;
+        /** @description Only cars that could supply several wanted parts, most parts first */
+        several?: boolean;
         limit?: number;
         offset?: number;
       };
@@ -1735,6 +1871,37 @@ export interface operations {
         content: {
           'application/json': components['schemas']['MatchPage'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  mark_matches_seen: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SeenIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

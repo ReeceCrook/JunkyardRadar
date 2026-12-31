@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from './client';
 import { toApiError } from './errors';
@@ -13,6 +13,8 @@ export type FitmentIn = components['schemas']['FitmentIn'];
 export type Confidence = Fitment['confidence'];
 export type SourceKind = Fitment['source_kind'];
 
+export type NumberMatch = components['schemas']['NumberMatchOut'];
+
 export const libraryKey = ['library'] as const;
 
 export function useLibrary() {
@@ -23,6 +25,24 @@ export function useLibrary() {
       if (data === undefined) throw toApiError(response.status, error);
       return data;
     },
+  });
+}
+
+/** The library parts with exactly this number, and the cars each came from. */
+export function useNumberLookup(number: string) {
+  return useQuery({
+    // Under the library's key, so a vote or an edit refreshes it too.
+    queryKey: [...libraryKey, 'by-number', number],
+    queryFn:
+      number === ''
+        ? skipToken
+        : async () => {
+            const { data, error, response } = await api.GET('/api/v1/interchange-parts/by-number', {
+              params: { query: { number } },
+            });
+            if (data === undefined) throw toApiError(response.status, error);
+            return data;
+          },
   });
 }
 

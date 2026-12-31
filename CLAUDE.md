@@ -102,6 +102,11 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
   by eye against the page they cite. `tools/parts_books/` drafts them from scans; never load its
   output unchecked. `docs/interchange-data.md` says which sources are allowed (not Hollander, not
   retailers).
+- **Looking up a number** (`services/part_numbers.py`, `/lookup`): exact matches only, ignoring case and
+  punctuation. Never suggest a near miss. `part_number` and `casting_numbers` may hold several numbers
+  split by `/ , ; &`; Postgres derives the `*_keys` columns from them, and `split_numbers` must split
+  the same way. A casting match is shown as weaker, because one casting can become several parts.
+  The shared library has no casting numbers yet.
 - Every fitment has a `source` and a `source_kind`. Confidence is derived from the kind
   (`services.interchange.CONFIDENCE`), never entered.
 - `check_note` holds what year, make and model can't settle (ratio, lug count, drive, engine). It's
@@ -193,7 +198,11 @@ Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 - `GET /matches` (filters: `wanted_part_id`, `yard` slug, `include_departed`) and
   `GET /matches/summary` (counts per yard) read `notifications` through `services/matches.py`.
   Only active parts and active yards count. Order is by the arrival date shown on the card.
-- Match feed filters live in the URL (`?part=&yard=&departed=1&page=`), so the map can link in.
+- `notifications.seen_at` drives the "new" count in the menu. Only the Matches page sets it, for cars on
+  screen. It has nothing to do with email, and rematching doesn't reset it.
+- A car that could supply more than one active wanted part is flagged. `several=true` lists only
+  those, most parts first, and emails put them first. The count is of wanted parts, not fitments.
+- Match feed filters live in the URL (`?part=&yard=&several=1&departed=1&page=`), so the map can link in.
 - Query keys: anything that changes the wanted list or location invalidates `matchesKey`.
   Matches also refetch every minute, since cars arrive on their own.
 - The map uses **Leaflet directly** (`features/map/YardMap.tsx`, lazy-loaded). Don't add
@@ -281,6 +290,15 @@ Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 - [x] M7 seed, polish, README screenshots
 - [ ] M8 part interchange: built, but the shared library covers only 1967–74 Mopar cars and
       1978–81 Dodge light trucks so far
+- [x] M9 number lookup, new-match count in the app, cars that cover several wanted parts
+
+### Possible later
+
+- **Photo ID** (shelved by the owner 2026-12-31): photograph a part or its casting number and get a
+  match. The user must confirm the number that was read before it's looked up, and a guess is never
+  shown as a match.
+- **Real yard inventory**: needs a yard's or software company's agreement. See
+  `docs/yard-inventory.md`.
 
 ## Decisions (agreed 2026-11-29)
 
