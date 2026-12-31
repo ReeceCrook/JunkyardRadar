@@ -14,9 +14,30 @@ of this page is what was looked at, and how to fill the library properly.
 | **First-hand reports** | "I swapped one", with who and when | The person's own knowledge | One person's experience; options may differ |
 | **Wikipedia** | Which vehicles used a type of axle or gearbox | CC BY-SA, with credit | Says "uses a Dana 44", not "these two interchange". Treat as `secondhand`. |
 
-MyMopar hosts a [1978–81 Dodge truck parts book](https://mymopar.com/parts-manuals/). No
-statement of permission was found there, so link to it rather than copying it. No free copy
-covering 1973 turned up.
+### Factory parts books online
+
+Found 2026-12-31 from the sites' listings. **None has been opened or tested yet.** No page read
+stated that the maker gave permission, so take facts from them and don't copy or host pages.
+
+| Makes | Years | Where |
+|---|---|---|
+| Chrysler, Dodge, Plymouth | 1955–1974, a book per year or two | [MyMopar](https://mymopar.com/parts-manuals/) |
+| Mopar **parts interchange manual** | 1950–1965 | MyMopar |
+| Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
+| Rambler | 1960–1965 | MyMopar |
+| Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/) |
+| Buick | 1940–1972 | same |
+| Pontiac | 1961–1962 | same |
+| Ford cars | 1965–1972 | [ford-torino.de](https://www.ford-torino.de/en/master-parts-catalog/) |
+| Ford light trucks | 1980–1989, titled "OCR" | [Internet Archive](https://archive.org/details/fordmpcmasterpartscatalogfps8472atext1980through1989lighttruckmarch1994ocr3490pages) |
+
+Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
+Imports weren't searched properly.
+
+### Fits shared by users
+
+Any user can share a library part, and others vote on whether each vehicle fits. It's labelled
+unconfirmed until two others agree. This needs no license, but grows only as people join.
 
 ## Needs money or an agreement
 

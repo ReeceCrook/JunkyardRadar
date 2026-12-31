@@ -105,7 +105,12 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 - `check_note` holds what year, make and model can't settle (ratio, lug count, drive, engine). It's
   shown on the match and in the email, because yard listings don't say.
 - `owner_id` NULL = the shared library, from YAML, read-only in the app. Otherwise it's private to
-  its owner, and other users get 404.
+  its owner, and other users get 404, unless the owner shares it (`is_public`, off by default).
+- **Sharing:** other users can link a public part and vote on each fitment (`fitment_votes`), but
+  never edit it. A stranger's claim shows as "low" until `VOTES_NEEDED` (2) others confirm it,
+  whatever source they typed, and their link isn't shown. `DISPUTES_TO_STOP` (2) or more
+  disputes, if they aren't outnumbered, stop it matching for anyone. Owners' names are never shown.
+- There's no reporting, moderation or fake-account protection yet. Add it before a public launch.
 - Sample data lives in `data/interchange_sample.yaml`: names start with "SAMPLE ", `is_sample` is
   set, only `make seed` loads it, and never when `ENV=prod`.
 - Fitments are never edited or deleted, only retired and replaced (`replace_fitments`, which also
