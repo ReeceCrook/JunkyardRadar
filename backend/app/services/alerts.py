@@ -1,7 +1,8 @@
 """Email users about notifications that haven't been emailed.
 
 Everything waiting for a user goes in one email, so a broad new wanted part that matches
-forty cars sends one message rather than forty.
+forty cars sends one message rather than forty. Every car is described in full, however many
+there are: this email is the only time the user is told about them.
 
 Email can't take part in a database transaction, so a crash around the moment of sending
 leaves a choice between maybe sending twice and maybe not sending. Users must never be
@@ -32,8 +33,6 @@ from app.services.mailer import (
 )
 
 logger = logging.getLogger(__name__)
-
-MAX_CARS_PER_EMAIL = 50
 
 
 @dataclass
@@ -128,7 +127,6 @@ def _compose(db: Session, user_id: int, ids: Sequence[int]) -> EmailMessage:
             selectinload(Notification.matches).joinedload(NotificationMatch.wanted_part),
         )
         .order_by(YardVehicle.first_seen_at.desc(), Notification.id.desc())
-        .limit(MAX_CARS_PER_EMAIL)
         .execution_options(populate_existing=True)
     ).all()
 
@@ -137,8 +135,6 @@ def _compose(db: Session, user_id: int, ids: Sequence[int]) -> EmailMessage:
              f"{len(ids)} cars on your radar have turned up."]  # fmt: skip
     for notification, distance_m in rows:
         lines += ["", *_describe(notification, distance_m)]
-    if len(ids) > len(rows):
-        lines += ["", f"…and {len(ids) - len(rows)} more."]
     lines += [
         "",
         "Cars can go quickly, so call the yard before you drive out.",

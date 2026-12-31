@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from app.models.notification import Notification
 from app.models.user import User
 from app.models.yard import YardVehicle
-from app.services.alerts import MAX_CARS_PER_EMAIL, send_pending
+from app.services.alerts import send_pending
 from app.services.mailer import (
     MailOutcomeUnknownError,
     MailRejectedError,
@@ -84,13 +84,17 @@ def test_everything_waiting_goes_in_one_email_once(db: Session, world: World, us
     assert [m["Subject"] for m in outbox.sent] == ["3 cars match your wanted list"]
 
 
-def test_a_long_list_is_cut_short_but_all_counted(db: Session, world: World, user: User) -> None:
-    n = MAX_CARS_PER_EMAIL + 5
-    world.arrive(*(car(f"S{i}") for i in range(n)))
+def test_every_car_is_described_however_many(db: Session, world: World, user: User) -> None:
+    world.arrive(*(car(f"S{i:03}", 1968 + i % 5) for i in range(120)))
     world.want(user, world.chevelle())
     outbox = Outbox()
-    assert send_pending(db, outbox).notifications == n
-    assert "…and 5 more." in text_of(outbox.sent[0])
+    assert send_pending(db, outbox).notifications == 120
+    lines = text_of(outbox.sent[0]).splitlines()
+    for i in range(120):
+        at = lines.index(f"  stock number S{i:03}")
+        assert lines[at - 2] == f"{1968 + i % 5} Chevrolet Chevelle"
+        assert lines[at - 1].startswith("  Tumbleweed Auto, ")
+        assert lines[at + 1] == "  For: Part"
 
 
 def test_each_user_gets_only_their_own(

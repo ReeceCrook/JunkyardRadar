@@ -143,7 +143,8 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
   re-activating a yard) doesn't clear markers yet.
 - One `notifications` row per user and car; `notification_matches` lists the parts it could
   supply. Editing a part drops its unsent reasons, and keeps the ones already emailed.
-- All of a user's waiting cars go in **one email**. Nothing is sent for cars that have left,
+- All of a user's waiting cars go in **one email**, each described in full (the owner asked for
+  this, so don't cap the list). Nothing is sent for cars that have left,
   paused parts, or users with email alerts off (turning them back on sends what's waiting).
 - **At most once:** `email_claimed_at` is committed before sending. It's released only if the
   email definitely wasn't sent (`services/mailer.py` classifies SMTP errors). Claimed with no
