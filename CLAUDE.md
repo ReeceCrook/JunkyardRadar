@@ -29,7 +29,7 @@ backend/    FastAPI + SQLAlchemy 2 (sync, psycopg 3) + Alembic + Celery. Python 
   app/sources/    inventory source adapters (Protocol + registry + fake/)
   app/worker/     celery_app.py (+ beat schedule), tasks.py (thin wrappers over services)
   alembic/        migrations
-  scripts/        export_openapi.py, seed (M7)
+  scripts/        export_openapi.py, seed.py, catalog and ZIP loaders
 frontend/   React + Vite + TS strict, React Router, TanStack Query, Tailwind v4, Leaflet
   src/api/        client.ts (openapi-fetch), schema.d.ts (GENERATED, do not edit), query hooks
   src/components/ src/pages/ src/routes.tsx (route objects, shared by app and tests)
@@ -50,7 +50,7 @@ frontend/   React + Vite + TS strict, React Router, TanStack Query, Tailwind v4,
 | Frontend tests | `cd frontend && npm test` |
 | Lint / types / all CI checks | `make lint`, `make typecheck`, `make check` |
 | Regenerate API types | `make gen-api` (run after changing any backend route or schema) |
-| Seed demo yards (+ first ingestion) | `make seed` (idempotent) |
+| Seed demo yards, inventory and user | `make seed` (idempotent; sign-in is in `data/demo_user.yaml`) |
 | Ingest all yards now via Celery | `make ingest` (beat also runs it every 15 min) |
 
 `uv` installs to `~/.local/bin` if it isn't on PATH.
@@ -139,8 +139,9 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
   markers only with `matching.request_rematch` (a SQL UPDATE), not by assigning `None`.
 - Saving a part or location also matches it right away in the request; a failure there is logged
   and left to the sweep. The API never talks to Celery.
-- Anything else that changes what matches (moving a model's platform in `catalog.yaml`,
-  re-activating a yard) doesn't clear markers yet.
+- Loading a catalog whose platform years changed rechecks parts with platform criteria. Setting
+  `yards.is_active` or `location` by hand doesn't clear markers (`make seed` does for the demo
+  yards); clear `matched_at` on that yard's vehicles too.
 - One `notifications` row per user and car; `notification_matches` lists the parts it could
   supply. Rematching a part rebuilds its reasons for cars still in a yard; the
   `notifications` rows stay, which is what prevents a second email.
@@ -151,6 +152,11 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
   email definitely wasn't sent (`services/mailer.py` classifies SMTP errors). Claimed with no
   `emailed_at` means the outcome is unknown, and it's deliberately not retried.
 - Engine criteria are always `unconfirmed`, because raw engine text isn't resolved.
+
+## Demo account
+
+`make seed` creates it from `backend/data/demo_user.yaml` and never overwrites an existing one.
+Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 
 ## Dashboard, map and match feed
 
@@ -192,6 +198,7 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
 - Frontend tests use MSW. `src/test/mockBackend.ts` (auth + `/me`) and `src/test/mockWanted.ts`
   (catalog + wanted parts) are small stateful fakes for whole-flow tests;
   `renderRoute(path)` mounts the real route tree.
+- Page headings use `PageHeading`, which also sets the browser tab's title.
 - Form controls use `Field`/`SelectField` (`components/form.tsx`), which associate labels by
   `id`/`htmlFor`. Don't wrap controls in `<label>`: real browsers then fold a select's
   current option into its accessible name, which jsdom doesn't reproduce.
@@ -241,7 +248,7 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
 - [x] M4 wanted list CRUD
 - [x] M5 matching + alerts + email
 - [x] M6 dashboard, map, match feed UI
-- [ ] M7 seed, polish, README screenshots
+- [x] M7 seed, polish, README screenshots
 
 ## Decisions (agreed 2026-11-29)
 

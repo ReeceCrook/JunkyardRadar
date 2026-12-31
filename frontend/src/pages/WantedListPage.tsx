@@ -8,6 +8,7 @@ import {
   type WantedPart,
 } from '@/api/wanted';
 import { FormError } from '@/components/form';
+import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
 
 const MAX_COVERS_SHOWN = 6;
@@ -18,7 +19,7 @@ export function WantedListPage() {
   return (
     <section>
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Wanted list</h1>
+        <PageHeading>Wanted list</PageHeading>
         <Link
           to="/wanted/new"
           className="rounded-md bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700"

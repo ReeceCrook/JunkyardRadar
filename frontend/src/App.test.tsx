@@ -31,6 +31,7 @@ describe('app shell (signed in)', () => {
     renderRoute('/');
     await userEvent.click(await screen.findByRole('link', { name: 'Wanted list' }));
     expect(screen.getByRole('heading', { name: 'Wanted list' })).toBeInTheDocument();
+    expect(document.title).toBe('Wanted list · Junkyard Radar');
   });
 
   it('renders a not-found page for unknown routes', async () => {

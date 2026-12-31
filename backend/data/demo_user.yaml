@@ -1,0 +1,31 @@
+# The demo account that `make seed` creates outside production, so the app has something to
+# show straight away. The password is public: this account must never exist on a real server.
+# Makes, models, platforms and body styles are looked up in catalog.yaml.
+
+email: demo@example.com
+password: demo-garage
+display_name: Demo Garage
+zip: "80921"
+radius_miles: 100
+
+wanted_parts:
+  - name: 12-bolt rear end
+    notes: 3.73 or 4.10 gears preferred
+    vehicles:
+      - { platform: GM-A, years: [1968, 1972] }
+      - { platform: GM-F, years: [1967, 1970] }
+
+  - name: T-5 transmission
+    notes: V8 cars only, so check the bell housing
+    vehicles:
+      - { platform: FORD-FOX, years: [1983, 1993] }
+
+  - name: Tailgate
+    vehicles:
+      - { make: Chevrolet, model: C10, years: [1973, 1987] }
+
+  - name: Convertible top frame
+    notes: Found one, on hold
+    is_active: false
+    vehicles:
+      - { make: Pontiac, model: GTO, years: [1964, 1972], body_style: CONV }

@@ -9,11 +9,11 @@ export function UserMenu() {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center gap-3 text-sm">
-      {user && <span className="text-stone-300">{user.display_name ?? user.email}</span>}
+    <div className="flex min-w-0 items-center gap-3 text-sm">
+      {user && <span className="truncate text-stone-300">{user.display_name ?? user.email}</span>}
       <button
         type="button"
-        className="rounded border border-stone-600 px-2 py-1 text-stone-200 hover:bg-stone-800"
+        className="shrink-0 rounded border border-stone-600 px-2 py-1 text-stone-200 hover:bg-stone-800"
         onClick={() => {
           void logout().then(() => navigate('/login', { replace: true }));
         }}

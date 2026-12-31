@@ -10,7 +10,7 @@ export function HealthBadge() {
       : ['API online', 'bg-emerald-500'];
 
   return (
-    <span className="inline-flex items-center gap-2 text-xs text-stone-300" role="status">
+    <span className="inline-flex shrink-0 items-center gap-2 text-xs text-stone-300" role="status">
       <span className={`h-2 w-2 rounded-full ${color}`} aria-hidden="true" />
       {label}
     </span>

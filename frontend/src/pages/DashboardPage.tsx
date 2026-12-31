@@ -5,6 +5,7 @@ import { useMatches } from '@/api/matches';
 import { useWantedParts } from '@/api/wanted';
 import { useYardsWithMatches } from '@/api/yards';
 import { FormError } from '@/components/form';
+import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
 import { countOf, formatMiles } from '@/features/matches/format';
 import { MatchCard } from '@/features/matches/MatchCard';
@@ -21,7 +22,7 @@ export function DashboardPage() {
 
   return (
     <section>
-      <h1 className="mb-6 text-2xl font-semibold">Dashboard</h1>
+      <PageHeading className="mb-6">Dashboard</PageHeading>
       {problem ? (
         <FormError error={problem} />
       ) : loading || !parts.data || !latest.data || !yards ? (
