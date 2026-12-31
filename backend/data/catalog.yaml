@@ -619,6 +619,12 @@ makes:
           - { years: [1957, 1971] }
           - { years: [1972, 1980] }
           - { years: [1984, 1989] }
+      # The flat-fender Power Wagon: US sales 1946-68 (en.wikipedia.org, checked 2026-12-31). W100 and
+      # W200 trucks wore the same badge from 1957, so a 1957-on "Power Wagon" listing may be one of those.
+      - name: Power Wagon
+        aliases: [WDX, WM300, W300M]
+        generations:
+          - { years: [1946, 1968] }
       - name: W100
         aliases: [W-100]
         generations:
