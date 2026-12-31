@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 862 parts for 1966–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 932 parts for 1965–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -128,6 +128,15 @@ the printed column for 195 of the 200 rows; the other five were checked by eye a
   Satellite was V8 only and never a station wagon until 1968, and that the Belvedere also came as a convertible.
   43 six-cylinder and wagon claims for the Satellite were removed and the missing Belvedere convertibles
   added. Check each year's model chart before entering its book.
+
+**The eighth batch** (2026-12-31) is the 1965 car book, in the same layout. The program confirmed the
+printed column for 172 of the 177 rows; the other five were checked by eye again.
+
+- Read with its own model chart: no Charger yet, the Satellite was V8 only, and the wagons were Fury,
+  Polara, Newport and New Yorker. The Dodge Custom 880 isn't in the catalog, so it isn't listed.
+- Front disc brakes on the big cars are listed for police Fury and Polara only.
+- Left out: gearbox numbers marked "cancelled", Plymouth-only and Dodge police springs, and springs
+  2585237 and 2585582 for 383 and 413 cars, because the page doesn't say which car line.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
