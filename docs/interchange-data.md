@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 932 parts for 1965–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1032 parts for 1964–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -137,6 +137,16 @@ printed column for 172 of the 177 rows; the other five were checked by eye again
 - Front disc brakes on the big cars are listed for police Fury and Polara only.
 - Left out: gearbox numbers marked "cancelled", Plymouth-only and Dodge police springs, and springs
   2585237 and 2585582 for 383 and 413 cars, because the page doesn't say which car line.
+
+**The ninth batch** (2026-12-31) is the 1964 car book. It has three columns, not four: Valiant and
+Dart, Plymouth and Dodge, Chrysler and Imperial. The program confirmed the printed column for 164 of the
+172 rows; the other eight were checked by eye again.
+
+- In 1964 the Fury and Polara were mid-size cars, so they share parts with the Belvedere, not with the
+  Chrysler. The Savoy, Dodge 330, 440 and 880 aren't in the catalog, so they aren't listed.
+- Which body styles each car came in was read from the book's own model and trim charts.
+- Imperial numbers from 1964 that the 1965 and 1966 books repeat were added for those years too.
+- "300-K only" and "Polara 500" are check notes, because the catalog has one 300 and one Polara.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
