@@ -2,8 +2,8 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 136 parts for 1972–74 Chrysler Corp. cars,
-read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
+The shared library (`backend/data/interchange.yaml`) has 250 parts for 1972–74 Chrysler Corp. cars
+and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
 ## Usable
@@ -16,7 +16,7 @@ this page is what was looked at, and how to fill the library properly.
 
 ### Factory parts books online
 
-Found 2026-12-31 from the sites' listings. **Only the first two rows have been opened.** No page read
+Found 2026-12-31 from the sites' listings. **Only the MyMopar car, interchange and 1978–81 truck books have been opened.** No page read
 stated that the maker gave permission, so take facts from them and don't copy or host pages.
 
 | Makes | Years | Where |
@@ -25,7 +25,7 @@ stated that the maker gave permission, so take facts from them and don't copy or
 | "Mopar parts interchange manual" | 1950–1965 | MyMopar. **Don't use:** see below |
 | Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
 | Rambler | 1960–1965 | MyMopar |
-| Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/) |
+| Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/). Its page says only paying members ($35 a year) can open the book |
 | Buick | 1940–1972 | same |
 | Pontiac | 1961–1962 | same |
 | Ford cars | 1965–1972 | [ford-torino.de](https://www.ford-torino.de/en/master-parts-catalog/) |
@@ -60,6 +60,17 @@ A part that shows only 1973 had no match on those pages, or one that wasn't clea
   chart or the rear spring page shows it came with that engine, so some models are missing.
 - Left out as unclear: 1974 strut 3402863 (overwritten by hand), 1974 carrier 3723072 (listed for
   cars whose housing isn't), and some 1972 carriers marked "P2, D2".
+
+**The second batch** (2026-12-31) is the 1978–81 Dodge light truck book: 114 new parts, and trucks
+added to two car axle shafts. The scan is clean and already has a text layer.
+
+- Its pages use codes. D1 and W1 are the half-tons, D2 and W2 the three-quarter-tons, B the vans and
+  A the Ramcharger and Trail Duster (AD two-wheel drive, AW four). Pages INF-5 to INF-8 say which
+  models existed each year. A row without a year covers 1978–81.
+- Each number was read by eye, then looked for in two machine readings. Four that neither found were
+  enlarged and read again.
+- Left out: rows for one model only, one-ton pickups and motor homes, 4013913 (probably a misprint), and
+  4116514 and the NP435 gearboxes, whose years aren't clear.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

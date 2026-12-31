@@ -571,8 +571,8 @@ makes:
           - { years: [1971, 1972], platform: MOPAR-A }
       # The 4x4 (W) and 2WD (D) trucks are separate models here because their axles differ.
       # Checked 2026-12-31. 1957-71: vintagepowerwagons.com. D100 to 1980 and 1984-89, Ramcharger,
-      # Trail Duster: Wikipedia. W100 to 1978: dot.report. W100 1986-89: Haynes. The last years of
-      # the first W100 run are the least certain; no part fitment depends on them.
+      # Trail Duster: Wikipedia. W100 to 1978: the 1978-81 Dodge truck parts book, whose chart has
+      # only the W150 for 1979-80. W100 1986-89: Haynes.
       - name: D100
         aliases: [D-100]
         generations:
@@ -590,11 +590,59 @@ makes:
         generations:
           - { years: [1974, 1993] }
       - name: D150
-        aliases: [D-150, RAM 150, W150]
+        aliases: [D-150, RAM 150]
         scoped_aliases:
           - { name: RAM, years: [1981, 1993] }
         generations:
           - { years: [1972, 1993] }
+      # From the 1978-81 Dodge truck parts book and Wikipedia (Ram pickup, Dodge Ram Van);
+      # D200 and W200 before 1972 from vintagepowerwagons.com.
+      - name: W150
+        aliases: [W-150]
+        generations:
+          - { years: [1977, 1993] }
+      - name: D200
+        aliases: [D-200]
+        generations:
+          - { years: [1957, 1971] }
+          - { years: [1972, 1980] }
+      - name: W200
+        aliases: [W-200]
+        generations:
+          - { years: [1957, 1971] }
+          - { years: [1972, 1980] }
+      - name: D250
+        aliases: [D-250, RAM 250]
+        generations:
+          - { years: [1981, 1993] }
+      - name: W250
+        aliases: [W-250]
+        generations:
+          - { years: [1981, 1993] }
+      - name: B100
+        aliases: [B-100]
+        generations:
+          - { years: [1971, 1980] }
+      - name: B200
+        aliases: [B-200]
+        generations:
+          - { years: [1971, 1980] }
+      - name: B300
+        aliases: [B-300]
+        generations:
+          - { years: [1971, 1980] }
+      - name: B150
+        aliases: [B-150]
+        generations:
+          - { years: [1981, 1993] }
+      - name: B250
+        aliases: [B-250]
+        generations:
+          - { years: [1981, 1993] }
+      - name: B350
+        aliases: [B-350]
+        generations:
+          - { years: [1981, 1993] }
       - name: Ram 1500
         scoped_aliases:
           - { name: RAM, years: [1994, 2010] }

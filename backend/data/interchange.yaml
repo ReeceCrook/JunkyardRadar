@@ -28,10 +28,11 @@
 #         source: "Dodge truck parts catalog, 19XX-XX, group 3, page X"
 #         check: 5-lug or 8-lug, and which side of the axle
 parts:
-  # 1972-74 Chrysler Corp. cars, read by eye from the scanned pages on 2026-12-31. Each book covers
-  # one year, so only years whose book was checked are claimed. Car lines map to models on page
+  # 1972-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
+  # on 2026-12-31. Only years whose book was checked are claimed. Car lines map to models on page
   # INF-7 of each book. Where a line's models didn't all come with the engine or body an entry
   # needs, only those that did are listed. Paired numbers are right / left.
+  # In the truck book, page INF-5 to INF-8 give the models behind codes such as D1 and AW1.
   - slug: mopar-2404442
     name: "Rear axle shaft, A-body, 7 1/4 in. axle, 9 in. brakes"
     part_number: "2404442"
@@ -190,7 +191,7 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon with an 8 3/4 in. ring gear."
   - slug: mopar-3507172
-    name: "Rear axle shaft, C-body and B-body wagon, 8 1/4 in. axle"
+    name: "Rear axle shaft, C-body, B-body wagon and 1978-81 half-ton trucks"
     part_number: "3507172"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
@@ -232,8 +233,32 @@ parts:
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 3, text page 3-9"
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon with an 8 1/4 in. ring gear."
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear."
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear."
   - slug: mopar-3507686
-    name: "Rear axle shaft, B- and C-body, 9 1/4 in. axle"
+    name: "Rear axle shaft, 9 1/4 in. axle, cars and 1978 half-ton trucks"
     part_number: "3507686"
     fitments:
       - vehicles: { Plymouth: [Satellite], Dodge: [Coronet] }
@@ -256,6 +281,18 @@ parts:
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 3, text page 3-9"
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon with a 9 1/4 in. ring gear."
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
   - slug: mopar-3402739
     name: "Steering knuckle, A-body drum brakes"
     part_number: "3402739"
@@ -2409,3 +2446,2173 @@ parts:
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "15 x 5 1/2 in. painted. Check the size stamped on the wheel."
+  - slug: mopar-4030235
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 2.71"
+    part_number: "4030235"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Two-wheel drive."
+  - slug: mopar-4030231
+    name: "Rear axle, van 8 3/8 in., 2.71"
+    part_number: "4030231"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4115817
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 2.94"
+    part_number: "4115817"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.94 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.94 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.94 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Two-wheel drive."
+  - slug: mopar-4030232
+    name: "Rear axle, van 8 3/8 in., 3.21"
+    part_number: "4030232"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030236
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 3.21"
+    part_number: "4030236"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030233
+    name: "Rear axle, van 8 3/8 in., 3.55"
+    part_number: "4030233"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030237
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 3.55"
+    part_number: "4030237"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4088090
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 2.71 Sure-Grip"
+    part_number: "4088090"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Two-wheel drive."
+  - slug: mopar-4088091
+    name: "Rear axle, van 8 3/8 in., 2.71 Sure-Grip"
+    part_number: "4088091"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4115818
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 2.94 Sure-Grip"
+    part_number: "4115818"
+    fitments:
+      - vehicles: { Dodge: [D100, D150] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.94 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.94 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Two-wheel drive."
+  - slug: mopar-4115420
+    name: "Rear axle, van 8 3/8 in., 2.94 Sure-Grip"
+    part_number: "4115420"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 2.94 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4086105
+    name: "Rear axle, van 8 3/8 in., 3.21 Sure-Grip"
+    part_number: "4086105"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4086106
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 3.21 Sure-Grip"
+    part_number: "4086106"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030234
+    name: "Rear axle, van 8 3/8 in., 3.55 Sure-Grip"
+    part_number: "4030234"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030238
+    name: "Rear axle, half-ton pickup and Ramcharger 8 3/8 in., 3.55 Sure-Grip"
+    part_number: "4030238"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-3822948
+    name: "Rear axle, van 9 1/4 in., 2.71"
+    part_number: "3822948"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030909
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 2.71"
+    part_number: "4030909"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Two-wheel drive."
+  - slug: mopar-4164914
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 2.71"
+    part_number: "4164914"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Four-wheel drive."
+  - slug: mopar-4164916
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 2.94"
+    part_number: "4164916"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.94 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.94 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.94 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Four-wheel drive."
+  - slug: mopar-3822920
+    name: "Rear axle, van 9 1/4 in., 3.21"
+    part_number: "3822920"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030910
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.21"
+    part_number: "4030910"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4115813
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.21"
+    part_number: "4115813"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4115815
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.54"
+    part_number: "4115815"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.54 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.54 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.54 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Four-wheel drive."
+  - slug: mopar-3822931
+    name: "Rear axle, van 9 1/4 in., 3.55"
+    part_number: "3822931"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030912
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.55"
+    part_number: "4030912"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030914
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.90"
+    part_number: "4030914"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.90 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D100] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.90 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.90 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.90 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4089089
+    name: "Rear axle, van 9 1/4 in., 2.71 Sure-Grip"
+    part_number: "4089089"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.71 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4164917
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 2.94 Sure-Grip"
+    part_number: "4164917"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.94 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.94 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 2.94 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts. Two-wheel drive."
+  - slug: mopar-4115814
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.20 Sure-Grip"
+    part_number: "4115814"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.20 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.20 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.20 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-3822921
+    name: "Rear axle, van 9 1/4 in., 3.21 Sure-Grip"
+    part_number: "3822921"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-3822914
+    name: "Rear axle, van 9 1/4 in., 3.21 Sure-Grip"
+    part_number: "3822914"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4030911
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.21 Sure-Grip"
+    part_number: "4030911"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.21 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-3822932
+    name: "Rear axle, van 9 1/4 in., 3.55 Sure-Grip"
+    part_number: "3822932"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-4115816
+    name: "Rear axle, half-ton pickup and Ramcharger 9 1/4 in., 3.55 Sure-Grip"
+    part_number: "4115816"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W150] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.55 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-3496577
+    name: "Rear axle shaft, van 8 3/8 in. axle"
+    part_number: "3496577"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/8 in. ring gear."
+  - slug: mopar-3732078
+    name: "Rear axle shaft, van 9 1/4 in. axle"
+    part_number: "3732078"
+    fitments:
+      - vehicles: { Dodge: [B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
+  - slug: mopar-3723824
+    name: "Rear axle shaft, half-ton pickup and Ramcharger 9 1/4 in. axle"
+    part_number: "3723824"
+    fitments:
+      - vehicles: { Dodge: [D100] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
+      - vehicles: { Dodge: [D150] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear. Two-wheel drive."
+      - vehicles: { Dodge: [W150] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear. Four-wheel drive."
+  - slug: mopar-4037726
+    name: "Rear axle shaft, half-ton 4x4 9 1/4 in. axle"
+    part_number: "4037726"
+    fitments:
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 5 1/2 in. bolt circle."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 3, illustration page 3-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 5 1/2 in. bolt circle. Four-wheel drive."
+  - slug: mopar-4036851
+    name: "Front axle assembly, half-ton 4x4 Spicer 44, 3.54"
+    part_number: "4036851"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. 3.54 ratio. Comes with hubs and rotors."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. 3.54 ratio. Comes with hubs and rotors."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. 3.54 ratio. Comes with hubs and rotors. Four-wheel drive."
+  - slug: mopar-4031942
+    name: "Front steering knuckle, half-ton 4x4, right, 1978-79"
+    part_number: "4031942"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side. Four-wheel drive."
+  - slug: mopar-4031943
+    name: "Front steering knuckle, half-ton 4x4, left, 1978-79"
+    part_number: "4031943"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side, with the steering arm."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side, with the steering arm."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side, with the steering arm. Four-wheel drive."
+  - slug: mopar-4131252
+    name: "Front axle housing, half-ton 4x4, 1978-79"
+    part_number: "4131252"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-3822805
+    name: "Front axle inner shaft, half-ton 4x4, right, 1978-79"
+    part_number: "3822805"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side, 16 7/8 in. long."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side, 16 7/8 in. long."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side, 16 7/8 in. long. Four-wheel drive."
+  - slug: mopar-3822806
+    name: "Front axle inner shaft, half-ton 4x4, left, 1978-79"
+    part_number: "3822806"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side, 37 1/8 in. long."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side, 37 1/8 in. long."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side, 37 1/8 in. long. Four-wheel drive."
+  - slug: mopar-3822807
+    name: "Front axle outer shaft, half-ton 4x4, 1978-79"
+    part_number: "3822807"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-4213215
+    name: "Front axle housing, half-ton 4x4, 1980-81"
+    part_number: "4213215"
+    fitments:
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-4210520
+    name: "Front steering knuckle, 4x4 Spicer 44, right, 1980-81"
+    part_number: "4210520"
+    fitments:
+      - vehicles: { Dodge: [W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side."
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side."
+      - vehicles: { Dodge: [W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side. Four-wheel drive."
+  - slug: mopar-4219003
+    name: "Front steering knuckle, half-ton 4x4, left, 1980-81"
+    part_number: "4219003"
+    fitments:
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-23"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side. Four-wheel drive."
+  - slug: mopar-4210956
+    name: "Front axle inner shaft, half-ton 4x4, right, 1980-81"
+    part_number: "4210956"
+    fitments:
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Right side. Four-wheel drive."
+  - slug: mopar-4210957
+    name: "Front axle inner shaft, half-ton 4x4, left, 1980-81"
+    part_number: "4210957"
+    fitments:
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Left side. Four-wheel drive."
+  - slug: mopar-4210958
+    name: "Front axle outer shaft, 4x4 Spicer 44, 1980-81"
+    part_number: "4210958"
+    fitments:
+      - vehicles: { Dodge: [W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-4210963
+    name: "Front wheel spindle, 4x4 Spicer 44, 1980-81"
+    part_number: "4210963"
+    fitments:
+      - vehicles: { Dodge: [W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-24"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-4164860
+    name: "Locking hub, Dana manual, 4x4"
+    part_number: "4164860"
+    fitments:
+      - vehicles: { Dodge: [W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Dana manual hub. Other trucks have a Borg Warner automatic hub."
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Dana manual hub. Other trucks have a Borg Warner automatic hub."
+      - vehicles: { Dodge: [W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Dana manual hub. Other trucks have a Borg Warner automatic hub."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 2, illustration page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Dana manual hub. Other trucks have a Borg Warner automatic hub. Four-wheel drive."
+  - slug: mopar-4037968-9
+    name: "Disc brake caliper housing, Dodge trucks and vans 1978-80"
+    part_number: "4037968 / 4037969"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200, B100, B200, B300] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ."
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ. With the 3,500 lb. front axle."
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ. With the 3,500 lb. front axle."
+  - slug: mopar-4213136-7
+    name: "Disc brake caliper housing, Dodge trucks and vans 1981"
+    part_number: "4213136 / 4213137"
+    fitments:
+      - vehicles: { Dodge: [D150, D250, B150, B250, B350] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ."
+      - vehicles: { Dodge: [W150, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3 and 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ. With the 3,500 lb. front axle."
+  - slug: mopar-4086356
+    name: "Front hub and disc, half-ton 2WD trucks and vans"
+    part_number: "4086356"
+    fitments:
+      - vehicles: { Dodge: [D100, B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book also lists hub 3880686 for 1980-81 trucks and vans, so compare."
+      - vehicles: { Dodge: [D150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book also lists hub 3880686 for 1980-81 trucks and vans, so compare."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book also lists hub 3880686 for 1980-81 trucks and vans, so compare."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book also lists hub 3880686 for 1980-81 trucks and vans, so compare. Two-wheel drive."
+  - slug: mopar-3637562-3
+    name: "Disc brake splash shield, half-ton 2WD trucks and vans"
+    part_number: "3637562 / 3637563"
+    fitments:
+      - vehicles: { Dodge: [D100, B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+      - vehicles: { Dodge: [D150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ. Two-wheel drive."
+  - slug: mopar-4089274
+    name: "Front hub and disc, half-ton 4x4, 1978-79"
+    part_number: "4089274"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W150] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-4117575
+    name: "Front hub and disc, half-ton 4x4 with locking hubs"
+    part_number: "4117575"
+    fitments:
+      - vehicles: { Dodge: [W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. With locking hubs."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. With locking hubs. Four-wheel drive."
+  - slug: mopar-3736760
+    name: "Disc brake splash shield, 4x4 Spicer 44"
+    part_number: "3736760"
+    fitments:
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Spicer 44 front axle, 3,500 lb. Four-wheel drive."
+  - slug: mopar-3699241
+    name: "Brake master cylinder, half-ton, cast iron"
+    part_number: "3699241"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes, and not a 440 engine."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes, and not a 440 engine."
+      - vehicles: { Dodge: [D100, D150, W150] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Cast iron master cylinder, not the aluminum one."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Cast iron master cylinder, not the aluminum one."
+  - slug: mopar-4089212
+    name: "Brake master cylinder, 440 and three-quarter-ton, 1978"
+    part_number: "4089212"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine with power disc brakes."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine with power disc brakes."
+      - vehicles: { Dodge: [D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the 3,500 lb. front axle."
+  - slug: mopar-3766183
+    name: "Brake master cylinder, aluminum, 1979-80"
+    part_number: "3766183"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W150, D200] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Aluminum master cylinder, power brakes."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Aluminum master cylinder, power brakes."
+      - vehicles: { Dodge: [W200] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Aluminum master cylinder, with the 3,500 lb. front axle."
+  - slug: mopar-4213241
+    name: "Brake master cylinder, 1981 power brakes"
+    part_number: "4213241"
+    fitments:
+      - vehicles: { Dodge: [D150, W150, D250, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
+  - slug: mopar-4094149
+    name: "Power brake booster, half-ton"
+    part_number: "4094149"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a 440 engine."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a 440 engine."
+      - vehicles: { Dodge: [D100, D150, W150] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the cast iron master cylinder."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the cast iron master cylinder."
+  - slug: mopar-4115079
+    name: "Power brake booster, 440 and three-quarter-ton, 1978"
+    part_number: "4115079"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W100, W150] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine."
+      - vehicles: { Dodge: [D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the 3,500 lb. front axle."
+  - slug: mopar-4088828
+    name: "Power brake booster, half-ton, 1979-80"
+    part_number: "4088828"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, W150] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the aluminum master cylinder."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the aluminum master cylinder."
+  - slug: mopar-4238008
+    name: "Power brake booster, half-ton, 1981"
+    part_number: "4238008"
+    fitments:
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-41"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes."
+  - slug: mopar-4031920
+    name: "Power steering gear, 2WD trucks, 1978"
+    part_number: "4031920"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering. Two-wheel drive."
+  - slug: mopar-4112638
+    name: "Power steering gear, 2WD trucks, early 1979"
+    part_number: "4112638"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering, on trucks built up to about June 12, 1979."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering, on trucks built up to about June 12, 1979. Two-wheel drive."
+  - slug: mopar-4117999
+    name: "Power steering gear, 2WD trucks, late 1979"
+    part_number: "4117999"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering, on trucks built after about June 12, 1979."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering, on trucks built after about June 12, 1979. Two-wheel drive."
+  - slug: mopar-4117497
+    name: "Power steering gear, trucks 1980-81"
+    part_number: "4117497"
+    fitments:
+      - vehicles: { Dodge: [D100, D200, W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Dodge: [D250, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+  - slug: mopar-4088080
+    name: "Power steering gear, 4x4 trucks, 1978"
+    part_number: "4088080"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering. Four-wheel drive."
+  - slug: mopar-4112637
+    name: "Power steering gear, 4x4 trucks, 1979"
+    part_number: "4112637"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering. Four-wheel drive."
+  - slug: mopar-3496910
+    name: "Manual steering gear, 2WD trucks"
+    part_number: "3496910"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering. Two-wheel drive."
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering, on trucks built up to about June 12, 1979."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering, on trucks built up to about June 12, 1979. Two-wheel drive."
+  - slug: mopar-4088079
+    name: "Manual steering gear, 4x4 trucks"
+    part_number: "4088079"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering. Four-wheel drive."
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering, on trucks built up to about June 12, 1979."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering, on trucks built up to about June 12, 1979. Four-wheel drive."
+  - slug: mopar-4032101
+    name: "Manual steering gear, vans"
+    part_number: "4032101"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+      - vehicles: { Dodge: [B150, B250, B350] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 19, illustration page 19-51"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+  - slug: mopar-4058301
+    name: "Automatic transmission A-727, 225, 2WD trucks and vans, 1978"
+    part_number: "4058301"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. 109 or 127 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. 115 or 131 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058371
+    name: "Automatic transmission A-727, 225, 2WD trucks and vans, 1980"
+    part_number: "4058371"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. 109 or 127 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. 115 or 131 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058384
+    name: "Automatic transmission A-727, 225, 2WD trucks and vans, 1981"
+    part_number: "4058384"
+    fitments:
+      - vehicles: { Dodge: [B150, B250, B350] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. 109 or 127 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [D150, D250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. 115 or 131 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058302
+    name: "Automatic transmission A-727, 318 and 360, vans, 1978"
+    part_number: "4058302"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 109 or 127 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4039536
+    name: "Automatic transmission A-727, 318 and 360, 2WD trucks, 1978"
+    part_number: "4039536"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 115 or 131 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058332
+    name: "Automatic transmission A-727, 318 and 360, 2WD trucks, 1979"
+    part_number: "4058332"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 115 or 131 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058372
+    name: "Automatic transmission A-727, 318 and 360, 2WD trucks and vans, 1980"
+    part_number: "4058372"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 109 or 127 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 115 or 131 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058395
+    name: "Automatic transmission A-727, 318 and 360, 2WD trucks and vans, 1981"
+    part_number: "4058395"
+    fitments:
+      - vehicles: { Dodge: [B150, B250, B350] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 109 or 127 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [D150, D250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 115 or 131 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058316
+    name: "Automatic transmission A-727, 318 lock-up, 2WD half-ton, 1979"
+    part_number: "4058316"
+    fitments:
+      - vehicles: { Dodge: [D100, D150] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine. 115 or 131 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058374
+    name: "Automatic transmission A-727, 318 and 360 lock-up, 2WD trucks, 1980"
+    part_number: "4058374"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 115 or 131 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058394
+    name: "Automatic transmission A-727, 318 and 360 lock-up, 2WD trucks, 1981"
+    part_number: "4058394"
+    fitments:
+      - vehicles: { Dodge: [D150, D250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 115 or 131 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4058373
+    name: "Automatic transmission A-727, 318 and 360 lock-up, vans, 1980"
+    part_number: "4058373"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 109 or 127 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4039531
+    name: "Automatic transmission A-727, 318 and 360, long 2WD pickups, 1978"
+    part_number: "4039531"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 133 or 149 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058318
+    name: "Automatic transmission A-727, 318 and 360, long 2WD pickups, 1979"
+    part_number: "4058318"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 133 or 149 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058375
+    name: "Automatic transmission A-727, 318 and 360, long 2WD pickups, 1980"
+    part_number: "4058375"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 133 or 149 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058389
+    name: "Automatic transmission A-727, 318 and 360, long 2WD pickups, 1981"
+    part_number: "4058389"
+    fitments:
+      - vehicles: { Dodge: [D150, D250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 133 or 149 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058388
+    name: "Automatic transmission A-727, 318 and 360 lock-up, long 2WD pickups, 1981"
+    part_number: "4058388"
+    fitments:
+      - vehicles: { Dodge: [D150, D250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. 133 or 149 in. wheelbase. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4039540
+    name: "Automatic transmission A-727, 400 and 440, vans, 1978"
+    part_number: "4039540"
+    fitments:
+      - vehicles: { Dodge: [B100, B200, B300] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 or 440 engine. 109 or 127 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4039539
+    name: "Automatic transmission A-727, 400 and 440, 2WD trucks, 1978"
+    part_number: "4039539"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, D200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 or 440 engine. 115 or 131 in. wheelbase. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 or 440 engine. The transmission number is stamped on the left side of the oil pan rail. Two-wheel drive."
+  - slug: mopar-4039541
+    name: "Automatic transmission A-727, 225, 4x4 trucks, 1978"
+    part_number: "4039541"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4058333
+    name: "Automatic transmission A-727, 225, 4x4 pickups, 1979"
+    part_number: "4058333"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058355
+    name: "Automatic transmission A-727, 225, 4x4 pickups, 1980"
+    part_number: "4058355"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4058385
+    name: "Automatic transmission A-727, 225, 4x4 pickups, 1981"
+    part_number: "4058385"
+    fitments:
+      - vehicles: { Dodge: [W150, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 engine. The transmission number is stamped on the left side of the oil pan rail."
+  - slug: mopar-4039542
+    name: "Automatic transmission A-727, 318 and 360, 4x4 trucks, 1978"
+    part_number: "4039542"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4058334
+    name: "Automatic transmission A-727, 318 and 360, 4x4 trucks, 1979"
+    part_number: "4058334"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4058358
+    name: "Automatic transmission A-727, 318 and 360, 4x4 trucks, 1980"
+    part_number: "4058358"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4058397
+    name: "Automatic transmission A-727, 318 and 360, 4x4 trucks, 1981"
+    part_number: "4058397"
+    fitments:
+      - vehicles: { Dodge: [W150, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4058356
+    name: "Automatic transmission A-727, 318 and 360 lock-up, 4x4 trucks, 1980"
+    part_number: "4058356"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4058396
+    name: "Automatic transmission A-727, 318 and 360 lock-up, 4x4 trucks, 1981"
+    part_number: "4058396"
+    fitments:
+      - vehicles: { Dodge: [W150, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine. Lock-up type. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-4039543
+    name: "Automatic transmission A-727, 400 and 440, 4x4 trucks, 1978"
+    part_number: "4039543"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 or 440 engine. The transmission number is stamped on the left side of the oil pan rail."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21A, illustration page 21A-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 or 440 engine. The transmission number is stamped on the left side of the oil pan rail. Four-wheel drive."
+  - slug: mopar-3821413
+    name: "Transfer case NP203, early 1978"
+    part_number: "3821413"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-35"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP203 transfer case, on trucks built up to about December 17, 1977."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-35"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP203 transfer case, on trucks built up to about December 17, 1977. Four-wheel drive."
+  - slug: mopar-4116318
+    name: "Transfer case NP203, 1978-79"
+    part_number: "4116318"
+    fitments:
+      - vehicles: { Dodge: [W100, W150, W200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-35"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP203 transfer case, on trucks built after about December 17, 1977."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-35"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP203 transfer case, on trucks built after about December 17, 1977. Four-wheel drive."
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-35"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP203 transfer case."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1979, 1979]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-35"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP203 transfer case. Four-wheel drive."
+  - slug: mopar-4210612
+    name: "Transfer case NP208, 1980"
+    part_number: "4210612"
+    fitments:
+      - vehicles: { Dodge: [W150, W200] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-55"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP208 transfer case."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1980, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-55"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP208 transfer case. Four-wheel drive."
+  - slug: mopar-4219094
+    name: "Transfer case NP208, 1981"
+    part_number: "4219094"
+    fitments:
+      - vehicles: { Dodge: [W150, W250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-55"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP208 transfer case."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-55"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "NP208 transfer case. Four-wheel drive."
+  - slug: mopar-4031879
+    name: "Four-speed overdrive transmission A-833, 1978, cast iron case"
+    part_number: "4031879"
+    fitments:
+      - vehicles: { Dodge: [D100, D150, B100, B200] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 21M, illustration page 21M-15"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 or 318 engine with the overdrive four-speed. Cast iron case, on trucks and vans built up to about May 23, 1978."
+  - slug: mopar-3699601
+    name: "Rear brake backing plate, 10 x 2 1/2 in., 1974 cars and 1978-81 trucks"
+    part_number: "3699601"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [D100, B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
+  - slug: mopar-3699603
+    name: "Rear brake backing plate, 11 x 2 1/2 in., 1974 cars and 1978-81 trucks"
+    part_number: "3699603"
+    fitments:
+      - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [W100] }
+        years: [1978, 1978]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [D100, B100, B200] }
+        years: [1978, 1980]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [D150, W150] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [B150, B250] }
+        years: [1981, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
+      - vehicles: { Dodge: [Ramcharger], Plymouth: [Trail Duster] }
+        years: [1978, 1981]
+        source_kind: factory_book
+        source: "1978-81 Dodge Light Duty Truck Parts Catalog (June 1982), group 5, illustration page 5-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
