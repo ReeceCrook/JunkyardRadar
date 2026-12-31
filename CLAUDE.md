@@ -279,7 +279,7 @@ Its password is public, so `seed_demo_user` refuses to run when `ENV=prod`.
 - [x] M5 matching + alerts + email
 - [x] M6 dashboard, map, match feed UI
 - [x] M7 seed, polish, README screenshots
-- [ ] M8 part interchange: built, but the shared library covers only 1955–74 Mopar cars,
+- [ ] M8 part interchange: built, but the shared library covers only 1955–74 Mopar cars, 1947–56 Power Wagons,
       1978–81 Dodge light trucks and 1960–65 Ramblers so far
 
 ## Decisions (agreed 2026-11-29)

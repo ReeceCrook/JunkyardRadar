@@ -2,8 +2,8 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1885 parts for 1955–74 Chrysler Corp. cars,
-1978–81 Dodge light trucks and 1960–65 Ramblers, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
+The shared library (`backend/data/interchange.yaml`) has 2025 parts for 1955–74 Chrysler Corp. cars,
+1947–56 Power Wagons, 1978–81 Dodge light trucks and 1960–65 Ramblers, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
 ## Usable
@@ -16,7 +16,7 @@ this page is what was looked at, and how to fill the library properly.
 
 ### Factory parts books online
 
-Found 2026-12-31 from the sites' listings. **Only the MyMopar car, interchange, 1978–81 truck and Rambler books have been opened.** No page read
+Found 2026-12-31 from the sites' listings. **Only the MyMopar books below have been opened.** No page read
 stated that the maker gave permission, so take facts from them and don't copy or host pages.
 
 | Makes | Years | Where |
@@ -213,6 +213,18 @@ compared; it couldn't read the other 35, which were checked by eye again at a la
 - Canadian, export and right-hand-drive rows are left out, and so are the 196 six crankshafts, which split
   by transmission and engine code.
 - RAMBLER is an alias of AMC in the catalog, because yards may use either.
+
+**The seventeenth batch** (2026-12-31) is the Dodge Power Wagon parts list of April 1956: 140 parts. A program
+found 97 of the numbers both on the cited page and in the book's own numerical index, and 41 in one of the
+two. The other two were checked by eye.
+
+- The book lists only the Power Wagon, so these entries match one model over several years. Nothing is
+  claimed about military WC trucks or other Dodge trucks, even where they look alike.
+- Rows name a series, not a year: WDX is 1947–48, B-1 1948–49, B-2 1950, B-3 1951–53, B-4 1953, C-1 1954 and
+  C-3 1955–56 (page INF-2). The book gives no 1946, so none is claimed.
+- Where a part changed at a serial or engine number, the entry says so.
+
+Every free book found on MyMopar has now been read.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

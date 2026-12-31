@@ -35541,3 +35541,1567 @@ parts:
         source: "American Motors 1960-65 Rambler Parts Catalog (F-14063, revised to 1965), group 5, page Gr 5-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "232 six, or V8 (two kinds were used on the V8, so compare)."
+  # 1947-56 Dodge Power Wagon, read by eye from its own parts list on 2026-12-31.
+  - slug: mopar-924580
+    name: "Power Wagon steering knuckle"
+    part_number: "924580"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-924587
+    name: "Power Wagon steering knuckle arm"
+    part_number: "924587"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-927002
+    name: "Power Wagon tie rod"
+    part_number: "927002"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1089125
+    name: "Power Wagon drag link tube"
+    part_number: "1089125"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-929921
+    name: "Power Wagon front axle housing"
+    part_number: "929921"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-5"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1501984
+    name: "Power Wagon axle differential, 4.89 ratio"
+    part_number: "1501984"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "4.89 ratio, with the carrier. The same part is used at the front and the rear."
+  - slug: mopar-1501988
+    name: "Power Wagon axle differential, 5.83 ratio"
+    part_number: "1501988"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "5.83 ratio, with the carrier. The same part is used at the front and the rear."
+  - slug: mopar-1265599
+    name: "Power Wagon ring and pinion, 4.89 ratio"
+    part_number: "1265599"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "44 and 9 teeth. The same part is used at the front and the rear."
+  - slug: mopar-928159
+    name: "Power Wagon ring and pinion, 5.83 ratio"
+    part_number: "928159"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "35 and 6 teeth. The same part is used at the front and the rear."
+  - slug: mopar-1189230
+    name: "Power Wagon front axle inner shaft, right"
+    part_number: "1189230"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1189231
+    name: "Power Wagon front axle inner shaft, left"
+    part_number: "1189231"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1189232
+    name: "Power Wagon front axle outer shaft"
+    part_number: "1189232"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1192383
+    name: "Power Wagon front axle shaft joint"
+    part_number: "1192383"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-924604
+    name: "Power Wagon front axle drive flange"
+    part_number: "924604"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-924598
+    name: "Power Wagon steering knuckle flange, right"
+    part_number: "924598"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-924599
+    name: "Power Wagon steering knuckle flange, left"
+    part_number: "924599"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 2-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1189236
+    name: "Power Wagon rear axle housing"
+    part_number: "1189236"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-925960
+    name: "Power Wagon rear axle shaft, right"
+    part_number: "925960"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 3-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-925961
+    name: "Power Wagon rear axle shaft, left"
+    part_number: "925961"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 3-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1188757
+    name: "Power Wagon brake backing plate"
+    part_number: "1188757"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "All four wheels use the same one."
+  - slug: mopar-921689
+    name: "Power Wagon brake pedal"
+    part_number: "921689"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-920817
+    name: "Power Wagon brake master cylinder"
+    part_number: "920817"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1271510
+    name: "Power Wagon wheel cylinder, right"
+    part_number: "1271510"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. The same part is used at the front and the rear."
+  - slug: mopar-1271511
+    name: "Power Wagon wheel cylinder, left"
+    part_number: "1271511"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. The same part is used at the front and the rear."
+  - slug: mopar-1266032
+    name: "Power Wagon brake booster cylinder"
+    part_number: "1266032"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 5-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Only trucks with the brake booster."
+  - slug: mopar-921197
+    name: "Power Wagon clutch housing, 1947-56"
+    part_number: "921197"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1954]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 6-2"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 6-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number up to 83949001."
+  - slug: mopar-1666520
+    name: "Power Wagon clutch housing, late 1955-56"
+    part_number: "1666520"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 6-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83949001."
+  - slug: mopar-581666
+    name: "Power Wagon clutch cover and pressure plate, 1947-50"
+    part_number: "581666"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 6-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number up to T137-17562."
+  - slug: mopar-1265946
+    name: "Power Wagon clutch cover and pressure plate, 1950-56"
+    part_number: "1265946"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 6-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number after T137-17562."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 6-2"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-916678
+    name: "Power Wagon fan, 1947-50"
+    part_number: "916678"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-3"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number up to 83918574."
+  - slug: mopar-1405845
+    name: "Power Wagon fan, 1950-56"
+    part_number: "1405845"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83918574."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1189692
+    name: "Power Wagon fan shroud"
+    part_number: "1189692"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1189699
+    name: "Power Wagon radiator"
+    part_number: "1189699"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1095409
+    name: "Power Wagon radiator upper shell"
+    part_number: "1095409"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-4"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1095441
+    name: "Power Wagon radiator side shell and support, right"
+    part_number: "1095441"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1095442
+    name: "Power Wagon radiator side shell and support, left"
+    part_number: "1095442"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-865491
+    name: "Power Wagon water pump body, 1947-50"
+    part_number: "865491"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-5"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number up to T137-21560."
+  - slug: mopar-1189748
+    name: "Power Wagon radiator overflow tank"
+    part_number: "1189748"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 7-6"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-930367
+    name: "Power Wagon distributor, 1947-50"
+    part_number: "930367"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number up to T137-18518."
+  - slug: mopar-1274066
+    name: "Power Wagon distributor, 1950-54"
+    part_number: "1274066"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number after T137-18518."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1954]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-12"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1507456
+    name: "Power Wagon distributor, 1955-56"
+    part_number: "1507456"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-12"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-853770
+    name: "Power Wagon generator, 6-volt 35-amp, 1947-50"
+    part_number: "853770"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 35-amp. Engine number up to T137-16311."
+  - slug: mopar-1257392
+    name: "Power Wagon generator, 6-volt 45-amp, 1950-56"
+    part_number: "1257392"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 45-amp."
+  - slug: mopar-1194650
+    name: "Power Wagon generator, 6-volt 32-amp, 1947-50"
+    part_number: "1194650"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 32-amp."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 32-amp. Serial number up to 83921061."
+  - slug: mopar-1264054
+    name: "Power Wagon generator, 6-volt 35-amp, 1950-53"
+    part_number: "1264054"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 35-amp. Serial number after 83921061."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 35-amp."
+  - slug: mopar-1136931
+    name: "Power Wagon generator, 6-volt 55-amp"
+    part_number: "1136931"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 55-amp."
+  - slug: mopar-1136934
+    name: "Power Wagon generator, 6-volt 50-amp"
+    part_number: "1136934"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, 50-amp."
+  - slug: mopar-1642002
+    name: "Power Wagon generator, 12-volt 30-amp, 1955-56"
+    part_number: "1642002"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12-volt, 30-amp."
+  - slug: mopar-1663097
+    name: "Power Wagon generator, 12-volt 40-amp, 1955-56"
+    part_number: "1663097"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12-volt, 40-amp."
+  - slug: mopar-1089619
+    name: "Power Wagon horn, 6-volt"
+    part_number: "1089619"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-17"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt, single horn."
+  - slug: mopar-1089622
+    name: "Power Wagon horn, 12-volt"
+    part_number: "1089622"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-17"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12-volt, single horn."
+  - slug: mopar-1091638
+    name: "Power Wagon headlamp, 6-volt"
+    part_number: "1091638"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-17"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt."
+  - slug: mopar-1567157
+    name: "Power Wagon headlamp, 12-volt"
+    part_number: "1567157"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-17"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12-volt."
+  - slug: mopar-1232508
+    name: "Power Wagon ignition switch"
+    part_number: "1232508"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-18"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-595361
+    name: "Power Wagon speedometer, 1947-50"
+    part_number: "595361"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-20"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Miles, not kilometers."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-20"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Miles, not kilometers. Serial number up to 83919725."
+  - slug: mopar-1271232
+    name: "Power Wagon speedometer, 1951-53"
+    part_number: "1271232"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1951]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-20"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Miles, not kilometers. Serial number after 83922966."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1952, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-20"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Miles, not kilometers."
+  - slug: mopar-599981
+    name: "Power Wagon parking lamp, 6-volt, right"
+    part_number: "599981"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. 6-volt."
+  - slug: mopar-599980
+    name: "Power Wagon parking lamp, 6-volt, left"
+    part_number: "599980"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. 6-volt."
+  - slug: mopar-1567150
+    name: "Power Wagon parking lamp, 12-volt, right"
+    part_number: "1567150"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. 12-volt."
+  - slug: mopar-1567151
+    name: "Power Wagon parking lamp, 12-volt, left"
+    part_number: "1567151"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. 12-volt."
+  - slug: mopar-1070939
+    name: "Power Wagon starter, 1947-50"
+    part_number: "1070939"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt. Engine number up to T137-21240."
+  - slug: mopar-1268125
+    name: "Power Wagon starter, 1950-53"
+    part_number: "1268125"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt. Engine number after T137-21240."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "6-volt."
+  - slug: mopar-1569176
+    name: "Power Wagon starter, 12-volt"
+    part_number: "1569176"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 8-21"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12-volt."
+  - slug: mopar-1326828
+    name: "Power Wagon engine block"
+    part_number: "1326828"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With pistons and rings."
+  - slug: mopar-1326311
+    name: "Power Wagon cylinder head, 1947-53"
+    part_number: "1326311"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1952]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-5"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1953, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number up to T137-33131."
+  - slug: mopar-1554673
+    name: "Power Wagon cylinder head, 1953-56"
+    part_number: "1554673"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1953, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number after T137-33131."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1954, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not the low-compression export head."
+  - slug: mopar-1557707
+    name: "Power Wagon crankshaft"
+    part_number: "1557707"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-6"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1533610
+    name: "Power Wagon timing chain cover"
+    part_number: "1533610"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-8"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1619830
+    name: "Power Wagon connecting rod"
+    part_number: "1619830"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-8"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1119717
+    name: "Power Wagon flywheel, 1947-56"
+    part_number: "1119717"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1954, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "No diamond stamped before the engine number."
+  - slug: mopar-1537916
+    name: "Power Wagon flywheel, 1954-56"
+    part_number: "1537916"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1954, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "A diamond is stamped before the engine number."
+  - slug: mopar-622497
+    name: "Power Wagon exhaust manifold, 1947-49"
+    part_number: "622497"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number up to T137-13892."
+  - slug: mopar-1314398
+    name: "Power Wagon exhaust manifold, 1949-56"
+    part_number: "1314398"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1949, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number after T137-13892."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1066051
+    name: "Power Wagon intake manifold"
+    part_number: "1066051"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-924124
+    name: "Power Wagon front engine support"
+    part_number: "924124"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 9-10"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1314609
+    name: "Power Wagon oil pump"
+    part_number: "1314609"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 10-6"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-954095
+    name: "Power Wagon oil pan"
+    part_number: "954095"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 10-6"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1095394
+    name: "Power Wagon front fender, right"
+    part_number: "1095394"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1095395
+    name: "Power Wagon front fender, left"
+    part_number: "1095395"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1095529
+    name: "Power Wagon rear fender, 1947-50, right"
+    part_number: "1095529"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1095530
+    name: "Power Wagon rear fender, 1947-50, left"
+    part_number: "1095530"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1279042
+    name: "Power Wagon rear fender, 1951-56, right"
+    part_number: "1279042"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1279043
+    name: "Power Wagon rear fender, 1951-56, left"
+    part_number: "1279043"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1095594
+    name: "Power Wagon running board, right"
+    part_number: "1095594"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1095595
+    name: "Power Wagon running board, left"
+    part_number: "1095595"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 12-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-1271235
+    name: "Power Wagon frame"
+    part_number: "1271235"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 13-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1138899
+    name: "Power Wagon carburetor, 1948-50"
+    part_number: "1138899"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number from T137-8345 to T137-16489."
+  - slug: mopar-1315677
+    name: "Power Wagon carburetor, 1950-53"
+    part_number: "1315677"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number from T137-16489 to T137-30543, with the built-in governor."
+  - slug: mopar-1484347
+    name: "Power Wagon carburetor, 1951-53"
+    part_number: "1484347"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number from T137-30543 to T137-33844, with the sandwich-type governor."
+  - slug: mopar-1317258
+    name: "Power Wagon carburetor, 1953-56"
+    part_number: "1317258"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1953, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number after T137-33844. With the sandwich-type governor."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1954, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "With the sandwich-type governor."
+  - slug: mopar-1318995
+    name: "Power Wagon fuel pump, 1947-50"
+    part_number: "1318995"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-11"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number up to T137-19620."
+  - slug: mopar-1407909
+    name: "Power Wagon fuel pump, 1950-56"
+    part_number: "1407909"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Engine number after T137-19620."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-11"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1189807
+    name: "Power Wagon fuel tank, 1947-51"
+    part_number: "1189807"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1951]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number up to 83922966."
+  - slug: mopar-1273825
+    name: "Power Wagon fuel tank, 1951-53"
+    part_number: "1273825"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1951]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83922966."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1952, 1952]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1953, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number up to 83937527."
+  - slug: mopar-1504045
+    name: "Power Wagon fuel tank, 1953-56"
+    part_number: "1504045"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1953, 1953]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83937527."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1954, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 14-12"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1095425
+    name: "Power Wagon hood half, right"
+    part_number: "1095425"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 15-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-1095426
+    name: "Power Wagon hood half, left"
+    part_number: "1095426"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 15-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-926799
+    name: "Power Wagon front driveshaft tube"
+    part_number: "926799"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 16-2"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1189746
+    name: "Power Wagon rear driveshaft tube"
+    part_number: "1189746"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 16-2"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-928720
+    name: "Power Wagon intermediate driveshaft, 1947-50"
+    part_number: "928720"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 16-2"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 16-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Transmission drain plug is mid-case and goes in at about 30 degrees."
+  - slug: mopar-1265428
+    name: "Power Wagon intermediate driveshaft, 1948-56"
+    part_number: "1265428"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 16-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Transmission drain plug is at the rear and goes in level with the bottom of the case."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 16-2"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-921869
+    name: "Power Wagon four-speed transmission, 1947-50"
+    part_number: "921869"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Listed without the shift cover."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Transmission drain plug is mid-case and goes in at about 30 degrees. Listed without the shift cover."
+  - slug: mopar-1265422
+    name: "Power Wagon four-speed transmission, 1948-56"
+    part_number: "1265422"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Transmission drain plug is at the rear and goes in level with the bottom of the case. Listed without the shift cover."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1954]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Listed without the shift cover."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number up to 83949164. Listed without the shift cover."
+  - slug: mopar-1666547
+    name: "Power Wagon four-speed transmission, late 1955-56"
+    part_number: "1666547"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1955, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83949164. Listed without the shift cover."
+  - slug: mopar-1188941
+    name: "Power Wagon transfer case"
+    part_number: "1188941"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 21-13"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1090570
+    name: "Power Wagon front spring, 1947-50"
+    part_number: "1090570"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "1,110 lb spring."
+  - slug: mopar-1272998
+    name: "Power Wagon front spring, 1951-56"
+    part_number: "1272998"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "1,150 lb spring."
+  - slug: mopar-1273201
+    name: "Power Wagon heavy front spring"
+    part_number: "1273201"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "1,600 lb spring."
+  - slug: mopar-1189875
+    name: "Power Wagon rear spring, 11-leaf, 1947-48"
+    part_number: "1189875"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1948]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 leaves, 2,500 lb. Early trucks only (code WDX)."
+  - slug: mopar-1189425
+    name: "Power Wagon rear spring, 14-leaf, 1947-50"
+    part_number: "1189425"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 leaves, 2,500 lb. A 3,000 lb spring also has 14."
+  - slug: mopar-1273003
+    name: "Power Wagon rear spring, 12-leaf, 1951-56"
+    part_number: "1273003"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "12 leaves, 2,500 lb."
+  - slug: mopar-1271367
+    name: "Power Wagon heavy rear spring, 14-leaf"
+    part_number: "1271367"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 leaves, 3,000 lb."
+  - slug: mopar-1189342
+    name: "Power Wagon steering gear"
+    part_number: "1189342"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83900294."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1949]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-2"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a flat-face cowl truck."
+  - slug: mopar-1270072
+    name: "Power Wagon steering gear, flat-face cowl, 1950-56"
+    part_number: "1270072"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1950, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Flat-face cowl truck. Serial number after 83919064."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Flat-face cowl truck."
+  - slug: mopar-1189351
+    name: "Power Wagon steering gear arm"
+    part_number: "1189351"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83900294."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-920084
+    name: "Power Wagon steering wheel"
+    part_number: "920084"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Serial number after 83900294."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 19-3"
+        source_url: https://mymopar.com/parts-manuals/
+  - slug: mopar-1189378
+    name: "Power Wagon wheel, 16 x 5.50"
+    part_number: "1189378"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "16 x 5.50 rim."
+  - slug: mopar-1261521
+    name: "Power Wagon wheel, 16 x 6.50"
+    part_number: "1261521"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "16 x 6.50 rim."
+  - slug: mopar-924614
+    name: "Power Wagon hub and brake drum, right"
+    part_number: "924614"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. The same part is used at the front and the rear."
+  - slug: mopar-924615
+    name: "Power Wagon hub and brake drum, left"
+    part_number: "924615"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. The same part is used at the front and the rear."
+  - slug: mopar-924400
+    name: "Power Wagon brake drum"
+    part_number: "924400"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The same part is used at the front and the rear."
+  - slug: mopar-923781
+    name: "Power Wagon wheel hub"
+    part_number: "923781"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The same part is used at the front and the rear."
+  - slug: mopar-1280187
+    name: "Power Wagon door shell, right"
+    part_number: "1280187"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Cab truck."
+  - slug: mopar-1280188
+    name: "Power Wagon door shell, left"
+    part_number: "1280188"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Cab truck."
+  - slug: mopar-1096761
+    name: "Power Wagon door without vent window, 1947-50, right"
+    part_number: "1096761"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Cab truck. Without vent windows."
+  - slug: mopar-1096762
+    name: "Power Wagon door without vent window, 1947-50, left"
+    part_number: "1096762"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Cab truck. Without vent windows."
+  - slug: mopar-1096771
+    name: "Power Wagon door with vent window, 1947-50, right"
+    part_number: "1096771"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Cab truck. With vent windows."
+  - slug: mopar-1096772
+    name: "Power Wagon door with vent window, 1947-50, left"
+    part_number: "1096772"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1950]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Cab truck. With vent windows."
+  - slug: mopar-1279413
+    name: "Power Wagon door without vent window, 1951-56, right"
+    part_number: "1279413"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Cab truck. Without vent windows."
+  - slug: mopar-1279414
+    name: "Power Wagon door without vent window, 1951-56, left"
+    part_number: "1279414"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Cab truck. Without vent windows."
+  - slug: mopar-1279561
+    name: "Power Wagon door with vent window, 1951-56, right"
+    part_number: "1279561"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Cab truck. With vent windows."
+  - slug: mopar-1279562
+    name: "Power Wagon door with vent window, 1951-56, left"
+    part_number: "1279562"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1951, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-9"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Cab truck. With vent windows."
+  - slug: mopar-785742
+    name: "Power Wagon upper door hinge, right"
+    part_number: "785742"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-785743
+    name: "Power Wagon upper door hinge, left"
+    part_number: "785743"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-785747
+    name: "Power Wagon lower door hinge, right"
+    part_number: "785747"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-785748
+    name: "Power Wagon lower door hinge, left"
+    part_number: "785748"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-909250
+    name: "Power Wagon window regulator, right"
+    part_number: "909250"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side. Serial number after 83901890."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right side."
+  - slug: mopar-909251
+    name: "Power Wagon window regulator, left"
+    part_number: "909251"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1947]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side. Serial number after 83901890."
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1948, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Left side."
+  - slug: mopar-797137
+    name: "Power Wagon windshield frame, black"
+    part_number: "797137"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Cab truck. Black frame."
+  - slug: mopar-592778
+    name: "Power Wagon windshield frame, chrome"
+    part_number: "592778"
+    fitments:
+      - vehicles: { Dodge: [Power Wagon] }
+        years: [1947, 1956]
+        source_kind: factory_book
+        source: "Dodge Power Wagon Parts List (April 1956), page 23-13"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Cab truck. Chrome frame."
