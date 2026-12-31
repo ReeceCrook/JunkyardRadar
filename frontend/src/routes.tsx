@@ -2,10 +2,12 @@ import type { RouteObject } from 'react-router';
 
 import { RedirectIfAuthenticated, RequireAuth } from './auth/guards';
 import { Layout } from './components/Layout';
+import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
+import { MapPage } from './pages/MapPage';
+import { MatchesPage } from './pages/MatchesPage';
 import { NotFound } from './pages/NotFound';
 import { OnboardingPage } from './pages/OnboardingPage';
-import { Placeholder } from './pages/Placeholder';
 import { RegisterPage } from './pages/RegisterPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { WantedListPage } from './pages/WantedListPage';
@@ -28,13 +30,13 @@ export const routes: RouteObject[] = [
         path: '/',
         element: <Layout />,
         children: [
-          { index: true, element: <Placeholder title="Dashboard" milestone="M6" /> },
+          { index: true, element: <DashboardPage /> },
           { path: 'onboarding', element: <OnboardingPage /> },
           { path: 'wanted', element: <WantedListPage /> },
           { path: 'wanted/new', element: <WantedPartPage /> },
           { path: 'wanted/:id', element: <WantedPartPage /> },
-          { path: 'map', element: <Placeholder title="Map" milestone="M6" /> },
-          { path: 'matches', element: <Placeholder title="Matches" milestone="M5" /> },
+          { path: 'map', element: <MapPage /> },
+          { path: 'matches', element: <MatchesPage /> },
           { path: 'settings', element: <SettingsPage /> },
           { path: '*', element: <NotFound /> },
         ],

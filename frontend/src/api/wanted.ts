@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from './client';
 import { toApiError } from './errors';
+import { matchesKey } from './matches';
 import type { components } from './schema';
 
 export type WantedPart = components['schemas']['WantedPartOut'];
@@ -51,6 +52,7 @@ export function useCreateWantedPart() {
     onSuccess: (part) => {
       queryClient.setQueryData(wantedKeys.one(part.id), part);
       void queryClient.invalidateQueries({ queryKey: wantedKeys.all, exact: true });
+      void queryClient.invalidateQueries({ queryKey: matchesKey });
     },
   });
 }
@@ -71,6 +73,7 @@ export function useUpdateWantedPart(id: number) {
       queryClient.setQueryData<WantedPart[]>(wantedKeys.all, (list) =>
         list?.map((p) => (p.id === part.id ? part : p)),
       );
+      void queryClient.invalidateQueries({ queryKey: matchesKey });
     },
   });
 }
@@ -90,6 +93,7 @@ export function useDeleteWantedPart() {
       queryClient.setQueryData<WantedPart[]>(wantedKeys.all, (list) =>
         list?.filter((p) => p.id !== id),
       );
+      void queryClient.invalidateQueries({ queryKey: matchesKey });
     },
   });
 }
