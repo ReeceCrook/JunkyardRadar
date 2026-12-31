@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1032 parts for 1964–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1104 parts for 1963–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -147,6 +147,14 @@ Dart, Plymouth and Dodge, Chrysler and Imperial. The program confirmed the print
 - Which body styles each car came in was read from the book's own model and trim charts.
 - Imperial numbers from 1964 that the 1965 and 1966 books repeat were added for those years too.
 - "300-K only" and "Polara 500" are check notes, because the catalog has one 300 and one Polara.
+
+**The tenth batch** (2026-12-31) is the 1963 car book, in the same three columns as 1964. The program
+confirmed the printed column for 156 of the 162 rows; the other six were checked by eye again.
+
+- "Suburban" in this book means a station wagon. The Valiant and Dart were six-cylinder only.
+- Several rear springs differ from side to side, and the sides are swapped between the Valiant and the
+  Dart, so each entry says which side it is.
+- Rows that leave out the Polara 500 carry "Not a Polara 500" on the Polara entry.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
