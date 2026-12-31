@@ -7,18 +7,62 @@ Save a wanted list ("12-bolt rear end from a 1968–1972 GM A-body"), set your h
 location and radius, and Junkyard Radar watches yard inventory and notifies you, in the
 app and by email, when a match arrives.
 
-> Status: early development (milestone 6 of 7). Inventory is simulated by a fake yard
-> adapter; no real yard sites are scraped.
+![Dashboard with matching cars and the nearest yards](docs/screenshots/dashboard.png)
+
+> Inventory is simulated: the yards are fictional and no real yard sites are scraped.
 
 ## Quick start
 
+You need Docker.
+
 ```bash
-docker compose up --build
+docker compose up --build   # leave this running
+make seed                   # in a second terminal: demo yards, cars and an account
 ```
 
-- App: http://localhost:5173
-- API docs: http://localhost:8000/api/v1/docs
-- Dev mail inbox: http://localhost:8025
+Open http://localhost:5173 and sign in as `demo@example.com` with the password `demo-garage`.
+The demo account is for local use only, since its password is public. Seeding refuses to
+create it when `ENV=prod`.
+
+| | |
+|---|---|
+| App | http://localhost:5173 |
+| Alert emails (caught locally, never delivered) | http://localhost:8025 |
+| API docs | http://localhost:8000/api/v1/docs |
+
+The demo account's first alert email arrives within a minute or two.
+
+## What it does
+
+**Wanted list.** Tie a part to the cars it could come from: a platform or a make and model,
+with a year range and, optionally, a body style or engine.
+
+![Wanted list with platform and model criteria](docs/screenshots/wanted-list.png)
+
+**Matches.** Every car in range that could supply a part, with its yard, row and stock number.
+Filter by part or yard.
+
+![Match feed](docs/screenshots/matches.png)
+
+**Map.** Yards within your radius, each showing how many matching cars it has.
+
+**Alerts.** Cars waiting at the same moment go out in one email, each described in full. You
+are never alerted twice about the same car.
+
+## Before running it for real
+
+- **Email:** set the `SMTP_*` values and `EMAIL_FROM` (see [.env.example](.env.example)).
+- **Map tiles:** the default OpenStreetMap server isn't meant for busy commercial sites. Set
+  `VITE_TILE_URL` and `VITE_TILE_ATTRIBUTION` to use another provider.
+- **Inventory:** only the simulated source exists. Each real yard needs its own adapter, and its
+  terms of service must allow it.
+
+## Tests
+
+```bash
+docker compose up -d db     # the backend tests use a real PostGIS database
+make check                  # lint, types and tests (needs uv and Node)
+```
 
 ## Stack
 
