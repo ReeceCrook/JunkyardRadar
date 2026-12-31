@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 627 parts for 1969–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 722 parts for 1968–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -99,6 +99,16 @@ third batch had skipped. It works the same way, with these differences:
   The spring rows added late (1969 heavy-duty convertible and 1970–72) were checked by eye only.
 - The Barracuda was still an A-body in 1969, and has its own column.
 - The axle pages warn that some early 1969 cars have 1968 axles. The affected parts say so.
+
+**The fifth batch** (2026-12-31) is the 1968 car book. This one prints the number under the name of
+each group of cars instead of marking columns, so its layout is easier to read.
+
+- Every number was read by eye, then a program found each one on its page and checked which column
+  it's printed in. All but 12 of the 216 rows were confirmed; those 12 (mostly a symbol printed against
+  the number, or a second copy missed) were checked by eye again.
+- Shaft 2585551 is also printed for B-bodies, next to a different B-body shaft with the same axle.
+  Only the C-body claim was kept.
+- Numbers first met in the 1968 and 1969 books were then searched for in the 1969 to 1972 books.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

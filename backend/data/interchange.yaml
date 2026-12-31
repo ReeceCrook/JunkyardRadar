@@ -28,7 +28,7 @@
 #         source: "Dodge truck parts catalog, 19XX-XX, group 3, page X"
 #         check: 5-lug or 8-lug, and which side of the axle
 parts:
-  # 1969-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
+  # 1968-74 Chrysler Corp. cars and 1978-81 Dodge light trucks, read by eye from the scanned pages
   # on 2026-12-31. Only years whose book was checked are claimed. Car lines map to models on page
   # INF-7 of each book. Where a line's models didn't all come with the engine or body an entry
   # needs, only those that did are listed. Paired numbers are right / left.
@@ -55,6 +55,12 @@ parts:
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 3, text page 3-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear and 9 in. brakes."
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -448,7 +454,7 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. The arm differs with drum brakes. Right and left differ."
   - slug: mopar-1857856-7
-    name: "Upper control arm, E-body and 1969-72 B-body"
+    name: "Upper control arm, E-body and 1968-72 B-body"
     part_number: "1857856 / 1857857"
     fitments:
       - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
@@ -467,6 +473,12 @@ parts:
         years: [1974, 1974]
         source_kind: factory_book
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
@@ -533,6 +545,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
@@ -620,7 +638,7 @@ parts:
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 2, text page 2-3"
         source_url: https://mymopar.com/parts-manuals/
   - slug: mopar-2462585
-    name: "Lower control arm strut, E-body and 1969-72 B-body"
+    name: "Lower control arm strut, E-body and 1968-72 B-body"
     part_number: "2462585"
     fitments:
       - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
@@ -637,6 +655,11 @@ parts:
         years: [1974, 1974]
         source_kind: factory_book
         source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 2, text page 2-3"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
         source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
@@ -675,6 +698,11 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 2, text page 2-3"
+        source_url: https://mymopar.com/parts-manuals/
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
         source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1969, 1969]
@@ -1561,6 +1589,12 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "9 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 5, text page 5-4"
@@ -1592,6 +1626,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/2 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
@@ -1629,6 +1669,12 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 5, text page 5-4"
@@ -1654,6 +1700,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-5"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
@@ -2162,6 +2214,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "Not a heavy-duty station wagon. The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
   - slug: mopar-3402049
     name: "Rear sway bar, E-body"
     part_number: "3402049"
@@ -2246,6 +2304,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 19, text page 19-2 (manual steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (standard steering)"
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) steering."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300"] }
@@ -4991,6 +5055,12 @@ parts:
     part_number: "2071432 / 2071433"
     fitments:
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 in. front drum brakes. Right and left differ."
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 2, text page 2-1"
@@ -5059,9 +5129,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front drum brakes."
   - slug: mopar-2269798-9
-    name: "Steering knuckle, A-body disc brakes, 1969-72"
+    name: "Steering knuckle, A-body disc brakes, 1968-72"
     part_number: "2269798 / 2269799"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -5131,9 +5207,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes, on cars built up to July 10, 1972. Right and left differ."
   - slug: mopar-2071456-7
-    name: "Upper control arm, A-body, 1969-72"
+    name: "Upper control arm, A-body, 1968-72"
     part_number: "2071456 / 2071457"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -5162,6 +5244,12 @@ parts:
     name: "Lower control arm with shaft, A-body"
     part_number: "2535364 / 2535365"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -5231,9 +5319,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Car with a front sway bar. Right and left differ."
   - slug: mopar-2535434-5
-    name: "Lower control arm with shaft, C-body, 1969-73"
+    name: "Lower control arm with shaft, C-body, 1968-73"
     part_number: "2535434 / 2535435"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -5359,9 +5453,14 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
   - slug: mopar-2071417
-    name: "Lower control arm strut, A-body, 1969-72"
+    name: "Lower control arm strut, A-body, 1968-72"
     part_number: "2071417"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -5509,9 +5608,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 1/4 in. ring gear. 2.45, 2.71, 2.94 or 3.21 ratio without Sure-Grip."
   - slug: mopar-2852838
-    name: "Rear axle housing, 1969-70 B-body 8 3/4 in."
+    name: "Rear axle housing, 1968-70 B-body 8 3/4 in."
     part_number: "2852838"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Some late 1968 cars have a 1969 axle that takes different parts."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -6249,6 +6354,18 @@ parts:
     name: "Differential and carrier, 8 3/4 in., 3.55 Sure-Grip, 10-spline"
     part_number: "2931860"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.55 ratio, with Sure-Grip. V8 car. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.55 ratio, with Sure-Grip. V8 car. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
       - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Road Runner, GTX], Dodge: [Dart, Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -6446,6 +6563,12 @@ parts:
     part_number: "2800182"
     fitments:
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with an 8 3/4 in. ring gear. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 3, text page 3-13"
@@ -6536,9 +6659,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 1/4 in. ring gear. Early type with a 1.40 in. bearing journal."
   - slug: mopar-2881010-1
-    name: "Rear axle shaft, 1969 and early 1970 B-body, 9 3/4 in. axle, 23-tooth"
+    name: "Rear axle shaft, 1968 to early 1970 B-body, 9 3/4 in. axle, 23-tooth"
     part_number: "2881010 / 2881011"
     fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 3/4 in. ring gear (Dana). 426 or high-performance 440 with a four-speed. Right and left differ."
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -6700,9 +6829,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. Right and left differ. The book lists the housing only."
   - slug: mopar-2660296-7
-    name: "Front hub and brake disc, 1969-70 A-body"
+    name: "Front hub and brake disc, 1968-70 A-body"
     part_number: "2660296 / 2660297"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -6838,6 +6973,12 @@ parts:
     part_number: "2880501"
     fitments:
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 in. front drum brakes."
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 5, text page 5-4"
@@ -6970,6 +7111,12 @@ parts:
     part_number: "2880570 / 2880571"
     fitments:
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 1 3/4 in. rear brakes. Right and left differ. V8 cars also have 2880582-3, so compare."
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 5, text page 5-4"
@@ -6994,9 +7141,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. axle and 10 x 1 3/4 in. rear brakes. Right and left differ."
   - slug: mopar-2880582-3
-    name: "Rear brake backing plate, A-body and 1969-70 B-body 10 x 1 3/4 in."
+    name: "Rear brake backing plate, A-body and 1968-72 B-body 10 x 1 3/4 in."
     part_number: "2880582 / 2880583"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 10 x 1 3/4 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 10 x 1 3/4 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7034,9 +7193,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. axle and 10 x 1 3/4 in. rear brakes. Right and left differ."
   - slug: mopar-2880648-9
-    name: "Rear brake backing plate, 1969-70 C-body and Imperial 11 x 3 in."
+    name: "Rear brake backing plate, 1968-70 C-body and Imperial 11 x 3 in."
     part_number: "2880648 / 2880649"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 3 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7050,9 +7215,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 3 in. rear brakes. Right and left differ."
   - slug: mopar-2808600
-    name: "Brake master cylinder, 1969-70 A-body disc"
+    name: "Brake master cylinder, 1968-70 A-body disc"
     part_number: "2808600"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7271,9 +7442,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes and a 426 engine."
   - slug: mopar-3004608
-    name: "Power brake booster, 1969-70 B-body"
+    name: "Power brake booster, 1968-70 B-body"
     part_number: "3004608"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power drum brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7555,9 +7732,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-door sedan or hardtop with a six-cylinder engine."
   - slug: mopar-3004766
-    name: "Rear leaf spring, B-body, 1969-72 (3004766)"
+    name: "Rear leaf spring, B-body, 1968-72 (3004766)"
     part_number: "3004766"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door sedan or hardtop with a 273, 318 or 383."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7595,9 +7778,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-door hardtop with a 400, or a Charger with a 340."
   - slug: mopar-3004651
-    name: "Rear leaf spring, B-body, 1969-72 (3004651)"
+    name: "Rear leaf spring, B-body, 1968-72 (3004651)"
     part_number: "3004651"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door sedan or hardtop with a six-cylinder engine."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7623,9 +7812,27 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-door with a 225 or 318."
   - slug: mopar-3004655
-    name: "Rear leaf spring, B-body, Charger, Road Runner and Super Bee, 1969-72"
+    name: "Rear leaf spring, B-body, Charger, Road Runner and Super Bee, 1968-72"
     part_number: "3004655"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Police or taxi car with a six-cylinder engine."
+      - vehicles: { Dodge: [Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225, 318 or 383 engine."
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with the heavy-duty suspension. Not a convertible."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7687,9 +7894,33 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car with the heavy-duty suspension. Not a station wagon."
   - slug: mopar-3004767
-    name: "Rear leaf spring, B-body V8 police, 426 and 440 or extreme duty, 1969-72"
+    name: "Rear leaf spring, B-body V8 police, 426 and 440 or extreme duty, 1968-72"
     part_number: "3004767"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Police car with a 318 or 383. Both sides."
+      - vehicles: { Plymouth: [GTX], Dodge: [Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine. Left side."
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273, 318 or 383 engine with the extreme-duty suspension. Not a station wagon."
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "426 or 440 engine. Left side."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7754,6 +7985,18 @@ parts:
     name: "Rear leaf spring, right, B-body 426 and 440 or extreme duty"
     part_number: "3004768"
     fitments:
+      - vehicles: { Plymouth: [GTX], Dodge: [Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine. Right side."
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "426 or 440 engine. Right side."
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1970, 1970]
         source_kind: factory_book
@@ -7773,9 +8016,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "426 or 440 engine. Right side."
   - slug: mopar-3004653
-    name: "Rear leaf spring, B-body, 1969-71 (3004653)"
+    name: "Rear leaf spring, B-body, 1968-71 (3004653)"
     part_number: "3004653"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-door with a six-cylinder engine."
       - vehicles: { Dodge: [Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7795,9 +8044,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-door with a 318."
   - slug: mopar-3004652
-    name: "Rear leaf spring, B-body, 1969-72 (3004652)"
+    name: "Rear leaf spring, B-body, 1968-72 (3004652)"
     part_number: "3004652"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder convertible, or a four-door with a 273, 318 or 383."
       - vehicles: { Plymouth: [Satellite] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7823,9 +8078,27 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-door with a 400."
   - slug: mopar-2585640
-    name: "Rear leaf spring, Road Runner, Super Bee and V8 taxi, 1969-72"
+    name: "Rear leaf spring, Road Runner, Super Bee and V8 taxi, 1968-72"
     part_number: "2585640"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Taxi with a 318."
+      - vehicles: { Plymouth: [Satellite] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder convertible with the heavy-duty suspension."
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273, 318 or 383 engine with the heavy-duty suspension. Not a convertible."
       - vehicles: { Plymouth: [Road Runner], Dodge: [Super Bee] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7925,9 +8198,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
   - slug: mopar-2537727
-    name: "Manual steering gear, A-body six-cylinder, 1969-72"
+    name: "Manual steering gear, A-body six-cylinder, 1968-72"
     part_number: "2537727"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (standard steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with manual (not power) steering."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -7953,9 +8232,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car with manual (not power) steering."
   - slug: mopar-2537726
-    name: "Manual steering gear, A-body V8, B- and E-body, 1969-72"
+    name: "Manual steering gear, A-body V8, B- and E-body, 1968-72"
     part_number: "2537726"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (standard steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with manual (not power) steering."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (standard steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -8791,9 +9082,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Standard 440 four-barrel engine, up to about January 7, 1972. The transmission number is on the oil pan rail."
   - slug: mopar-2660308
-    name: "Steel wheel, 14 x 4 1/2 in. painted, 1969-71 A-body"
+    name: "Steel wheel, 14 x 4 1/2 in. painted, 1968-71 A-body"
     part_number: "2660308"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 4 1/2 in. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -8829,9 +9126,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 in. painted. Check the size stamped on the wheel."
   - slug: mopar-2660312
-    name: "Steel wheel, 14 x 5 1/2 in. painted, 1969-71 A-body"
+    name: "Steel wheel, 14 x 5 1/2 in. painted, 1968-71 A-body"
     part_number: "2660312"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9205,9 +9508,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/4 in. front drum brakes."
   - slug: mopar-3004732-3
-    name: "Front hub and brake drum, 1969-70 B- and E-body 10 x 2 1/2 in."
+    name: "Front hub and brake drum, 1968-70 B- and E-body 10 x 2 1/2 in."
     part_number: "3004732 / 3004733"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. front drum brakes. Motor Wheel, stamped 35386. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9395,9 +9704,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Heavy-duty brakes or front discs, with 10 x 1 3/4 in. rear brakes."
   - slug: mopar-3004744
-    name: "Rear brake drum, 1969-70 B-body 10 x 1 3/4 in."
+    name: "Rear brake drum, 1968-70 B-body 10 x 1 3/4 in."
     part_number: "3004744"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 10 in. brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9411,9 +9726,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 1 3/4 in. rear brakes."
   - slug: mopar-3004745
-    name: "Rear brake drum, 1969-70 B- and E-body 10 x 2 1/2 in."
+    name: "Rear brake drum, 1968-70 B- and E-body 10 x 2 1/2 in."
     part_number: "3004745"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9427,9 +9748,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/2 in. rear brakes."
   - slug: mopar-3004932
-    name: "Rear brake drum, 1969-70 Fury, Polara and Monaco 11 x 2 in."
+    name: "Rear brake drum, 1968-70 Fury, Polara and Monaco 11 x 2 in."
     part_number: "3004932"
     fitments:
+      - vehicles: { Plymouth: [Fury] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 11 x 2 in. rear brakes. Stamped K-H."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9459,9 +9786,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. rear brakes."
   - slug: mopar-2405758
-    name: "Rear brake drum, 1969-70 C-body 11 x 3 in."
+    name: "Rear brake drum, 1968-70 C-body 11 x 3 in."
     part_number: "2405758"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 11 x 3 in. rear brakes."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9475,9 +9808,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 3 in. rear brakes."
   - slug: mopar-2071650-1
-    name: "Steering knuckle, 1969 A-body 10 in. drum brakes"
+    name: "Steering knuckle, 1968-69 A-body 10 in. drum brakes"
     part_number: "2071650 / 2071651"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 in. front drum brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9485,9 +9824,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "10 in. front drum brakes. Right and left differ."
   - slug: mopar-1858084
-    name: "Steering knuckle, 1969 B-body drum brakes"
+    name: "Steering knuckle, 1968-69 B-body drum brakes"
     part_number: "1858084"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front drum brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9495,9 +9840,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front drum brakes."
   - slug: mopar-2535072-3
-    name: "Steering knuckle, 1969 B-body disc brakes"
+    name: "Steering knuckle, 1968-69 B-body disc brakes"
     part_number: "2535072 / 2535073"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9505,9 +9856,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. Right and left differ."
   - slug: mopar-2535366-7
-    name: "Lower control arm with shaft, 1969 B-body without sway bar"
+    name: "Lower control arm with shaft, 1968-69 B-body without sway bar"
     part_number: "2535366 / 2535367"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Car without a front sway bar. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9515,9 +9872,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Car without a front sway bar. Right and left differ."
   - slug: mopar-2535368-9
-    name: "Lower control arm with shaft, 1969 B-body with sway bar"
+    name: "Lower control arm with shaft, 1968-69 B-body with sway bar"
     part_number: "2535368 / 2535369"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Car with a front sway bar. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9525,9 +9888,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Car with a front sway bar. Right and left differ."
   - slug: mopar-3004868-9
-    name: "Lower ball joint and arm, 1969 A-body drum brakes"
+    name: "Lower ball joint and arm, 1968-69 A-body drum brakes"
     part_number: "3004868 / 3004869"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front drum brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9535,9 +9904,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front drum brakes. Right and left differ."
   - slug: mopar-2808486-7
-    name: "Lower ball joint and arm, 1969 B-body"
+    name: "Lower ball joint and arm, 1968-69 B-body"
     part_number: "2808486 / 2808487"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9545,9 +9920,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Right and left differ."
   - slug: mopar-3004870-1
-    name: "Lower ball joint and arm, 1969 A-body disc brakes"
+    name: "Lower ball joint and arm, 1968-69 A-body disc brakes"
     part_number: "3004870 / 3004871"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9555,9 +9936,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. Right and left differ."
   - slug: mopar-2800443
-    name: "Rear axle housing, 1969 A-body 7 1/4 in."
+    name: "Rear axle housing, 1968-69 A-body 7 1/4 in."
     part_number: "2800443"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9565,9 +9952,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear."
   - slug: mopar-2800227
-    name: "Rear axle housing, 1969 A-body 8 3/4 in."
+    name: "Rear axle housing, 1968-69 A-body 8 3/4 in."
     part_number: "2800227"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with an 8 3/4 in. ring gear. Some late 1968 cars have a 1969 axle that takes different parts."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9575,9 +9968,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "V8 car with an 8 3/4 in. ring gear."
   - slug: mopar-2643421
-    name: "Rear axle housing, 1969 B-body 7 1/4 in."
+    name: "Rear axle housing, 1968-69 B-body 7 1/4 in."
     part_number: "2643421"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six or 273 with a 7 1/4 in. ring gear. Not a station wagon."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9585,9 +9984,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car with a 7 1/4 in. ring gear. Not a station wagon."
   - slug: mopar-2881003
-    name: "Rear axle housing, 1969 B-body 9 3/4 in."
+    name: "Rear axle housing, 1968-69 B-body 9 3/4 in."
     part_number: "2881003"
     fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 3/4 in. ring gear (Dana). 426 or high-performance 440 with a four-speed."
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9595,9 +10000,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "9 3/4 in. ring gear (Dana). 426 or high-performance 440 with a four-speed."
   - slug: mopar-2800175
-    name: "Rear axle housing, 1969 C-body 8 3/4 in."
+    name: "Rear axle housing, 1968-69 C-body 8 3/4 in."
     part_number: "2800175"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Some late 1968 cars have a 1969 axle that takes different parts."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9622,9 +10033,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear. Some early 1969 cars have a 1968 axle that takes different parts."
   - slug: mopar-2800438
-    name: "Rear axle assembly, 1969 A-body 7 1/4 in., 2.76"
+    name: "Rear axle assembly, 1968-69 A-body 7 1/4 in., 2.76"
     part_number: "2800438"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 2.76 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9642,9 +10059,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 2.76 ratio, with Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2800439
-    name: "Rear axle assembly, 1969 A-body 7 1/4 in., 2.93"
+    name: "Rear axle assembly, 1968-69 A-body 7 1/4 in., 2.93"
     part_number: "2800439"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 2.93 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9674,9 +10097,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 2.93 ratio, with Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2800440
-    name: "Rear axle assembly, 1969 A-body 7 1/4 in., 3.23"
+    name: "Rear axle assembly, 1968-69 A-body 7 1/4 in., 3.23"
     part_number: "2800440"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 3.23 ratio, without Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9706,9 +10135,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 3.23 ratio, with Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2800441
-    name: "Rear axle assembly, 1969 A-body 7 1/4 in., 3.55"
+    name: "Rear axle assembly, 1968-69 A-body 7 1/4 in., 3.55"
     part_number: "2800441"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 3.55 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9716,9 +10151,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 3.55 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2800442
-    name: "Rear axle assembly, 1969 A-body 7 1/4 in., 3.91"
+    name: "Rear axle assembly, 1968-69 A-body 7 1/4 in., 3.91"
     part_number: "2800442"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 3.91 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9726,9 +10167,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 3.91 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2643419
-    name: "Rear axle assembly, 1969 B-body 7 1/4 in., 2.93"
+    name: "Rear axle assembly, 1968-69 B-body 7 1/4 in., 2.93"
     part_number: "2643419"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 2.93 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9736,9 +10183,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 2.93 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2643420
-    name: "Rear axle assembly, 1969 B-body 7 1/4 in., 3.23"
+    name: "Rear axle assembly, 1968-69 B-body 7 1/4 in., 3.23"
     part_number: "2643420"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 3.23 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9746,9 +10199,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "7 1/4 in. ring gear, 3.23 ratio, without Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
   - slug: mopar-2881002
-    name: "Rear axle assembly, 1969 B-body 9 3/4 in., 3.54 Sure-Grip"
+    name: "Rear axle assembly, 1968-69 B-body 9 3/4 in., 3.54 Sure-Grip"
     part_number: "2881002"
     fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 3/4 in. ring gear, 3.54 ratio, with Sure-Grip. 426 or high-performance 440 with a four-speed. The ratio is on a metal tag. Comes without axle shafts."
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9786,9 +10245,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear, 3.55 ratio, without Sure-Grip. The ratio is on a metal tag."
   - slug: mopar-2852826
-    name: "Rear axle shaft, 1969 B-body, 8 3/4 in. axle"
+    name: "Rear axle shaft, 1968-69 B-body, 8 3/4 in. axle"
     part_number: "2852826"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Some late 1968 cars have a 1969 axle that takes different parts."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9796,9 +10261,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. ring gear."
   - slug: mopar-2643461
-    name: "Rear axle shaft, 1969 B-body, 7 1/4 in. axle"
+    name: "Rear axle shaft, 1968-69 B-body, 7 1/4 in. axle"
     part_number: "2643461"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six or 273 with a 7 1/4 in. ring gear. Not a station wagon."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9843,9 +10314,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes."
   - slug: mopar-2823284-5
-    name: "Front hub and brake disc, 1969 B-body"
+    name: "Front hub and brake disc, 1968-69 B-body"
     part_number: "2823284 / 2823285"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9853,9 +10330,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. Right and left differ."
   - slug: mopar-2880502-3
-    name: "Front brake backing plate, 1969 A-body 10 x 2 1/4 in."
+    name: "Front brake backing plate, 1968-69 A-body 10 x 2 1/4 in."
     part_number: "2880502 / 2880503"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/4 in. front drum brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9863,9 +10346,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/4 in. front drum brakes. Right and left differ."
   - slug: mopar-2880532
-    name: "Front brake backing plate, 1969 B-body 10 x 2 1/2 in."
+    name: "Front brake backing plate, 1968-69 B-body 10 x 2 1/2 in."
     part_number: "2880532"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. front drum brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9873,9 +10362,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/2 in. front drum brakes."
   - slug: mopar-2880533
-    name: "Front brake backing plate, 1969 C-body 11 x 2 3/4 in."
+    name: "Front brake backing plate, 1968-69 C-body 11 x 2 3/4 in."
     part_number: "2880533"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 11 x 2 3/4 in. front drum brakes."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9883,9 +10378,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 3/4 in. front drum brakes."
   - slug: mopar-2880534
-    name: "Front brake backing plate, 1969 B-body 11 x 3 in."
+    name: "Front brake backing plate, 1968-69 B-body 11 x 3 in."
     part_number: "2880534"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 3 in. front drum brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9893,9 +10394,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 3 in. front drum brakes."
   - slug: mopar-2880535
-    name: "Front brake backing plate, 1969 C-body 11 x 3 in."
+    name: "Front brake backing plate, 1968-69 C-body 11 x 3 in."
     part_number: "2880535"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 3 in. front drum brakes."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9903,9 +10410,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 3 in. front drum brakes."
   - slug: mopar-2808599
-    name: "Brake master cylinder, 1969 A- and C-body drum"
+    name: "Brake master cylinder, A-, B- and C-body drum, 1968-69"
     part_number: "2808599"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Dart, Coronet, Super Bee, Charger, Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front drum brakes."
       - vehicles: { Plymouth: [Valiant, Barracuda, Fury], Dodge: [Dart, Polara, Monaco], Chrysler: [Newport, "300"] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9923,9 +10436,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Power disc brakes and a 426 engine."
   - slug: mopar-2883058
-    name: "Brake master cylinder, 1969 B-body disc"
+    name: "Brake master cylinder, 1968-69 B-body disc"
     part_number: "2883058"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes, and not a 426 engine."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -9955,13 +10474,19 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. Power drum brakes."
   - slug: mopar-2881801
-    name: "Power brake booster, 1969 B-body, disc brakes and 426 engine"
+    name: "Power brake booster, 1969-70 B-body, disc brakes and 426 engine"
     part_number: "2881801"
     fitments:
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 5, text page 5-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes and a 426 engine."
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1970, 1970]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 5, text page 5-13"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power disc brakes and a 426 engine."
   - slug: mopar-3004829
@@ -10024,9 +10549,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brake booster added after the car was built."
   - slug: mopar-2883056
-    name: "Power brake booster, 1969-70 B-body, Bendix"
+    name: "Power brake booster, 1968-70 B-body, Bendix"
     part_number: "2883056"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10040,9 +10571,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Power brakes, Bendix unit."
   - slug: mopar-3004580
-    name: "Rear leaf spring, 1969 Valiant and Dart, 170 six"
+    name: "Rear leaf spring, 1968-69 Valiant and Dart, 170 six"
     part_number: "3004580"
     fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "170 six. Standard suspension."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10050,9 +10587,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "170 six. Standard suspension."
   - slug: mopar-3004581
-    name: "Rear leaf spring, 1969 Valiant and Dart, 225 six"
+    name: "Rear leaf spring, 1968-69 Valiant and Dart, 225 six"
     part_number: "3004581"
     fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six. Standard suspension."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10060,9 +10603,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "225 six. Standard suspension."
   - slug: mopar-3004583
-    name: "Rear leaf spring, 1969 Valiant and Dart, 273"
+    name: "Rear leaf spring, 1968-69 Valiant and Dart, 273"
     part_number: "3004583"
     fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273 engine. Standard suspension."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10070,9 +10619,27 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "273 engine. Standard suspension."
   - slug: mopar-3004584
-    name: "Rear leaf spring, 1969 Valiant and Dart, 318, 340 and heavy duty"
+    name: "Rear leaf spring, 1968-69 Valiant and Dart, 318, 340 and heavy duty"
     part_number: "3004584"
     fitments:
+      - vehicles: { Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 340 engine."
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six, 273 or 318 with the heavy-duty suspension."
+      - vehicles: { Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "340 engine with the heavy-duty suspension."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10080,9 +10647,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "318 or 340 engine, or any with the heavy-duty suspension."
   - slug: mopar-2808677
-    name: "Rear leaf spring, 1969 Barracuda and Dart, 383"
+    name: "Rear leaf spring, 1968-69 Barracuda and Dart, 383"
     part_number: "2808677"
     fitments:
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine with the heavy-duty suspension."
       - vehicles: { Plymouth: [Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10090,9 +10663,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "383 engine."
   - slug: mopar-3004654
-    name: "Rear leaf spring, 1969 B-body convertible"
+    name: "Rear leaf spring, 1968-69 B-body convertible"
     part_number: "3004654"
     fitments:
+      - vehicles: { Plymouth: [Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible with a 273, 318 or 383."
       - vehicles: { Plymouth: [Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10110,9 +10689,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-door with a 318 or 383."
   - slug: mopar-2585641
-    name: "Rear leaf spring, B-body, Road Runner and Super Bee, heavy duty, 1969-70"
+    name: "Rear leaf spring, B-body, Road Runner and Super Bee, heavy duty, 1968-72"
     part_number: "2585641"
     fitments:
+      - vehicles: { Plymouth: [Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible with a 273, 318 or 383 and the heavy-duty suspension."
       - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10172,9 +10757,16 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-barrel 383 with the extreme-duty suspension. Right and left differ."
   - slug: mopar-3004592
-    name: "Rear leaf spring, 1969 B-body two-seat wagon"
+    name: "Rear leaf spring, 1968-69 B-body two-seat wagon"
     part_number: "3004592"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Two rows of seats. Standard suspension."
       - vehicles: { Plymouth: [Satellite, Belvedere], Dodge: [Coronet] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10183,9 +10775,16 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. Two rows of seats. Standard suspension."
   - slug: mopar-3004593
-    name: "Rear leaf spring, 1969 B-body three-seat wagon"
+    name: "Rear leaf spring, 1968-69 B-body three-seat wagon"
     part_number: "3004593"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Three rows of seats. Standard suspension."
       - vehicles: { Plymouth: [Satellite, Belvedere], Dodge: [Coronet] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10194,9 +10793,23 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. Three rows of seats. Standard suspension."
   - slug: mopar-2585644
-    name: "Rear leaf spring, 1969 B-body two-seat wagon, heavy duty"
+    name: "Rear leaf spring, 1968-69 B-body two-seat wagon, heavy duty"
     part_number: "2585644"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Police station wagon."
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Two rows of seats and the heavy-duty suspension."
       - vehicles: { Plymouth: [Satellite, Belvedere], Dodge: [Coronet] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10212,9 +10825,16 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. Two rows of seats and the heavy-duty suspension."
   - slug: mopar-2585645
-    name: "Rear leaf spring, 1969 B-body three-seat wagon, heavy duty"
+    name: "Rear leaf spring, 1968-69 B-body three-seat wagon, heavy duty"
     part_number: "2585645"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Three rows of seats and the heavy-duty suspension."
       - vehicles: { Plymouth: [Satellite, Belvedere], Dodge: [Coronet] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10223,7 +10843,7 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. Three rows of seats and the heavy-duty suspension."
   - slug: mopar-3420114
-    name: "Rear leaf spring, 1969 C-body 383"
+    name: "Rear leaf spring, C-body, 1969 383 and 1970 Polara"
     part_number: "3420114"
     fitments:
       - vehicles: { Dodge: [Polara] }
@@ -10244,8 +10864,14 @@ parts:
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 17, text page 17-2"
         source_url: https://mymopar.com/parts-manuals/
         check: "383 engine. Not a station wagon."
+      - vehicles: { Dodge: [Polara] }
+        years: [1970, 1970]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car, or a convertible with a 318 or 383."
   - slug: mopar-3004594
-    name: "Rear leaf spring, 1969 C-body wagon, two-seat, right"
+    name: "Rear leaf spring, C-body wagon, 1969 (3004594)"
     part_number: "3004594"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
@@ -10262,9 +10888,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Two rows of seats, right side."
   - slug: mopar-3004595
-    name: "Rear leaf spring, 1969 C-body wagon, two-seat left or three-seat right"
+    name: "Rear leaf spring, C-body wagon, 1968-69 (3004595)"
     part_number: "3004595"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Two rows of seats, right side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two rows of seats, right side."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10279,9 +10918,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Two rows of seats, left side, or three rows, right side."
   - slug: mopar-3004596
-    name: "Rear leaf spring, 1969 C-body wagon, three-seat, left"
+    name: "Rear leaf spring, C-body wagon, 1968-69 (3004596)"
     part_number: "3004596"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Two rows of seats, left side, or three rows, right side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two rows of seats, left side, or three rows, right side."
       - vehicles: { Plymouth: [Fury] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10319,7 +10971,7 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "440 engine with the heavy-duty suspension."
   - slug: mopar-3514964
-    name: "Rear leaf spring, 1969 300 and New Yorker two-door, 440"
+    name: "Rear leaf spring, C-body 440, 1969 two-door and 1970 Polara convertible"
     part_number: "3514964"
     fitments:
       - vehicles: { Chrysler: ["300", New Yorker] }
@@ -10328,10 +10980,40 @@ parts:
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 17, text page 17-2"
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-door hardtop with a standard 440."
+      - vehicles: { Dodge: [Polara] }
+        years: [1970, 1970]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible with a standard 440."
   - slug: mopar-2585240
-    name: "Rear leaf spring, 1969 Polara, Monaco and Chrysler, heavy duty"
+    name: "Rear leaf spring, C-body, heavy duty, 1968-71"
     part_number: "2585240"
     fitments:
+      - vehicles: { Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Taxi with a 318 or 383."
+      - vehicles: { Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318, 383 or 440 engine with the heavy-duty suspension. Not a station wagon."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension. Not a station wagon."
+      - vehicles: { Chrysler: ["300"] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension."
       - vehicles: { Dodge: [Polara, Monaco] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10356,10 +11038,35 @@ parts:
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 17, text page 17-2"
         source_url: https://mymopar.com/parts-manuals/
         check: "440 engine with the heavy-duty suspension."
+      - vehicles: { Plymouth: [Fury] }
+        years: [1971, 1971]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder police car, or a taxi with a 225 or 318, without spring isolators."
+      - vehicles: { Dodge: [Polara] }
+        years: [1971, 1971]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 17, text page 17-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Taxi without spring isolators."
   - slug: mopar-2585227
-    name: "Rear leaf spring, 1969 C-body wagon, heavy duty, right"
+    name: "Rear leaf spring, 1968-69 C-body wagon, heavy duty, right"
     part_number: "2585227"
     fitments:
+      - vehicles: { Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Heavy-duty suspension, right side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension, right side."
       - vehicles: { Plymouth: [Fury] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10381,9 +11088,22 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Heavy-duty suspension, right side."
   - slug: mopar-2585622
-    name: "Rear leaf spring, 1969 C-body wagon, heavy duty, left"
+    name: "Rear leaf spring, 1968-69 C-body wagon, heavy duty, left"
     part_number: "2585622"
     fitments:
+      - vehicles: { Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Heavy-duty suspension, left side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension, left side."
       - vehicles: { Plymouth: [Fury] }
         years: [1969, 1969]
         body_style: WAGON
@@ -10507,9 +11227,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
   - slug: mopar-2537728
-    name: "Manual steering gear, 1969 A-body, fast 16 to 1"
+    name: "Manual steering gear, 1968-69 A-body, fast 16 to 1"
     part_number: "2537728"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (standard steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Fast-ratio (16 to 1) manual steering."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10575,9 +11301,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "318 engine with the A-745."
   - slug: mopar-3410609
-    name: "Four-speed manual transmission A-833, 1969 B-body 383"
+    name: "Four-speed manual transmission A-833, 383, 1968-69"
     part_number: "3410609"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine with a four-speed."
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10615,9 +11347,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "170 six. The transmission number is on the oil pan rail."
   - slug: mopar-2892079
-    name: "Automatic transmission A-904, 1969 273"
+    name: "Automatic transmission A-904, 1968-69 273"
     part_number: "2892079"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Belvedere, Satellite], Dodge: [Dart, Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273 engine. Built after about May 15, 1968. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10625,9 +11363,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "273 engine. The transmission number is on the oil pan rail."
   - slug: mopar-2892077
-    name: "Automatic transmission A-904, 1969 225 six"
+    name: "Automatic transmission A-904, 1968-69 225 six"
     part_number: "2892077"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six, with the A-904, not the bigger A-727. Built after about May 15, 1968. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Valiant, Barracuda, Fury], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10635,9 +11379,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "225 six with the A-904, not the A-727. The transmission number is on the oil pan rail."
   - slug: mopar-2892080
-    name: "Automatic transmission A-904, 1969 318"
+    name: "Automatic transmission A-904, 1968-69 318"
     part_number: "2892080"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine, with the A-904, not the bigger A-727. Built after about May 15, 1968. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10671,9 +11421,27 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-barrel 383. The transmission number is on the oil pan rail."
   - slug: mopar-2892093
-    name: "Automatic transmission A-727, 1969 high-performance 383 and 440"
+    name: "Automatic transmission A-727, 1968-69 high-performance 383 and 440"
     part_number: "2892093"
     fitments:
+      - vehicles: { Plymouth: [Road Runner] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-barrel 383. Built after about May 15, 1968. The transmission number is on the oil pan rail."
+      - vehicles: { Plymouth: [GTX, Fury], Dodge: [Coronet, Charger, Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine. Built after about May 15, 1968. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: ["300", New Yorker] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "High-performance 440. Built after about May 15, 1968. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10724,9 +11492,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "13 x 4 1/2 in. Check the size stamped on the wheel."
   - slug: mopar-3004756
-    name: "Steel wheel, 14 x 5 in., 1969 B-body"
+    name: "Steel wheel, 14 x 5 in., 1968-69 B-body"
     part_number: "3004756"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 in., made by Motor Wheel. Not a station wagon. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10734,9 +11508,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 in. Not a station wagon. Check the size stamped on the wheel."
   - slug: mopar-2881820
-    name: "Steel wheel, 14 x 5 in., 1969 B-body, Budd"
+    name: "Steel wheel, 14 x 5 in., 1968-69 B-body, Budd"
     part_number: "2881820"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 in., made by Budd. Not a station wagon. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10744,9 +11524,21 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 in., made by Budd. Not a station wagon. Check the size stamped on the wheel."
   - slug: mopar-3004892
-    name: "Steel wheel, 14 x 5 1/2 in., 1969 B-body, Budd"
+    name: "Steel wheel, 14 x 5 1/2 in., B- and C-body, 1968-69, Budd"
     part_number: "3004892"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. deep dish, made by Budd. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300"] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. deep dish, made by Budd. Not a station wagon. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10761,9 +11553,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Station wagon. 14 x 5 1/2 in. Check the size stamped on the wheel."
   - slug: mopar-2534702
-    name: "Steel wheel, 14 x 5 1/2 in., 1969 B-body, Motor Wheel"
+    name: "Steel wheel, 14 x 5 1/2 in., B- and C-body, 1968-69, Motor Wheel"
     part_number: "2534702"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300"] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. deep dish, made by Motor Wheel. Not a station wagon. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10797,9 +11595,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "15 x 6 in. extra heavy duty. Check the size stamped on the wheel."
   - slug: mopar-2267080-1
-    name: "Front hub and brake drum, 1969 A-body 9 x 2 1/2 in., steel-encased"
+    name: "Front hub and brake drum, 1968-69 A-body 9 x 2 1/2 in., steel-encased"
     part_number: "2267080 / 2267081"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 x 2 1/2 in. front drum brakes. Steel-encased, Motor Wheel. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10807,9 +11611,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car with 9 x 2 1/2 in. front drum brakes. Steel-encased type. Right and left differ."
   - slug: mopar-3004730-1
-    name: "Front hub and brake drum, 1969 A-body 10 x 2 1/4 in."
+    name: "Front hub and brake drum, 1968-69 A-body 10 x 2 1/4 in."
     part_number: "3004730 / 3004731"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/4 in. front drum brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10827,9 +11637,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 3/4 in. front drum brakes. Without cooling fins. Right and left differ."
   - slug: mopar-2781576-7
-    name: "Front hub and brake drum, 1969 C-body 11 x 3 in."
+    name: "Front hub and brake drum, 1968-69 C-body 11 x 3 in."
     part_number: "2781576 / 2781577"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Police, taxi or trailer-towing car with 11 x 3 in. front drum brakes. Stamped MW. Right and left differ."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10847,9 +11663,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "440 engine with 11 x 3 in. front drum brakes. Right and left differ."
   - slug: mopar-2260538
-    name: "Rear brake drum, 1969 A-body 9 in., Budd"
+    name: "Rear brake drum, 1968-69 A-body 9 in., Budd"
     part_number: "2260538"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 in. brakes, Budd wheel."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10867,9 +11689,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Six-cylinder car with 9 in. brakes. Stamped MW."
   - slug: mopar-2534757
-    name: "Rear brake drum, 1969 A-body 10 in."
+    name: "Rear brake drum, 1968-69 A-body 10 in."
     part_number: "2534757"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 in. brakes."
       - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10887,9 +11715,15 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "8 3/4 in. axle and heavy-duty 10 x 2 1/2 in. rear brakes."
   - slug: mopar-2405798
-    name: "Rear brake drum, 1969 B-body 11 x 2 1/2 in., no cooling fins"
+    name: "Rear brake drum, 1968-69 B-body 11 x 2 1/2 in., no cooling fins"
     part_number: "2405798"
     fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 in. rear brakes."
       - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
         years: [1969, 1969]
         source_kind: factory_book
@@ -10906,3 +11740,1158 @@ parts:
         source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 22, text page 22-4"
         source_url: https://mymopar.com/parts-manuals/
         check: "11 x 2 1/2 in. rear brakes. Stamped MW."
+  - slug: mopar-2269129
+    name: "Steering knuckle, 1968 C-body drum brakes"
+    part_number: "2269129"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front drum brakes."
+  - slug: mopar-2462968
+    name: "Steering knuckle, 1968 C-body disc brakes"
+    part_number: "2462968"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes."
+  - slug: mopar-2525450-1
+    name: "Lower ball joint and arm, 1968 C-body drum brakes"
+    part_number: "2525450 / 2525451"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front drum brakes. Right and left differ."
+  - slug: mopar-2808274-5
+    name: "Lower ball joint and arm, 1968 C-body disc brakes"
+    part_number: "2808274 / 2808275"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 2, text page 2-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+  - slug: mopar-2852859
+    name: "Rear axle housing, 1968 C-body 9 1/4 in."
+    part_number: "2852859"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: ["300"] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, used with the high-performance 440 and a four-speed."
+  - slug: mopar-2800445
+    name: "Rear axle assembly, 1968 A-body 7 1/4 in., 3.23 Sure-Grip"
+    part_number: "2800445"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 3.23 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-2881300
+    name: "Rear axle assembly, 1968 A-body 7 1/4 in., 2.76 Sure-Grip"
+    part_number: "2881300"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 2.76 ratio, with Sure-Grip. Six-cylinder car. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-2800444
+    name: "Rear axle assembly, 1968 A-body 7 1/4 in., 2.93 Sure-Grip"
+    part_number: "2800444"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 2.93 ratio, with Sure-Grip. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-2881317
+    name: "Rear axle assembly, 1968 B-body V8 7 1/4 in., 2.76"
+    part_number: "2881317"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "7 1/4 in. ring gear, 2.76 ratio, without Sure-Grip. 273 engine. Not a station wagon. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-2852858
+    name: "Rear axle assembly, 1968 C-body 9 1/4 in., 3.31 Sure-Grip"
+    part_number: "2852858"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: ["300"] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, 3.31 ratio, with Sure-Grip. High-performance 440 with a four-speed. The ratio is on a metal tag. Comes without axle shafts."
+  - slug: mopar-2404334
+    name: "Differential and carrier, 8 3/4 in., 3.23, 1968 (2404334)"
+    part_number: "2404334"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. V8 car. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. Not a 426 or 440 engine. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. V8 car. Two carriers fit this ratio and differ by yoke height, so compare with 2852968. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2881018
+    name: "Differential and carrier, 8 3/4 in., 3.91 Sure-Grip, 1968 A-body (2881018)"
+    part_number: "2881018"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.91 ratio, with Sure-Grip. V8 car. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2404492
+    name: "Differential and carrier, 8 3/4 in., 3.23 Sure-Grip, 1968 (2404492)"
+    part_number: "2404492"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. V8 car. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. 225, 318 or 383 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. 318 or 383 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. Two-barrel 383 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2404332
+    name: "Differential and carrier, 8 3/4 in., 2.76, 1968 (2404332)"
+    part_number: "2404332"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.76 ratio, without Sure-Grip. V8 car. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2800059
+    name: "Differential and carrier, 8 3/4 in., 2.94 Sure-Grip, 1968 B-body, small stem (2800059)"
+    part_number: "2800059"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, with Sure-Grip. Small 1 3/8 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2852742
+    name: "Differential and carrier, 8 3/4 in., 2.94 Sure-Grip, 1968 B-body, large stem (2852742)"
+    part_number: "2852742"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, with Sure-Grip. V8 car. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2852968
+    name: "Differential and carrier, 8 3/4 in., 3.23, 1968, tall yoke (2852968)"
+    part_number: "2852968"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. 426 or 440 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, without Sure-Grip. V8 car. Large 1 3/4 in. pinion stem. Two carriers fit this ratio and differ by yoke height, so compare with 2404334. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2800058
+    name: "Differential and carrier, 8 3/4 in., 2.94, large stem, 1968 B-body and 1969 C-body (2800058)"
+    part_number: "2800058"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, without Sure-Grip. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1969, 1969]
+        source_kind: factory_book
+        source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, without Sure-Grip. Large 1 3/4 in. pinion stem. Used with a 7260 yoke. Car built in Canada and sold in the US. The ratio is on a metal tag."
+  - slug: mopar-2800057
+    name: "Differential and carrier, 8 3/4 in., 2.94, 1968, small stem (2800057)"
+    part_number: "2800057"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, without Sure-Grip. Small 1 3/8 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2404313
+    name: "Differential and carrier, 8 3/4 in., 3.91, 1968 six (2404313)"
+    part_number: "2404313"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Fury], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.91 ratio, without Sure-Grip. Six-cylinder car. Small 1 3/8 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2404335
+    name: "Differential and carrier, 8 3/4 in., 3.55, 1968-69 (2404335)"
+    part_number: "2404335"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.55 ratio, without Sure-Grip. Small 1 3/8 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1969, 1969]
+        source_kind: factory_book
+        source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.55 ratio, without Sure-Grip. Large 1 3/4 in. pinion stem. Car built in Canada and sold in the US. The ratio is on a metal tag."
+  - slug: mopar-2852973
+    name: "Differential and carrier, 8 3/4 in., 3.23 Sure-Grip, 1968 big V8 (2852973)"
+    part_number: "2852973"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. 426 or 440 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. 383 or 440 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. 383 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Chrysler: ["300", New Yorker] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 3.23 ratio, with Sure-Grip. Four-barrel 440 engine. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2404490
+    name: "Differential and carrier, 8 3/4 in., 2.76 Sure-Grip, 1968 C-body (2404490)"
+    part_number: "2404490"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.76 ratio, with Sure-Grip. V8 car. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+  - slug: mopar-2585551
+    name: "Rear axle shaft with studs, 1968 C-body"
+    part_number: "2585551"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: ["300"] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 1/4 in. ring gear, used with the high-performance 440 and a four-speed."
+  - slug: mopar-2881588-9
+    name: "Front brake caliper housing, early 1968 A-body"
+    part_number: "2881588 / 2881589"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Built up to November 1, 1967. Right and left differ."
+  - slug: mopar-2925160-1
+    name: "Front brake caliper, A-body, late 1968 and 1970-71"
+    part_number: "2925160 / 2925161"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Built after November 1, 1967. Right and left differ."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1970, 1971]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Sold as a complete caliper; the book lists 2925220-1 for the housing, so compare. Right and left differ."
+      - vehicles: { Dodge: [Demon] }
+        years: [1971, 1971]
+        source_kind: factory_book
+        source: "1970-71 Chrysler Corp. Passenger Car Parts Catalog (Jan 1972), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Sold as a complete caliper; the book lists 2925220-1 for the housing, so compare. Right and left differ."
+  - slug: mopar-2823216
+    name: "Front brake caliper housing, 1968 B-body"
+    part_number: "2823216"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes."
+  - slug: mopar-2880640-1
+    name: "Front brake caliper housing, 1968 C-body and Imperial"
+    part_number: "2880640 / 2880641"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+  - slug: mopar-2534144-5
+    name: "Front hub and brake disc, 1968 C-body"
+    part_number: "2534144 / 2534145"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+  - slug: mopar-2881870
+    name: "Brake master cylinder, 1968 C-body and 1968-69 Imperial disc"
+    part_number: "2881870"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes."
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1969, 1969]
+        source_kind: factory_book
+        source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes."
+  - slug: mopar-2881868
+    name: "Brake master cylinder, 1968 B-body disc, 426 engine"
+    part_number: "2881868"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes and a 426 engine."
+  - slug: mopar-2883044
+    name: "Power brake booster, 1968 B-body, drum brakes and 426 engine"
+    part_number: "2883044"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power drum brakes and a 426 engine."
+  - slug: mopar-2881536
+    name: "Power brake booster, 1968 A-body, Midland Ross"
+    part_number: "2881536"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power brakes, Midland Ross unit."
+  - slug: mopar-2883059
+    name: "Power brake booster, 1968 C-body and Imperial disc brakes, Bendix"
+    part_number: "2883059"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes, Bendix unit."
+  - slug: mopar-3004609
+    name: "Power brake booster, 1968 C-body drum brakes"
+    part_number: "3004609"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power drum brakes."
+  - slug: mopar-2883074
+    name: "Power brake booster, 1968 B-body, disc brakes and 426 engine"
+    part_number: "2883074"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 5, text page 5-10"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes and a 426 engine."
+  - slug: mopar-3004598
+    name: "Rear leaf spring, 1968 C-body wagon, three-seat, left"
+    part_number: "3004598"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        body_style: WAGON
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Station wagon. Three rows of seats, left side."
+      - vehicles: { Chrysler: [Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Three rows of seats, left side."
+  - slug: mopar-3004658
+    name: "Rear leaf spring, 1968 Polara, Monaco and Newport"
+    part_number: "3004658"
+    fitments:
+      - vehicles: { Dodge: [Polara] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door hardtop or four-door sedan with a 318 or 383."
+      - vehicles: { Dodge: [Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door hardtop with a 318 or 383."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine. Not a station wagon."
+  - slug: mopar-3004597
+    name: "Rear leaf spring, 1968 Polara and Monaco"
+    part_number: "3004597"
+    fitments:
+      - vehicles: { Dodge: [Polara] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Convertible or four-door hardtop with a 318 or 383."
+      - vehicles: { Dodge: [Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-door with a 318 or 383."
+  - slug: mopar-2535533
+    name: "Front sway bar, 1968 A-body"
+    part_number: "2535533"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+  - slug: mopar-2462884
+    name: "Front sway bar, 1968 B-body"
+    part_number: "2462884"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+  - slug: mopar-2537730
+    name: "Power steering gear, 1968 A- and B-body"
+    part_number: "2537730"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering, and not a 383 engine."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering, and not a 426 engine."
+  - slug: mopar-2537731
+    name: "Power steering gear, 1968 A-body 383 and 426 engine"
+    part_number: "2537731"
+    fitments:
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering and a 383 engine."
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering and a 426 engine."
+  - slug: mopar-2267718
+    name: "Power steering gear, 1968 C-body"
+    part_number: "2267718"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 19, text page 19-1 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
+  - slug: mopar-2892039
+    name: "Three-speed manual transmission A-903, 1968 170 six"
+    part_number: "2892039"
+    fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "170 six with the A-903."
+  - slug: mopar-2538320
+    name: "Three-speed manual transmission A-745, 1968 A-body"
+    part_number: "2538320"
+    fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "170, 225, 273 or 318 engine with the A-745, not the A-903, and column shift."
+      - vehicles: { Plymouth: [Barracuda] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 or 318 engine with the A-745, not the A-903, and column shift."
+  - slug: mopar-2892042
+    name: "Four-speed manual transmission A-833, 1968 A-body V8"
+    part_number: "2892042"
+    fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273 or 318 engine with a four-speed."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318, 340 or 383 engine with a four-speed."
+  - slug: mopar-2892040
+    name: "Three-speed manual transmission A-903, 1968 225 six"
+    part_number: "2892040"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six with the A-903."
+  - slug: mopar-2538329
+    name: "Three-speed manual transmission A-745, 1968 B- and C-body"
+    part_number: "2538329"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225, 273 or 318 engine with the A-745, not the A-903."
+      - vehicles: { Plymouth: [Fury] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 or 318 engine with the A-745, not the A-903."
+      - vehicles: { Dodge: [Charger, Polara] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine with the A-745."
+  - slug: mopar-2892049
+    name: "Four-speed manual transmission A-833, 1968 383 (2892049)"
+    part_number: "2892049"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine with a four-speed. The book also lists 3410609."
+  - slug: mopar-2892047
+    name: "Four-speed manual transmission A-833, 1968 426 and 440"
+    part_number: "2892047"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "426 or 440 engine with a four-speed."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine with a four-speed."
+  - slug: mopar-2538330
+    name: "Three-speed manual transmission A-745, 1968 C-body 383"
+    part_number: "2538330"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine with a three-speed."
+  - slug: mopar-2892026
+    name: "Automatic transmission A-904, early 1968 170 six"
+    part_number: "2892026"
+    fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "170 six. Built up to about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892068
+    name: "Automatic transmission A-904, late 1968 170 six"
+    part_number: "2892068"
+    fitments:
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "170 six. Built after about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892032
+    name: "Automatic transmission A-727, 1968 A-body 340"
+    part_number: "2892032"
+    fitments:
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "340 engine. The transmission number is on the oil pan rail."
+  - slug: mopar-2892028
+    name: "Automatic transmission A-904, early 1968 273"
+    part_number: "2892028"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Belvedere, Satellite], Dodge: [Dart, Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273 engine. Built up to about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892071
+    name: "Automatic transmission A-904, mid-1968 273"
+    part_number: "2892071"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Belvedere, Satellite], Dodge: [Dart, Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "273 engine. Built after about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892029
+    name: "Automatic transmission A-904, early 1968 318"
+    part_number: "2892029"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine, with the A-904, not the bigger A-727. Built up to about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892072
+    name: "Automatic transmission A-904, mid-1968 318"
+    part_number: "2892072"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine, with the A-904, not the bigger A-727. Built after about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892027
+    name: "Automatic transmission A-904, early 1968 225 six"
+    part_number: "2892027"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six, with the A-904, not the bigger A-727. Built up to about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892069
+    name: "Automatic transmission A-904, mid-1968 225 six"
+    part_number: "2892069"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda, Belvedere, Satellite, Fury], Dodge: [Dart, Coronet, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six, with the A-904, not the bigger A-727. Built after about February 1, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2892031
+    name: "Automatic transmission A-727, 1968 383 four-barrel"
+    part_number: "2892031"
+    fitments:
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 engine. The transmission number is on the oil pan rail."
+      - vehicles: { Plymouth: [Belvedere, Satellite, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-barrel 383, but not the Road Runner one. The transmission number is on the oil pan rail."
+  - slug: mopar-2801544
+    name: "Automatic transmission A-727, 1968 426"
+    part_number: "2801544"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "426 engine. The transmission number is on the oil pan rail."
+  - slug: mopar-2892043
+    name: "Automatic transmission A-727, 1968 225 six"
+    part_number: "2892043"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Fury], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six with the A-727, not the A-904; heavy-duty use. The transmission number is on the oil pan rail."
+  - slug: mopar-2801539
+    name: "Automatic transmission A-727, 1968 318 heavy duty"
+    part_number: "2801539"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Fury], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine with the A-727, heavy duty, or a police or taxi car. The transmission number is on the oil pan rail."
+      - vehicles: { Dodge: [Polara] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Police or taxi car with a 318. The transmission number is on the oil pan rail."
+  - slug: mopar-2801543
+    name: "Automatic transmission A-727, 1968 383 two-barrel"
+    part_number: "2801543"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-barrel 383. The transmission number is on the oil pan rail."
+  - slug: mopar-2801541
+    name: "Automatic transmission A-727, 1968 high-performance 383 and 440, early"
+    part_number: "2801541"
+    fitments:
+      - vehicles: { Plymouth: [Road Runner] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Four-barrel 383. Built up to about May 15, 1968. The transmission number is on the oil pan rail."
+      - vehicles: { Plymouth: [GTX, Fury], Dodge: [Coronet, Charger, Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine. Built up to about May 15, 1968. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: ["300", New Yorker] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "High-performance 440. Built up to about May 15, 1968. The transmission number is on the oil pan rail."
+  - slug: mopar-2801542
+    name: "Automatic transmission A-727, 1968 C-body 318"
+    part_number: "2801542"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-2 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine with the A-727, not the A-904. The transmission number is on the oil pan rail."
+  - slug: mopar-2801540
+    name: "Automatic transmission A-727, 1968 standard 440"
+    part_number: "2801540"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country, Imperial] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 21, text page 21-2 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "440 engine, not the high-performance one. The transmission number is on the oil pan rail."
+  - slug: mopar-2534167
+    name: "Steel wheel, 13 x 4 1/2 in., 1968 A-body"
+    part_number: "2534167"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "13 x 4 1/2 in. Check the size stamped on the wheel."
+  - slug: mopar-2881808
+    name: "Steel wheel, 14 x 4 1/2 in., 1968 A-body, Los Angeles built"
+    part_number: "2881808"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 4 1/2 in., on cars built in Los Angeles. Check the size stamped on the wheel."
+  - slug: mopar-2823858
+    name: "Steel wheel, 15 x 5 1/2 in., 1968 B-body"
+    part_number: "2823858"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 5 1/2 in. Check the size stamped on the wheel."
+  - slug: mopar-2823840
+    name: "Steel wheel, 14 x 5 1/2 in. chrome, 1968 B-body"
+    part_number: "2823840"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. chrome. Check the size stamped on the wheel."
+  - slug: mopar-2534706
+    name: "Steel wheel, 14 x 6 in., 1968 C-body"
+    part_number: "2534706"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: ["300", New Yorker] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Check the size stamped on the wheel."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. Not a station wagon. Check the size stamped on the wheel."
+  - slug: mopar-2823841
+    name: "Steel wheel, 14 x 6 in. chrome, 1968 C-body"
+    part_number: "2823841"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 6 in. chrome. Check the size stamped on the wheel."
+  - slug: mopar-2823868
+    name: "Steel wheel, 15 x 6 in., 1968 B- and C-body"
+    part_number: "2823868"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX, Fury], Dodge: [Coronet, Super Bee, Charger, Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in. Check the size stamped on the wheel."
+  - slug: mopar-2823863
+    name: "Steel wheel, 15 x 6 in., 1968 C-body police and taxi"
+    part_number: "2823863"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in., police or taxi car. Check the size stamped on the wheel."
+  - slug: mopar-2072794-5
+    name: "Front hub and brake drum, 1968 A-body 9 x 2 1/2 in., Budd"
+    part_number: "2072794 / 2072795"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 x 2 1/2 in. front drum brakes. Budd type. Right and left differ."
+  - slug: mopar-2260534-5
+    name: "Front hub and brake drum, 1968 A-body 9 x 2 1/2 in., Kelsey-Hayes"
+    part_number: "2260534 / 2260535"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 x 2 1/2 in. front drum brakes. Cast iron with steel back, Kelsey-Hayes. Right and left differ."
+  - slug: mopar-2409858-9
+    name: "Front hub and brake drum, 1968 B-body 10 x 2 1/2 in., Kelsey-Hayes"
+    part_number: "2409858 / 2409859"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. front drum brakes. Kelsey-Hayes, stamped KH-E223. Right and left differ."
+  - slug: mopar-2460610-1
+    name: "Front hub and brake drum, 1968 B-body 10 x 2 1/2 in., Budd"
+    part_number: "2460610 / 2460611"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. front drum brakes. Budd, stamped CB51. Right and left differ."
+  - slug: mopar-2266390-1
+    name: "Front hub and brake drum, 1968 B-body 11 x 3 in., 383 and 426"
+    part_number: "2266390 / 2266391"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "383 or 426 engine with 11 x 3 in. front drum brakes. Right and left differ."
+  - slug: mopar-3004738-9
+    name: "Front hub and brake drum, 1968 B-body 11 x 3 in., heavy duty"
+    part_number: "3004738 / 3004739"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite, Road Runner, GTX], Dodge: [Coronet, Super Bee, Charger] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Police, taxi or trailer-towing car with 11 x 3 in. front drum brakes. Stamped L-35919. Right and left differ."
+  - slug: mopar-2530314-5
+    name: "Front hub and brake drum, 1968 C-body 11 x 2 3/4 in., Budd"
+    part_number: "2530314 / 2530315"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 3/4 in. front drum brakes. Budd, stamped B. Not a station wagon. Right and left differ."
+  - slug: mopar-2781570-1
+    name: "Front hub and brake drum, 1968 C-body 11 x 2 3/4 in., Motor Wheel"
+    part_number: "2781570 / 2781571"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 3/4 in. front drum brakes. Motor Wheel, stamped MW. Not a station wagon. Right and left differ."
+  - slug: mopar-2781572-3
+    name: "Front hub and brake drum, 1968 C-body 11 x 3 in., Motor Wheel"
+    part_number: "2781572 / 2781573"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 11 x 3 in. front drum brakes. Not for trailer towing. Stamped MW. Right and left differ."
+  - slug: mopar-2800500-1
+    name: "Front hub and brake drum, 1968 C-body 11 x 2 3/4 in., Kelsey-Hayes"
+    part_number: "2800500 / 2800501"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 3/4 in. front drum brakes. Kelsey-Hayes, stamped K-H. Right and left differ."
+  - slug: mopar-2266896-7
+    name: "Front hub and brake drum, 1968 C-body 11 x 3 in. (2266896-7)"
+    part_number: "2266896 / 2266897"
+    fitments:
+      - vehicles: { Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 3 in. front drum brakes. Right and left differ."
+      - vehicles: { Plymouth: [Fury] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 11 x 3 in. front drum brakes. Not a station wagon. Right and left differ."
+  - slug: mopar-2267083
+    name: "Rear brake drum, 1968 A-body 9 in. (2267083)"
+    part_number: "2267083"
+    fitments:
+      - vehicles: { Plymouth: [Valiant, Barracuda], Dodge: [Dart] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 9 in. brakes. The book also lists 2260538, so compare."
+  - slug: mopar-2534173
+    name: "Rear brake drum, 1968 B-body six 10 in., Motor Wheel"
+    part_number: "2534173"
+    fitments:
+      - vehicles: { Plymouth: [Belvedere, Satellite], Dodge: [Coronet] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Six-cylinder car with 10 in. brakes. Stamped MW."
+  - slug: mopar-2823816
+    name: "Rear brake drum, 1968 Fury, Polara and Monaco 11 x 2 in., Motor Wheel"
+    part_number: "2823816"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. rear brakes. Stamped MW. Not a station wagon."
+  - slug: mopar-2530308
+    name: "Rear brake drum, 1968 Fury, Polara and Monaco V8 11 x 2 in., Kelsey-Hayes"
+    part_number: "2530308"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 11 x 2 in. rear brakes. Stamped K-H. Not a station wagon."
+  - slug: mopar-3004747
+    name: "Rear brake drum, 1968 C-body 11 x 2 1/2 in."
+    part_number: "3004747"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, "300", New Yorker, Town & Country] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "V8 car with 11 x 2 1/2 in. rear brakes."
+  - slug: mopar-2405721
+    name: "Rear brake drum, 1968 Fury, Polara and Monaco 11 x 2 1/2 in., no driving lugs"
+    part_number: "2405721"
+    fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Without driving lugs. Not a station wagon."
+  - slug: mopar-2852735
+    name: "Differential and carrier, 8 3/4 in., 2.94, 1968 Imperial and 1969 C-body (2852735)"
+    part_number: "2852735"
+    fitments:
+      - vehicles: { Chrysler: [Imperial] }
+        years: [1968, 1968]
+        source_kind: factory_book
+        source: "1968 Chrysler Corp. Passenger Car Parts Catalog (Mar 1969), group 3, text page 3-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, without Sure-Grip. Large 1 3/4 in. pinion stem. The ratio is on a metal tag. Some late 1968 cars have a 1969 axle that takes different parts."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1969, 1969]
+        source_kind: factory_book
+        source: "1969 Chrysler Corp. Passenger Car Parts Catalog (Jan 1971), group 3, text page 3-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "8 3/4 in. ring gear, 2.94 ratio, without Sure-Grip. Large 1 3/4 in. pinion stem. Used with a 1330 yoke. Car built in Canada and sold in the US. The ratio is on a metal tag."
