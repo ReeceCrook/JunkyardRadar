@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1104 parts for 1963–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 1183 parts for 1962–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -133,7 +133,7 @@ the printed column for 195 of the 200 rows; the other five were checked by eye a
 printed column for 172 of the 177 rows; the other five were checked by eye again.
 
 - Read with its own model chart: no Charger yet, the Satellite was V8 only, and the wagons were Fury,
-  Polara, Newport and New Yorker. The Dodge Custom 880 isn't in the catalog, so it isn't listed.
+  Polara, Newport and New Yorker. The Dodge Custom 880 was added with the eleventh batch.
 - Front disc brakes on the big cars are listed for police Fury and Polara only.
 - Left out: gearbox numbers marked "cancelled", Plymouth-only and Dodge police springs, and springs
   2585237 and 2585582 for 383 and 413 cars, because the page doesn't say which car line.
@@ -143,7 +143,7 @@ Dart, Plymouth and Dodge, Chrysler and Imperial. The program confirmed the print
 172 rows; the other eight were checked by eye again.
 
 - In 1964 the Fury and Polara were mid-size cars, so they share parts with the Belvedere, not with the
-  Chrysler. The Savoy, Dodge 330, 440 and 880 aren't in the catalog, so they aren't listed.
+  Chrysler. The Savoy, Dodge 330, 440 and 880 were added with the eleventh batch.
 - Which body styles each car came in was read from the book's own model and trim charts.
 - Imperial numbers from 1964 that the 1965 and 1966 books repeat were added for those years too.
 - "300-K only" and "Polara 500" are check notes, because the catalog has one 300 and one Polara.
@@ -155,6 +155,16 @@ confirmed the printed column for 156 of the 162 rows; the other six were checked
 - Several rear springs differ from side to side, and the sides are swapped between the Valiant and the
   Dart, so each entry says which side it is.
 - Rows that leave out the Polara 500 carry "Not a Polara 500" on the Polara entry.
+
+**The eleventh batch** (2026-12-31) is the 1962 car book. The program confirmed the printed column for
+147 of the 164 rows; the other 17 were checked by eye again.
+
+- The catalog gained the Plymouth Savoy, the Dodge Lancer, the 1960–62 Dart, and the Dodge 330, 440 and
+  880. The 1963 and 1964 pages were read again for them, and the 1965 Custom 880 was added.
+- In 1965 the Custom 880 is code D2-H. It's listed where a row covers every D2 car or the D2 wagons, not
+  where a row is limited to the 318, a police car or the plain Polara.
+- The 1962 Dart was a mid-size car and shares no A-body parts. The A-body Dodge that year was the Lancer.
+- Some rows cover only the Newport or only the New Yorker wagon. Those say so on the Town & Country entry.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
