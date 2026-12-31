@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 722 parts for 1968–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 788 parts for 1967–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -109,6 +109,10 @@ each group of cars instead of marking columns, so its layout is easier to read.
 - Shaft 2585551 is also printed for B-bodies, next to a different B-body shaft with the same axle.
   Only the C-body claim was kept.
 - Numbers first met in the 1968 and 1969 books were then searched for in the 1969 to 1972 books.
+
+**The sixth batch** (2026-12-31) is the 1967 car book, in the same layout as 1968. The program
+confirmed the printed column for 185 of the 189 rows; the other four were checked by eye again.
+Left out: the A-745 gearbox for 1967 A-body sixes, because the book's wording may mean export only.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
