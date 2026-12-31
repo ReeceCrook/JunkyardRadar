@@ -11,6 +11,7 @@ from app.models.catalog import (
     ModelGeneration,
     Platform,
 )
+from app.models.notification import Notification, NotificationMatch
 from app.models.user import RefreshToken, User
 from app.models.wanted import WantedPart, WantedPartCriterion
 from app.models.yard import IngestionRun, Yard, YardVehicle
@@ -26,6 +27,8 @@ __all__ = [
     "Model",
     "ModelAlias",
     "ModelGeneration",
+    "Notification",
+    "NotificationMatch",
     "Platform",
     "RefreshToken",
     "User",

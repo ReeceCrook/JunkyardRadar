@@ -110,7 +110,7 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
 - `ingest_yard` owns its transaction (commit/rollback); call it with a clean session.
   It takes a per-yard `pg_try_advisory_xact_lock`, so a concurrent run is skipped.
 - Upsert on `(yard_id, external_id)`; `xmax = 0` in RETURNING identifies inserted rows.
-  New vehicle IDs are what matching (M5) will consume.
+  The new IDs are only for reporting; matching finds its own work (see below).
 - Guards: an empty feed, or one below 50% of active (once ≥20 active), fails the run instead
   of marking cars removed. Every attempt writes an `ingestion_runs` row.
 - Reused stock numbers: if a stock number now describes a different car (year, or
@@ -122,9 +122,34 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
   drop; the admin endpoint also takes `?force=true`. Skipped runs are recorded too.
 - Inactive yards aren't ingested, listed or served (`GET /yards/{slug}` → 404).
 - `POST /api/v1/admin/yards/{slug}/ingest[?force=true]` exists only when `ENV=dev`.
-- **M5 design constraint:** matching must be driven by DB state (e.g. a `matched_at IS NULL`
-  marker on yard_vehicles), never by the `new_vehicle_ids` an already-committed ingestion
-  returned. Otherwise a crash between commit and enqueue loses alerts on redelivery.
+
+## Matching and alerts
+
+```
+match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
+  → services.matching: unmatched cars, then unmatched parts → notifications + notification_matches
+  → send_alert_emails → services.alerts: claim → send → mark emailed
+```
+
+- Work is found through **`matched_at IS NULL`** on `yard_vehicles` and `wanted_parts`, never
+  from the `new_vehicle_ids` ingestion returned. Otherwise a crash between commit and enqueue
+  loses alerts on redelivery.
+- Markers are cleared when a car's year/make/model/body changes or it reappears, when a part's
+  criteria or `is_active` change, and when its owner's location or radius changes. Clear part
+  markers only with `matching.request_rematch` (a SQL UPDATE), not by assigning `None`.
+- Saving a part or location also matches it right away in the request; a failure there is logged
+  and left to the sweep. The API never talks to Celery.
+- Anything else that changes what matches (moving a model's platform in `catalog.yaml`,
+  re-activating a yard) doesn't clear markers yet.
+- One `notifications` row per user and car; `notification_matches` lists the parts it could
+  supply. Editing a part drops its unsent reasons, and keeps the ones already emailed.
+- All of a user's waiting cars go in **one email**, each described in full (the owner asked for
+  this, so don't cap the list). Nothing is sent for cars that have left,
+  paused parts, or users with email alerts off (turning them back on sends what's waiting).
+- **At most once:** `email_claimed_at` is committed before sending. It's released only if the
+  email definitely wasn't sent (`services/mailer.py` classifies SMTP errors). Claimed with no
+  `emailed_at` means the outcome is unknown, and it's deliberately not retried.
+- Engine criteria are always `unconfirmed`, because raw engine text isn't resolved.
 
 ## Auth (how it fits together)
 
@@ -198,7 +223,7 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
 - [x] M2 auth + users + location
 - [x] M3 yards + vehicles + FakeYardAdapter + ingestion
 - [x] M4 wanted list CRUD
-- [ ] M5 matching + alerts + email
+- [x] M5 matching + alerts + email
 - [ ] M6 dashboard, map, match feed UI
 - [ ] M7 seed, polish, README screenshots
 
@@ -207,8 +232,8 @@ beat (every INGEST_INTERVAL_SECONDS) → ingest_all_yards → ingest_yard(yard_i
 - Auth: 15-min access JWT held in memory; refresh token in an httpOnly cookie, stored hashed
   in `refresh_tokens` (revocable). Passwords hashed with argon2 (`pwdlib`).
 - New or edited wanted parts are immediately matched against current inventory (backfill).
-- Email is sent immediately, once per notification (`notifications.emailed_at`). The sender
-  is designed so a digest can be added later.
+- Email is sent immediately, once per notification (`notifications.emailed_at`), with cars that
+  are waiting at the same moment grouped into one email. A scheduled digest can be added later.
 - Unknown engine/body on a yard vehicle still matches a criterion that specifies one, flagged
   `unconfirmed`.
 - Radius is per user for now. A nullable per-wanted-part override is planned.

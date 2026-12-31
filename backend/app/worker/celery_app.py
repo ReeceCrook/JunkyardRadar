@@ -36,5 +36,11 @@ celery_app.conf.update(
             # If beat fell behind, don't queue a backlog of stale runs.
             "options": {"expires": settings.ingest_interval_seconds},
         },
+        # Safety net: picks up anything a crash or a lost message left unmatched or unsent.
+        "match-pending": {
+            "task": "app.worker.tasks.match_pending",
+            "schedule": float(settings.alert_interval_seconds),
+            "options": {"expires": settings.alert_interval_seconds},
+        },
     },
 )

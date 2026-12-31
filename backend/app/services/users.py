@@ -3,7 +3,9 @@ from sqlalchemy.orm import Session
 
 from app.db.geo import LatLng, make_point, miles_to_meters, point_to_latlng
 from app.models.user import User
+from app.models.wanted import WantedPart
 from app.models.zip_code import ZipCode
+from app.services import matching
 
 
 class UnknownZipError(Exception):
@@ -37,7 +39,11 @@ def set_location(
     user.home_zip = zip_code  # cleared when coordinates are used directly
     user.home_location = make_point(loc.lat, loc.lng)
     user.search_radius_m = miles_to_meters(radius_miles)
+    db.flush()
+    # Different yards may now be in range, for every part.
+    matching.request_rematch(db, WantedPart.user_id == user.id)
     db.commit()
+    matching.match_user_parts_now(db, user.id)
     db.refresh(user)  # reload the stored geography (WKB) for the response
     return user
 

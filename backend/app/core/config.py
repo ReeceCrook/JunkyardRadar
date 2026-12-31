@@ -42,6 +42,22 @@ class Settings(BaseSettings):
     # that persists (~45 min at the default interval) is real, not a source hiccup.
     ingest_guard_confirm_runs: int = 3
 
+    # --- Alerts -----------------------------------------------------------------------------
+    # How often beat sweeps for unmatched cars/parts and unsent emails. Ingestion also
+    # triggers a sweep, so this mostly bounds the delay after a wanted-list edit.
+    alert_interval_seconds: int = 60
+    smtp_host: str = "localhost"
+    smtp_port: int = 1025
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_starttls: bool = False
+    smtp_timeout_seconds: float = 15
+    email_from: str = "Junkyard Radar <alerts@junkyard-radar.example>"
+    # Stop retrying an email after the server has refused it this many times.
+    email_max_attempts: int = 5
+    # Base URL for links in emails.
+    frontend_url: str = "http://localhost:5173"
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
