@@ -90,7 +90,7 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 - API responses include `summary` and `covers` (models matched, clipped to the years). The
   form's live preview computes the same thing client-side from `/catalog/platforms`.
 - Other users' parts return 404, not 403. PATCH validates before mutating; criteria are
-  replaced wholesale. Hooks for M5 backfill are marked `# M5:` in `services/wanted.py`.
+  replaced wholesale.
 
 ## Inventory ingestion
 
@@ -142,7 +142,8 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
 - Anything else that changes what matches (moving a model's platform in `catalog.yaml`,
   re-activating a yard) doesn't clear markers yet.
 - One `notifications` row per user and car; `notification_matches` lists the parts it could
-  supply. Editing a part drops its unsent reasons, and keeps the ones already emailed.
+  supply. Rematching a part rebuilds its reasons for cars still in a yard; the
+  `notifications` rows stay, which is what prevents a second email.
 - All of a user's waiting cars go in **one email**, each described in full (the owner asked for
   this, so don't cap the list). Nothing is sent for cars that have left,
   paused parts, or users with email alerts off (turning them back on sends what's waiting).
@@ -150,6 +151,21 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
   email definitely wasn't sent (`services/mailer.py` classifies SMTP errors). Claimed with no
   `emailed_at` means the outcome is unknown, and it's deliberately not retried.
 - Engine criteria are always `unconfirmed`, because raw engine text isn't resolved.
+
+## Dashboard, map and match feed
+
+- `GET /matches` (filters: `wanted_part_id`, `yard` slug, `include_departed`) and
+  `GET /matches/summary` (counts per yard) read `notifications` through `services/matches.py`.
+  Only active parts and active yards count. Order is by the arrival date shown on the card.
+- Match feed filters live in the URL (`?part=&yard=&departed=1&page=`), so the map can link in.
+- Query keys: anything that changes the wanted list or location invalidates `matchesKey`.
+  Matches also refetch every minute, since cars arrive on their own.
+- The map uses **Leaflet directly** (`features/map/YardMap.tsx`, lazy-loaded). Don't add
+  `react-leaflet`: its licence (Hippocratic) isn't a standard open-source one. Everything on the
+  map is also in the yard list beside it, and pins work by keyboard.
+- Tiles come from OpenStreetMap: free, no key, attribution required, no uptime promise, and not
+  meant for busy commercial sites. Swap them with `VITE_TILE_URL` / `VITE_TILE_ATTRIBUTION`.
+- A yard's `arrived_on` is a plain date. Format it in UTC (`arrivalDay`), or it shows a day early.
 
 ## Auth (how it fits together)
 
@@ -224,7 +240,7 @@ match_pending (after each ingestion + every ALERT_INTERVAL_SECONDS)
 - [x] M3 yards + vehicles + FakeYardAdapter + ingestion
 - [x] M4 wanted list CRUD
 - [x] M5 matching + alerts + email
-- [ ] M6 dashboard, map, match feed UI
+- [x] M6 dashboard, map, match feed UI
 - [ ] M7 seed, polish, README screenshots
 
 ## Decisions (agreed 2026-11-29)
