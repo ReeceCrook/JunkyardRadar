@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 514 parts for 1970–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 627 parts for 1969–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -89,6 +89,16 @@ which gave 89 of them later years as well.
   left out. That only ever makes a claim narrower than the book's.
 - Left out: rows for one model only (so most Fury and all Imperial-only parts), export gearboxes,
   housing 3507246, whose years clash with its replacement, and C-body rear springs.
+
+**The fourth batch** (2026-12-31) is the 1969 car book, plus the 1970–72 heavy-duty springs the
+third batch had skipped. It works the same way, with these differences:
+
+- The program agreed on 172 of the 181 rows it was given. Seven differed: six because it merged
+  Canadian or export rows (left out here) or a car line with no such engine, one a misread. Two it
+  couldn't isolate. All nine were checked by eye again. The two axle ratio charts were read twice.
+  The spring rows added late (1969 heavy-duty convertible and 1970–72) were checked by eye only.
+- The Barracuda was still an A-body in 1969, and has its own column.
+- The axle pages warn that some early 1969 cars have 1968 axles. The affected parts say so.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
