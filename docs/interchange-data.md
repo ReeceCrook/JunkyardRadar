@@ -2,8 +2,8 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 1527 parts for 1955–74 Chrysler Corp. cars
-and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
+The shared library (`backend/data/interchange.yaml`) has 1885 parts for 1955–74 Chrysler Corp. cars,
+1978–81 Dodge light trucks and 1960–65 Ramblers, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
 ## Usable
@@ -16,7 +16,7 @@ this page is what was looked at, and how to fill the library properly.
 
 ### Factory parts books online
 
-Found 2026-12-31 from the sites' listings. **Only the MyMopar car, interchange and 1978–81 truck books have been opened.** No page read
+Found 2026-12-31 from the sites' listings. **Only the MyMopar car, interchange, 1978–81 truck and Rambler books have been opened.** No page read
 stated that the maker gave permission, so take facts from them and don't copy or host pages.
 
 | Makes | Years | Where |
@@ -24,7 +24,7 @@ stated that the maker gave permission, so take facts from them and don't copy or
 | Chrysler, Dodge, Plymouth | 1955–1974, a book per year or two | [MyMopar](https://mymopar.com/parts-manuals/) |
 | "Mopar parts interchange manual" | 1950–1965 | MyMopar. **Don't use:** see below |
 | Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
-| Rambler | 1960–1965 | MyMopar |
+| Rambler | 1960–1965 | MyMopar. The scan stops after the clutch group |
 | Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/). Its page says only paying members ($35 a year) can open the book |
 | Buick | 1940–1972 | same |
 | Pontiac | 1961–1962 | same |
@@ -201,6 +201,18 @@ read the other 32, which were checked by eye again. The model codes in every row
   wrong), the Crown Imperial limousine, and rows whose text and columns disagree.
 - The Plymouth Plaza (1954–58) was added to the catalog.
 - A part that changed mid-year says "Early car" or "Later car" and names the other number.
+
+**The sixteenth batch** (2026-12-31) is American Motors' own 1960–65 Rambler book: 358 parts, with slugs that
+start `amc-`. A program found 323 of the numbers in the scanned text of the cited page, and their rows were
+compared; it couldn't read the other 35, which were checked by eye again at a larger size.
+
+- The scan stops after group 5 (clutch), so there are no Rambler axles, brakes, steering or transmissions.
+- Rows name a year and a series: 01 is the American, 10 the Six (1960) or Classic, 20 the Rebel V8 (1960) or
+  Classic V8 (1961), 80 the Ambassador. The book says 65 10 rows also fit the 1965 Marlin unless noted,
+  so the Marlin is listed there, except on 199 six rows, because the model chart gives it no 199.
+- Canadian, export and right-hand-drive rows are left out, and so are the 196 six crankshafts, which split
+  by transmission and engine code.
+- RAMBLER is an alias of AMC in the catalog, because yards may use either.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
