@@ -538,8 +538,11 @@ makes:
           - { years: [1971, 1974], platform: MOPAR-B }
           - { years: [1975, 1978], platform: MOPAR-B }
           - { years: [2006, 2023], platform: MOPAR-LX }
+      # The name skipped 1960-64. Royal, Custom Royal and Sierra: en.wikipedia.org and the 1959
+      # parts book, checked 2026-12-31. The Sierra was the wagon series.
       - name: Coronet
         generations:
+          - { years: [1949, 1959] }
           - { years: [1965, 1976], platform: MOPAR-B }
       - name: Polara
         generations:
@@ -554,6 +557,16 @@ makes:
           - { years: [1969, 1973] }
           - { years: [1974, 1978] }
           - { years: [1990, 1992] }
+      - name: Royal
+        generations:
+          - { years: [1954, 1959] }
+      - name: Custom Royal
+        generations:
+          - { years: [1955, 1959] }
+      - name: Sierra
+        aliases: [CUSTOM SIERRA]
+        generations:
+          - { years: [1957, 1959] }
       - name: Super Bee
         aliases: [SUPERBEE]
         generations:
@@ -562,10 +575,37 @@ makes:
         generations:
           - { years: [1970, 1974], platform: MOPAR-E }
           - { years: [2008, 2023], platform: MOPAR-LC }
+      # Full-size 1960-61 and mid-size 1962 Darts aren't A-bodies (1961 and 1962 model charts).
       - name: Dart
+        aliases: [DART SENECA, DART PIONEER, DART PHOENIX]
         generations:
+          - { years: [1960, 1961] }
+          - { years: [1962, 1962] }
           - { years: [1963, 1976], platform: MOPAR-A }
           - { years: [2013, 2016] }
+      # 1960 only (1960 and 1961 parts books' model charts).
+      - name: Matador
+        generations:
+          - { years: [1960, 1960] }
+      # The Valiant-based compact; 1955-59 "Lancer" was only a hardtop trim name. 1961-62 model
+      # charts in the parts books; 1985-89 from en.wikipedia.org, checked 2026-12-31.
+      - name: Lancer
+        generations:
+          - { years: [1961, 1962], platform: MOPAR-A }
+          - { years: [1985, 1989] }
+      # Sold as the Dart 330 and Dart 440 in 1962. Years from the 1962-65 parts books' model charts.
+      - name: "330"
+        aliases: [DART 330]
+        generations:
+          - { years: [1962, 1964] }
+      - name: "440"
+        aliases: [DART 440]
+        generations:
+          - { years: [1962, 1964] }
+      - name: "880"
+        aliases: [CUSTOM 880]
+        generations:
+          - { years: [1962, 1965] }
       - name: Demon
         generations:
           - { years: [1971, 1972], platform: MOPAR-A }
@@ -579,6 +619,12 @@ makes:
           - { years: [1957, 1971] }
           - { years: [1972, 1980] }
           - { years: [1984, 1989] }
+      # The flat-fender Power Wagon: US sales 1946-68 (en.wikipedia.org, checked 2026-12-31). W100 and
+      # W200 trucks wore the same badge from 1957, so a 1957-on "Power Wagon" listing may be one of those.
+      - name: Power Wagon
+        aliases: [WDX, WM300, W300M]
+        generations:
+          - { years: [1946, 1968] }
       - name: W100
         aliases: [W-100]
         generations:
@@ -703,6 +749,19 @@ makes:
           - { years: [1954, 1961] }
           - { years: [1962, 1964] }
           - { years: [1965, 1970], platform: MOPAR-B }
+      # Plaza 1954-58 and Suburban as a wagon series of its own 1956-61 (en.wikipedia.org, checked 2026-12-31).
+      - name: Suburban
+        aliases: [CUSTOM SUBURBAN, DELUXE SUBURBAN, SPORT SUBURBAN]
+        generations:
+          - { years: [1956, 1961] }
+      # 1954-64 (en.wikipedia.org, checked 2026-12-31; 1961-64 also in the parts books).
+      - name: Plaza
+        generations:
+          - { years: [1954, 1958] }
+      - name: Savoy
+        generations:
+          - { years: [1954, 1961] }
+          - { years: [1962, 1964] }
       - name: Satellite
         generations:
           - { years: [1965, 1974], platform: MOPAR-B }
@@ -756,6 +815,17 @@ makes:
           - { years: [1969, 1973] }
           - { years: [1974, 1978] }
           - { years: [1979, 1996] }
+      # Windsor 1939-61 and Saratoga 1939-52 and 1957-60 in the US (en.wikipedia.org, checked
+      # 2026-12-31).
+      - name: Windsor
+        generations:
+          - { years: [1939, 1942] }
+          - { years: [1946, 1961] }
+      - name: Saratoga
+        generations:
+          - { years: [1939, 1942] }
+          - { years: [1946, 1952] }
+          - { years: [1957, 1960] }
       # Its own make when new; the parts books list it with Chrysler.
       - name: Imperial
         aliases: [IMPERIAL LEBARON]
@@ -768,6 +838,25 @@ makes:
       - name: Sebring
         generations:
           - { years: [1995, 2010] }
+
+  # Model years from en.wikipedia.org, checked 2026-12-31. The 1961 cars had no series name.
+  - name: DeSoto
+    models:
+      - name: Firedome
+        generations:
+          - { years: [1952, 1959] }
+      - name: Fireflite
+        generations:
+          - { years: [1955, 1960] }
+      - name: Adventurer
+        generations:
+          - { years: [1956, 1960] }
+      - name: Firesweep
+        generations:
+          - { years: [1957, 1959] }
+      - name: DeSoto
+        generations:
+          - { years: [1961, 1961] }
 
   - name: Jeep
     models:
@@ -799,8 +888,37 @@ makes:
           - { years: [2002, 2012] }
 
   - name: AMC
-    aliases: [AMERICAN MOTORS]
+    aliases: [AMERICAN MOTORS, RAMBLER]
     models:
+      # Rambler was American Motors' own brand. 1960-65 names from its factory parts book; the wider
+      # years from en.wikipedia.org, checked 2026-12-31. The Rebel name was also a 1966 Classic trim.
+      - name: Rambler American
+        aliases: [AMERICAN]
+        generations:
+          - { years: [1958, 1960] }
+          - { years: [1961, 1963] }
+          - { years: [1964, 1969] }
+      - name: Rambler Six
+        aliases: ["6", SIX, "RAMBLER 6"]
+        generations:
+          - { years: [1956, 1960] }
+      - name: Rebel
+        aliases: [RAMBLER REBEL]
+        generations:
+          - { years: [1957, 1960] }
+          - { years: [1967, 1970] }
+      - name: Rambler Classic
+        aliases: [CLASSIC]
+        generations:
+          - { years: [1961, 1966] }
+      - name: Ambassador
+        aliases: [RAMBLER AMBASSADOR]
+        generations:
+          - { years: [1958, 1974] }
+      - name: Marlin
+        aliases: [RAMBLER MARLIN]
+        generations:
+          - { years: [1965, 1967] }
       - name: Javelin
         generations:
           - { years: [1968, 1974] }

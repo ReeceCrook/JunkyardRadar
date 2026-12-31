@@ -2,8 +2,8 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 788 parts for 1967–74 Chrysler Corp. cars
-and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
+The shared library (`backend/data/interchange.yaml`) has 2025 parts for 1955–74 Chrysler Corp. cars,
+1947–56 Power Wagons, 1978–81 Dodge light trucks and 1960–65 Ramblers, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
 ## Usable
@@ -16,7 +16,7 @@ this page is what was looked at, and how to fill the library properly.
 
 ### Factory parts books online
 
-Found 2026-12-31 from the sites' listings. **Only the MyMopar car, interchange and 1978–81 truck books have been opened.** No page read
+Found 2026-12-31 from the sites' listings. **Only the MyMopar books below have been opened.** No page read
 stated that the maker gave permission, so take facts from them and don't copy or host pages.
 
 | Makes | Years | Where |
@@ -24,7 +24,7 @@ stated that the maker gave permission, so take facts from them and don't copy or
 | Chrysler, Dodge, Plymouth | 1955–1974, a book per year or two | [MyMopar](https://mymopar.com/parts-manuals/) |
 | "Mopar parts interchange manual" | 1950–1965 | MyMopar. **Don't use:** see below |
 | Dodge trucks | 1948–56 Power Wagon, 1978–81 | MyMopar |
-| Rambler | 1960–1965 | MyMopar |
+| Rambler | 1960–1965 | MyMopar. The scan stops after the clutch group |
 | Chevrolet | 1946–1976 | [Automotive History Preservation Society](https://autohistorypreservationsociety.org/factory-documents/). Its page says only paying members ($35 a year) can open the book |
 | Buick | 1940–1972 | same |
 | Pontiac | 1961–1962 | same |
@@ -113,6 +113,118 @@ each group of cars instead of marking columns, so its layout is easier to read.
 **The sixth batch** (2026-12-31) is the 1967 car book, in the same layout as 1968. The program
 confirmed the printed column for 185 of the 189 rows; the other four were checked by eye again.
 Left out: the A-745 gearbox for 1967 A-body sixes, because the book's wording may mean export only.
+
+**The seventh batch** (2026-12-31) is the 1966 car book, in the same layout. The program confirmed
+the printed column for 195 of the 200 rows; the other five were checked by eye again.
+
+- Someone corrected this copy by hand. The printed numbers were used and the handwriting ignored. A
+  crossed-out number was still the one fitted when the car was new.
+- The new numbers were searched for in the 1967 to 1972 books. That added 1967 to 1969 for four wagon
+  springs and 1967 for a wheel, each read by eye. Three four-speeds appear only in the 1967 book's number index, which
+  doesn't say what they fit, so they stay 1966 only.
+- Some wagon springs swap sides: the same number is the left one on one car and the right on another.
+  The side is in each entry's note, not in the name.
+- **Correction to 1966 and 1967:** the model charts (1966 INF-6 to INF-8, 1967 INF-6 and INF-7) show the
+  Satellite was V8 only and never a station wagon until 1968, and that the Belvedere also came as a convertible.
+  43 six-cylinder and wagon claims for the Satellite were removed and the missing Belvedere convertibles
+  added. Check each year's model chart before entering its book.
+
+**The eighth batch** (2026-12-31) is the 1965 car book, in the same layout. The program confirmed the
+printed column for 172 of the 177 rows; the other five were checked by eye again.
+
+- Read with its own model chart: no Charger yet, the Satellite was V8 only, and the wagons were Fury,
+  Polara, Newport and New Yorker. The Dodge Custom 880 was added with the eleventh batch.
+- Front disc brakes on the big cars are listed for police Fury and Polara only.
+- Left out: gearbox numbers marked "cancelled", Plymouth-only and Dodge police springs, and springs
+  2585237 and 2585582 for 383 and 413 cars, because the page doesn't say which car line.
+
+**The ninth batch** (2026-12-31) is the 1964 car book. It has three columns, not four: Valiant and
+Dart, Plymouth and Dodge, Chrysler and Imperial. The program confirmed the printed column for 164 of the
+172 rows; the other eight were checked by eye again.
+
+- In 1964 the Fury and Polara were mid-size cars, so they share parts with the Belvedere, not with the
+  Chrysler. The Savoy, Dodge 330, 440 and 880 were added with the eleventh batch.
+- Which body styles each car came in was read from the book's own model and trim charts.
+- Imperial numbers from 1964 that the 1965 and 1966 books repeat were added for those years too.
+- "300-K only" and "Polara 500" are check notes, because the catalog has one 300 and one Polara.
+
+**The tenth batch** (2026-12-31) is the 1963 car book, in the same three columns as 1964. The program
+confirmed the printed column for 156 of the 162 rows; the other six were checked by eye again.
+
+- "Suburban" in this book means a station wagon. The Valiant and Dart were six-cylinder only.
+- Several rear springs differ from side to side, and the sides are swapped between the Valiant and the
+  Dart, so each entry says which side it is.
+- Rows that leave out the Polara 500 carry "Not a Polara 500" on the Polara entry.
+
+**The eleventh batch** (2026-12-31) is the 1962 car book. The program confirmed the printed column for
+147 of the 164 rows; the other 17 were checked by eye again.
+
+- The catalog gained the Plymouth Savoy, the Dodge Lancer, the 1960–62 Dart, and the Dodge 330, 440 and
+  880. The 1963 and 1964 pages were read again for them, and the 1965 Custom 880 was added.
+- In 1965 the Custom 880 is code D2-H. It's listed where a row covers every D2 car or the D2 wagons, not
+  where a row is limited to the 318, a police car or the plain Polara.
+- The 1962 Dart was a mid-size car and shares no A-body parts. The A-body Dodge that year was the Lancer.
+- Some rows cover only the Newport or only the New Yorker wagon. Those say so on the Town & Country entry.
+
+**The twelfth batch** (2026-12-31) is the 1961 car book, in five columns: Valiant, Plymouth, DeSoto,
+Chrysler and Imperial. The program confirmed the printed columns for 112 of the 121 rows; the other nine
+were checked by eye again.
+
+- This book has no Dodge column, so no 1961 Dodge is claimed, even where the 1962 book suggests one.
+- The scan has no text page for the front sway bar, so 1961 sway bars are missing.
+- The catalog gained DeSoto, the Chrysler Windsor and the Chrysler Saratoga.
+
+**The thirteenth batch** (2026-12-31) is the 1960 car book. It's laid out differently: one part number
+per row, with a "60" under each make. The program confirmed the makes for 99 of the 104 numbers; the other
+five were checked by eye again.
+
+- Codes such as PC1 or PD4 narrow a make to one series. A row without codes means every car of that make.
+- "PC3-300" is the 300-F. It's listed with the New Yorker (PC3) rows, except where the book gives the 300
+  its own row or where the front brake plates suggest it differs.
+- Where two rows disagree about a Dodge, only the narrower claim is entered.
+- The Valiant isn't in this book, so there's no 1960 Valiant yet.
+
+**The fourteenth batch** (2026-12-31) is the 1959 car book, laid out like 1960's. The program confirmed the
+makes for 101 of the 132 numbers; the other 31 were checked by eye again and all matched.
+
+- The Plymouth Suburban (1956–61) and Dodge Sierra (1957–59) were wagon models of their own, so they're
+  separate in the catalog. This batch also gives the Suburban its 1960 and 1961 parts.
+- "MC3-300" is the 300-E. The Adventurer takes the Fireflite (MS3) rows unless the book names it.
+- Rear springs for cars with the optional air suspension are left out.
+
+**The fifteenth batch** (2026-12-31) is the 1955–58 car book: one part number per row, with years such as
+"57-58" under each make. The program confirmed the makes and years for 172 of the 204 numbers; it couldn't
+read the other 32, which were checked by eye again. The model codes in every row were compared too.
+
+- Model codes run from P26 to LY1; the book's own model chart gives the cars behind them.
+- Left out: leaf, coil and torsion springs (split by body, side and serial number, so too easy to get
+  wrong), the Crown Imperial limousine, and rows whose text and columns disagree.
+- The Plymouth Plaza (1954–58) was added to the catalog.
+- A part that changed mid-year says "Early car" or "Later car" and names the other number.
+
+**The sixteenth batch** (2026-12-31) is American Motors' own 1960–65 Rambler book: 358 parts, with slugs that
+start `amc-`. A program found 323 of the numbers in the scanned text of the cited page, and their rows were
+compared; it couldn't read the other 35, which were checked by eye again at a larger size.
+
+- The scan stops after group 5 (clutch), so there are no Rambler axles, brakes, steering or transmissions.
+- Rows name a year and a series: 01 is the American, 10 the Six (1960) or Classic, 20 the Rebel V8 (1960) or
+  Classic V8 (1961), 80 the Ambassador. The book says 65 10 rows also fit the 1965 Marlin unless noted,
+  so the Marlin is listed there, except on 199 six rows, because the model chart gives it no 199.
+- Canadian, export and right-hand-drive rows are left out, and so are the 196 six crankshafts, which split
+  by transmission and engine code.
+- RAMBLER is an alias of AMC in the catalog, because yards may use either.
+
+**The seventeenth batch** (2026-12-31) is the Dodge Power Wagon parts list of April 1956: 140 parts. A program
+found 97 of the numbers both on the cited page and in the book's own numerical index, and 41 in one of the
+two. The other two were checked by eye.
+
+- The book lists only the Power Wagon, so these entries match one model over several years. Nothing is
+  claimed about military WC trucks or other Dodge trucks, even where they look alike.
+- Rows name a series, not a year: WDX is 1947–48, B-1 1948–49, B-2 1950, B-3 1951–53, B-4 1953, C-1 1954 and
+  C-3 1955–56 (page INF-2). The book gives no 1946, so none is claimed.
+- Where a part changed at a serial or engine number, the entry says so.
+
+Every free book found on MyMopar has now been read.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.

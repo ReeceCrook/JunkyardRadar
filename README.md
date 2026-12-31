@@ -42,7 +42,7 @@ with a year range and, optionally, a body style or engine.
 **Part library.** Record which vehicles carry the same part, and link it to your wanted list to
 watch for all of them. Every entry names its source, and each match says who claims it fits and
 what to check. You can share a part, and other users then confirm or dispute each vehicle; a
-shared claim counts as unconfirmed until two others agree. The library ships with 788 parts for 1967–74 Chrysler, Dodge and Plymouth cars and 1978–81 Dodge trucks, read from factory books, plus an invented sample in the demo: see
+shared claim counts as unconfirmed until two others agree. The library ships with 2025 parts for 1955–74 Chrysler, DeSoto, Dodge and Plymouth cars, 1947–56 Power Wagons, 1960–65 Ramblers and 1978–81 Dodge trucks, read from factory books, plus an invented sample in the demo: see
 [where the data can come from](docs/interchange-data.md).
 
 **Number lookup.** Enter the number off a casting, a tag or a parts book to see every car the part
