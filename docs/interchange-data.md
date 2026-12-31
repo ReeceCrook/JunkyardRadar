@@ -2,7 +2,7 @@
 
 Checked 2026-12-31. This is an engineering summary, not legal advice.
 
-The shared library (`backend/data/interchange.yaml`) has 788 parts for 1967–74 Chrysler Corp. cars
+The shared library (`backend/data/interchange.yaml`) has 862 parts for 1966–74 Chrysler Corp. cars
 and 1978–81 Dodge light trucks, read by eye from the maker's parts books. No single free source covers classic vehicles broadly. The rest of
 this page is what was looked at, and how to fill the library properly.
 
@@ -113,6 +113,17 @@ each group of cars instead of marking columns, so its layout is easier to read.
 **The sixth batch** (2026-12-31) is the 1967 car book, in the same layout as 1968. The program
 confirmed the printed column for 185 of the 189 rows; the other four were checked by eye again.
 Left out: the A-745 gearbox for 1967 A-body sixes, because the book's wording may mean export only.
+
+**The seventh batch** (2026-12-31) is the 1966 car book, in the same layout. The program confirmed
+the printed column for 195 of the 200 rows; the other five were checked by eye again.
+
+- Someone corrected this copy by hand. The printed numbers were used and the handwriting ignored. A
+  crossed-out number was still the one fitted when the car was new.
+- The new numbers were searched for in the 1967 to 1972 books. That added 1967 to 1969 for four wagon
+  springs and 1967 for a wheel, each read by eye. Three four-speeds appear only in the 1967 book's number index, which
+  doesn't say what they fit, so they stay 1966 only.
+- Some wagon springs swap sides: the same number is the left one on one car and the right on another.
+  The side is in each entry's note, not in the name.
 
 Not found free: Oldsmobile, Cadillac, most Pontiac, Jeep, 1973–79 Ford, 1972–77 Dodge trucks.
 Imports weren't searched properly.
