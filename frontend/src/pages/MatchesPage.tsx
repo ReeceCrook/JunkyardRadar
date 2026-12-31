@@ -4,6 +4,7 @@ import { useMatches } from '@/api/matches';
 import { useWantedParts } from '@/api/wanted';
 import { useYards } from '@/api/yards';
 import { FormError, SelectField } from '@/components/form';
+import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
 import { countOf } from '@/features/matches/format';
 import { MatchCard } from '@/features/matches/MatchCard';
@@ -48,7 +49,7 @@ export function MatchesPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold">Matches</h1>
+      <PageHeading>Matches</PageHeading>
       <div className="mt-4 mb-6 flex flex-wrap items-end gap-4">
         <SelectField
           label="Part"

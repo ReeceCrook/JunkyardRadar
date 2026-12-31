@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router';
 
 import { useMe } from '@/api/me';
 import { LocationForm } from '@/features/settings/LocationForm';
+import { PageHeading } from '@/components/PageHeading';
 
 export function OnboardingPage() {
   const { data: user } = useMe();
@@ -10,7 +11,7 @@ export function OnboardingPage() {
 
   return (
     <section className="max-w-lg">
-      <h1 className="text-2xl font-semibold">Where&apos;s your garage?</h1>
+      <PageHeading>Where’s your garage?</PageHeading>
       <p className="mt-2 mb-6 text-stone-600">
         We&apos;ll watch yards within your search radius and tell you when a donor car for something
         on your wanted list shows up.

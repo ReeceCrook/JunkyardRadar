@@ -40,7 +40,7 @@ export function Layout() {
               ))}
             </nav>
           )}
-          <div className="ml-auto flex items-center gap-4">
+          <div className="ml-auto flex max-w-full min-w-0 items-center gap-4">
             <HealthBadge />
             <UserMenu />
           </div>

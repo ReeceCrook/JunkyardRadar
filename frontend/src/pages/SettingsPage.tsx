@@ -3,6 +3,7 @@ import { type SubmitEvent, useState } from 'react';
 import { type User, useMe, useUpdateMe } from '@/api/me';
 import { Field, FormError, SubmitButton } from '@/components/form';
 import { LocationForm } from '@/features/settings/LocationForm';
+import { PageHeading } from '@/components/PageHeading';
 
 export function SettingsPage() {
   const { data: user } = useMe();
@@ -10,7 +11,7 @@ export function SettingsPage() {
 
   return (
     <div className="max-w-lg space-y-10">
-      <h1 className="text-2xl font-semibold">Settings</h1>
+      <PageHeading>Settings</PageHeading>
       <section>
         <h2 className="mb-4 text-lg font-semibold">Location &amp; radius</h2>
         <LocationForm user={user} submitLabel="Save location" />

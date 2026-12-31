@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError } from '@/api/errors';
 import { useCreateWantedPart, useUpdateWantedPart, useWantedPart } from '@/api/wanted';
 import { FormError } from '@/components/form';
+import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
 import { WantedPartForm } from '@/features/wanted/WantedPartForm';
 
@@ -20,7 +21,7 @@ function Header({ title }: { title: string }) {
       <Link to="/wanted" className="text-sm text-amber-700 underline">
         ← Wanted list
       </Link>
-      <h1 className="mt-1 text-2xl font-semibold">{title}</h1>
+      <PageHeading className="mt-1">{title}</PageHeading>
     </div>
   );
 }

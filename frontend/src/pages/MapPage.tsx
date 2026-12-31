@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useMe } from '@/api/me';
 import { useYardsWithMatches } from '@/api/yards';
 import { FormError } from '@/components/form';
+import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
 import { countOf, formatMiles } from '@/features/matches/format';
 
@@ -22,7 +23,7 @@ export function MapPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold">Map</h1>
+      <PageHeading>Map</PageHeading>
       {user && (
         <p className="mt-1 mb-4 text-sm text-stone-600">
           Yards within {user.search_radius_miles} miles of home. The number on each is how many cars
