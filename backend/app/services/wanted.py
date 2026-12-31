@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.models.user import User
 from app.models.wanted import WantedPart, WantedPartCriterion
+from app.services import matching
 from app.services.catalog import MIN_YEAR, CatalogIndex, CoveredModel, max_year
 
 MAX_PARTS_PER_USER = 200
@@ -147,7 +148,7 @@ def create_part(
     )
     db.add(part)
     db.commit()
-    # M5: matching runs for this part here (backfill against current inventory).
+    matching.match_user_parts_now(db, user.id)  # against cars already in the yards
     return get_part(db, user, part.id)
 
 
@@ -182,8 +183,13 @@ def update_part(
     if replace_criteria:
         assert criteria is not None
         part.criteria = _build(criteria)  # delete-orphan cascade removes the old rows
+    rematch = replace_criteria or "is_active" in fields_set
+    if rematch:
+        db.flush()
+        matching.request_rematch(db, WantedPart.id == part.id)
     db.commit()
-    # M5: re-run matching for this part when criteria or is_active changed.
+    if rematch:
+        matching.match_user_parts_now(db, user.id)
     return get_part(db, user, part.id)
 
 

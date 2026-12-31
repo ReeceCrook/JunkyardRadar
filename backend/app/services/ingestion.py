@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from sqlalchemy import Boolean, func, literal_column, select, text, update
+from sqlalchemy import Boolean, case, func, literal_column, null, or_, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.dml import ReturningInsert
@@ -52,6 +52,14 @@ _REFRESHED_COLUMNS = (
     "raw_engine", "vin", "color", "row_label", "stall", "photo_url", "arrived_on",
     "last_seen_run_id",
 )  # fmt: skip
+
+# Columns that decide which wanted parts a car matches.
+_MATCHED_COLUMNS = (
+    YardVehicle.year,
+    YardVehicle.make_id,
+    YardVehicle.model_id,
+    YardVehicle.body_style_id,
+)
 
 
 class IngestionGuardError(Exception):
@@ -261,6 +269,18 @@ def _apply(db: Session, yard: Yard, feed: list[SourceVehicle], now: datetime) ->
                 "last_seen_at": func.greatest(YardVehicle.last_seen_at, ex.last_seen_at),
                 # A car that reappears (a source glitch) is active again, not new.
                 "removed_at": None,
+                # Match it again if it now reads as a different vehicle, or was away (parts
+                # added meanwhile haven't seen it). Users already alerted aren't alerted again.
+                "matched_at": case(
+                    (
+                        or_(
+                            YardVehicle.removed_at.is_not(None),
+                            *(col.is_distinct_from(ex[col.key]) for col in _MATCHED_COLUMNS),
+                        ),
+                        null(),
+                    ),
+                    else_=YardVehicle.matched_at,
+                ),
             },
         ).returning(YardVehicle.id, literal_column("xmax = 0", Boolean).label("inserted"))
         new_ids.extend(row.id for row in db.execute(upsert) if row.inserted)

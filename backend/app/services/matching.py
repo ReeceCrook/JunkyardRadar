@@ -1,0 +1,251 @@
+"""Match cars in yards against wanted parts and record notifications.
+
+Work is found through database markers, never handed over in memory, so anything
+interrupted is picked up by the next sweep:
+
+- `yard_vehicles.matched_at IS NULL`: a car nobody's list has been checked against.
+- `wanted_parts.matched_at IS NULL`: a new or edited part (or its owner moved), to be
+  checked against the cars already in the yards.
+
+A car arriving while a part is being added can't slip between the two. Both are committed
+before they're matched, so whichever is matched second sees the other.
+
+Each batch locks its rows, records matches and sets the markers in one transaction. Edits
+clear the marker with a SQL UPDATE (`request_rematch`), which waits for that lock, so a
+batch working from old criteria can't overwrite the request.
+"""
+
+import logging
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import datetime
+
+from sqlalchemy import (
+    ColumnElement,
+    Function,
+    Null,
+    and_,
+    delete,
+    exists,
+    func,
+    null,
+    or_,
+    select,
+    update,
+)
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from app.models.catalog import ModelGeneration
+from app.models.notification import Notification, NotificationMatch
+from app.models.user import User
+from app.models.wanted import WantedPart, WantedPartCriterion
+from app.models.yard import Yard, YardVehicle
+
+logger = logging.getLogger(__name__)
+
+VEHICLE_BATCH = 500
+PART_BATCH = 200
+
+
+@dataclass
+class MatchingResult:
+    vehicles: int = 0
+    parts: int = 0
+    notifications: int = 0
+
+
+def match_pending(db: Session) -> MatchingResult:
+    """Match everything outstanding. Commits after every batch."""
+    result = MatchingResult()
+    while ids := _lock_vehicles(db):
+        result.notifications += _record_matches(db, YardVehicle.id.in_(ids))
+        db.execute(
+            update(YardVehicle)
+            .where(YardVehicle.id.in_(ids))
+            .values(matched_at=func.now())
+            .execution_options(synchronize_session=False)
+        )
+        db.commit()
+        result.vehicles += len(ids)
+    while batch := _match_part_batch(db):
+        result.parts += batch.parts
+        result.notifications += batch.notifications
+    db.rollback()  # end the transaction the last, empty lookup opened
+    if result.vehicles or result.parts:
+        logger.info(
+            "matched %d vehicles and %d parts: %d new notifications",
+            result.vehicles, result.parts, result.notifications,
+        )  # fmt: skip
+    return result
+
+
+def match_user_parts_now(db: Session, user_id: int) -> None:
+    """Match a user's outstanding parts straight after they saved a change.
+
+    The change is already committed, so a failure here mustn't look like a failed save:
+    the marker is still set and the next sweep retries.
+    """
+    try:
+        while _match_part_batch(db, user_id=user_id):
+            pass
+        db.commit()
+    except SQLAlchemyError:
+        db.rollback()
+        logger.exception("matching for user %s failed; the next sweep will retry", user_id)
+
+
+def request_rematch(db: Session, which: ColumnElement[bool]) -> None:
+    """Mark wanted parts as needing matching. The caller commits.
+
+    Always a SQL UPDATE: assigning None on a loaded object is a no-op if it was loaded
+    as None, and would miss a batch that set the marker in the meantime.
+    """
+    _set_part_marker(db, which, null())
+
+
+def _set_part_marker(
+    db: Session, which: ColumnElement[bool], value: Null | Function[datetime]
+) -> None:
+    db.execute(
+        update(WantedPart)
+        .where(which)
+        # Not an edit by the user, so leave updated_at alone (it has an onupdate).
+        .values(matched_at=value, updated_at=WantedPart.updated_at)
+        .execution_options(synchronize_session=False)
+    )
+
+
+def _lock_vehicles(db: Session) -> Sequence[int]:
+    return db.scalars(
+        select(YardVehicle.id)
+        .join(Yard, Yard.id == YardVehicle.yard_id)
+        .where(YardVehicle.matched_at.is_(None), YardVehicle.removed_at.is_(None), Yard.is_active)
+        .order_by(YardVehicle.id)
+        .limit(VEHICLE_BATCH)
+        .with_for_update(of=YardVehicle, skip_locked=True)
+    ).all()
+
+
+def _match_part_batch(db: Session, user_id: int | None = None) -> MatchingResult | None:
+    """Match one batch of outstanding parts and commit. None when there are none."""
+    pending = [WantedPart.matched_at.is_(None), WantedPart.is_active]
+    if user_id is not None:
+        pending.append(WantedPart.user_id == user_id)
+    ids = db.scalars(
+        select(WantedPart.id)
+        .where(*pending)
+        .order_by(WantedPart.id)
+        .limit(PART_BATCH)
+        .with_for_update(skip_locked=True)
+    ).all()
+    if not ids:
+        return None
+    # An edited part may no longer match cars it used to. Drop those reasons while they're
+    # still unsent; once emailed, they're a record of what we told the user.
+    db.execute(
+        delete(NotificationMatch)
+        .where(
+            NotificationMatch.wanted_part_id.in_(ids),
+            NotificationMatch.notification_id == Notification.id,
+            Notification.email_claimed_at.is_(None),
+        )
+        .execution_options(synchronize_session=False)
+    )
+    created = _record_matches(db, WantedPart.id.in_(ids))
+    _set_part_marker(db, WantedPart.id.in_(ids), func.now())
+    db.commit()
+    return MatchingResult(parts=len(ids), notifications=created)
+
+
+def _criterion_fits_vehicle() -> ColumnElement[bool]:
+    c, v = WantedPartCriterion, YardVehicle
+    built_on_platform = exists().where(
+        ModelGeneration.model_id == v.model_id,
+        ModelGeneration.platform_id == c.platform_id,
+        ModelGeneration.year_start <= v.year,
+        or_(ModelGeneration.year_end.is_(None), ModelGeneration.year_end >= v.year),
+    )
+    return and_(
+        v.year.between(c.year_start, c.year_end),
+        or_(
+            and_(c.platform_id.is_not(None), built_on_platform),
+            and_(
+                c.make_id == v.make_id,
+                or_(c.model_id.is_(None), c.model_id == v.model_id),
+            ),
+        ),
+        # A listing that doesn't say still matches, flagged as unconfirmed below.
+        or_(
+            c.body_style_id.is_(None), v.body_style_id.is_(None), c.body_style_id == v.body_style_id
+        ),
+    )
+
+
+def _record_matches(db: Session, scope: ColumnElement[bool]) -> int:
+    """Insert notifications (and the parts behind them) for all matches within `scope`.
+
+    Returns how many notifications are new.
+    """
+    c, v = WantedPartCriterion, YardVehicle
+    # Yard engine text isn't resolved to catalog engines yet, so an engine is never confirmed.
+    unconfirmed = or_(
+        c.engine_id.is_not(None),
+        and_(c.body_style_id.is_not(None), v.body_style_id.is_(None)),
+    )
+    found = (
+        select(
+            WantedPart.user_id.label("user_id"),
+            WantedPart.id.label("part_id"),
+            v.id.label("vehicle_id"),
+            # Several criteria of one part can fit; one sure fit is enough.
+            func.bool_and(unconfirmed).label("unconfirmed"),
+        )
+        .select_from(WantedPart)
+        .join(User, User.id == WantedPart.user_id)
+        .join(c, c.wanted_part_id == WantedPart.id)
+        .join(v, _criterion_fits_vehicle())
+        .join(Yard, Yard.id == v.yard_id)
+        .where(
+            scope,
+            WantedPart.is_active,
+            v.removed_at.is_(None),
+            Yard.is_active,
+            # NULL (so no match) until the user has set a home location.
+            func.ST_DWithin(Yard.location, User.home_location, User.search_radius_m),
+        )
+        .group_by(WantedPart.user_id, WantedPart.id, v.id)
+        .subquery()
+    )
+    created = db.scalars(
+        pg_insert(Notification)
+        .from_select(
+            ["user_id", "yard_vehicle_id"],
+            select(found.c.user_id, found.c.vehicle_id)
+            .distinct()
+            # The same order everywhere, so concurrent batches can't deadlock.
+            .order_by(found.c.user_id, found.c.vehicle_id),
+        )
+        .on_conflict_do_nothing(index_elements=["user_id", "yard_vehicle_id"])
+        .returning(Notification.id)
+    ).all()
+    reasons = pg_insert(NotificationMatch).from_select(
+        ["notification_id", "wanted_part_id", "unconfirmed"],
+        select(Notification.id, found.c.part_id, found.c.unconfirmed)
+        .join(
+            found,
+            and_(
+                found.c.user_id == Notification.user_id,
+                found.c.vehicle_id == Notification.yard_vehicle_id,
+            ),
+        )
+        .order_by(Notification.id, found.c.part_id),
+    )
+    db.execute(
+        reasons.on_conflict_do_update(
+            index_elements=["notification_id", "wanted_part_id"],
+            set_={"unconfirmed": reasons.excluded.unconfirmed},
+        )
+    )
+    return len(created)
