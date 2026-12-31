@@ -30,6 +30,8 @@ from app.models.catalog import (
     ModelGeneration,
     Platform,
 )
+from app.models.wanted import WantedPart, WantedPartCriterion
+from app.services import matching
 from app.services.vehicle_resolver import normalize_key
 
 CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "catalog.yaml"
@@ -170,6 +172,17 @@ def read_catalog(path: Path = CATALOG_PATH) -> CatalogSpec:
 # --- Loading --------------------------------------------------------------------------
 
 
+def _platform_years(db: Session) -> set[tuple[int, int, int, int | None]]:
+    """Which models were on which platform, and when."""
+    g = ModelGeneration
+    rows = db.execute(
+        select(g.model_id, g.platform_id, g.year_start, g.year_end).where(
+            g.platform_id.is_not(None)
+        )
+    )
+    return {(m, p, start, end) for m, p, start, end in rows if p is not None}
+
+
 def load_catalog(db: Session, spec: CatalogSpec | None = None) -> dict[str, int]:
     spec = spec or read_catalog()
 
@@ -195,6 +208,7 @@ def load_catalog(db: Session, spec: CatalogSpec | None = None) -> dict[str, int]
     db.flush()
 
     # Aliases and generations are rebuilt from scratch.
+    platform_years_before = _platform_years(db)
     db.execute(delete(MakeAlias))
     db.execute(delete(ModelAlias))
     db.execute(delete(ModelGeneration))
@@ -263,6 +277,14 @@ def load_catalog(db: Session, spec: CatalogSpec | None = None) -> dict[str, int]
         .values(retired_at=retired)
     )
 
+    db.flush()
+    if _platform_years(db) != platform_years_before:
+        # Platform criteria cover different cars now. (Make and model criteria go by the IDs
+        # on each car, and ingestion rechecks a car when those change.)
+        matching.request_rematch(
+            db,
+            WantedPart.criteria.any(WantedPartCriterion.platform_id.is_not(None)),
+        )
     db.commit()
     return {
         "makes": len(spec.makes),
