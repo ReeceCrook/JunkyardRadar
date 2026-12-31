@@ -55,6 +55,24 @@ export function useSaveLibraryPart(id: number | null) {
   });
 }
 
+/** Say whether someone else's shared fitment is right. Null takes the vote back. */
+export function useVoteOnFitment() {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: async (vote: { partId: number; fitmentId: number; fits: boolean | null }) => {
+      const { error, response } = await api.PUT(
+        '/api/v1/interchange-parts/{part_id}/fitments/{fitment_id}/vote',
+        {
+          params: { path: { part_id: vote.partId, fitment_id: vote.fitmentId } },
+          body: { fits: vote.fits },
+        },
+      );
+      if (!response.ok) throw toApiError(response.status, error);
+    },
+    onSuccess: invalidate,
+  });
+}
+
 export function useDeleteLibraryPart() {
   const invalidate = useInvalidate();
   return useMutation({

@@ -144,6 +144,20 @@ export function mockWanted(initial: WantedPart[] = [], library: LibraryPart[] = 
       state.requests.push({ method: 'PUT', body });
       return HttpResponse.json(state.library[0]);
     }),
+    http.put('*/api/v1/interchange-parts/:id/fitments/:fitmentId/vote', async (info) => {
+      const body = (await info.request.json()) as S['VoteIn'];
+      state.requests.push({ method: 'PUT', body });
+      const part = state.library.find((p) => p.id === Number(info.params.id));
+      if (part) {
+        part.fitments = part.fitments.map((f) => ({
+          ...f,
+          my_vote: body.fits,
+          confirm_count: body.fits === true ? 1 : 0,
+          dispute_count: body.fits === false ? 1 : 0,
+        }));
+      }
+      return HttpResponse.json(part);
+    }),
     http.delete('*/api/v1/interchange-parts/:id', () =>
       HttpResponse.json({ detail: 'Still used on your wanted list by: Axle.' }, { status: 409 }),
     ),
@@ -224,6 +238,8 @@ export function libraryPart(overrides: Partial<LibraryPart> = {}): LibraryPart {
     notes: null,
     is_sample: false,
     is_shared: false,
+    is_mine: true,
+    is_public: false,
     is_retired: false,
     fitments: [
       {
@@ -239,6 +255,9 @@ export function libraryPart(overrides: Partial<LibraryPart> = {}): LibraryPart {
         source: 'Test book, p. 1',
         source_url: null,
         check_note: 'Lug count',
+        confirm_count: 0,
+        dispute_count: 0,
+        my_vote: null,
       },
     ],
     ...overrides,

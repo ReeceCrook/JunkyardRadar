@@ -122,7 +122,8 @@ function LibraryLine({ linked }: { linked: LibraryPart }) {
   if (linked.is_retired) {
     return (
       <p className="mt-2 text-sm text-amber-800">
-        “{linked.name}” was withdrawn from the part library, so it no longer adds any vehicles.
+        “{linked.name}” is no longer in the part library or no longer shared, so it no longer adds
+        any vehicles.
       </p>
     );
   }

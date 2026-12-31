@@ -18,7 +18,7 @@ export function LibraryPartPage() {
 
   if (partId !== null && library.isPending) return <Spinner label="Loading part…" />;
   if (partId !== null && library.isError) return <FormError error={library.error} />;
-  const part = library.data?.find((p) => p.id === partId && !p.is_shared);
+  const part = library.data?.find((p) => p.id === partId && p.is_mine);
   if (partId !== null && part === undefined) return <NotFound />;
 
   return (

@@ -22,6 +22,7 @@ export function LibraryPartForm({ initial, busy, serverError, onSubmit }: Props)
   const [fitments, setFitments] = useState<FitmentDraft[]>(
     initial ? initial.fitments.map(draftFromFitment) : [emptyFitment()],
   );
+  const [isPublic, setIsPublic] = useState(initial?.is_public ?? false);
   const [localError, setLocalError] = useState<Error | null>(null);
 
   function submit(e: SubmitEvent<HTMLFormElement>) {
@@ -37,6 +38,7 @@ export function LibraryPartForm({ initial, busy, serverError, onSubmit }: Props)
       name: name.trim(),
       part_number: partNumber.trim() || null,
       notes: notes.trim() || null,
+      is_public: isPublic,
       fitments: converted.filter((f) => typeof f !== 'string'),
     });
   }
@@ -105,6 +107,28 @@ export function LibraryPartForm({ initial, busy, serverError, onSubmit }: Props)
             + Add another vehicle
           </button>
         )}
+      </div>
+
+      <div className="rounded-lg border border-stone-200 bg-white p-4">
+        <div className="flex items-start gap-2">
+          <input
+            id="library-share"
+            type="checkbox"
+            className="mt-1"
+            aria-describedby="library-share-help"
+            checked={isPublic}
+            onChange={(e) => {
+              setIsPublic(e.target.checked);
+            }}
+          />
+          <label htmlFor="library-share" className="font-medium">
+            Share with other users
+          </label>
+        </div>
+        <p id="library-share-help" className="mt-1 text-sm text-stone-600">
+          Everyone can then see it, get matches from it, and say whether each vehicle fits. Your
+          name isn&apos;t shown, but your notes and sources are, so leave out personal details.
+        </p>
       </div>
 
       <FormError error={localError ?? serverError} />

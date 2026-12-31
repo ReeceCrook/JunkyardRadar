@@ -55,10 +55,13 @@ function LibraryCard({ part }: { part: LibraryPart }) {
           )}
           {part.notes && <p className="text-sm text-stone-600">{part.notes}</p>}
         </div>
-        {part.is_shared ? (
-          <span className="text-sm text-stone-500">{part.is_sample ? 'Sample' : 'Shared'}</span>
+        {!part.is_mine ? (
+          <span className="text-sm text-stone-500">
+            {part.is_sample ? 'Sample' : part.is_shared ? 'Shared library' : 'Shared by a user'}
+          </span>
         ) : (
           <div className="flex gap-3 text-sm">
+            {part.is_public && <span className="text-stone-500">You share this</span>}
             <Link to={`/library/${String(part.id)}`} className="text-amber-700 underline">
               Edit
             </Link>
@@ -67,7 +70,13 @@ function LibraryCard({ part }: { part: LibraryPart }) {
               className="text-red-700 underline disabled:opacity-50"
               disabled={remove.isPending}
               onClick={() => {
-                if (window.confirm(`Remove "${part.name}" from your library?`)) {
+                if (
+                  window.confirm(
+                    part.is_public
+                      ? `Delete "${part.name}"? Other users will stop getting matches from it.`
+                      : `Remove "${part.name}" from your library?`,
+                  )
+                ) {
                   remove.mutate(part.id);
                 }
               }}
@@ -77,7 +86,11 @@ function LibraryCard({ part }: { part: LibraryPart }) {
           </div>
         )}
       </div>
-      <FitmentList fitments={part.fitments} label={`Vehicles with ${part.name}`} />
+      <FitmentList
+        fitments={part.fitments}
+        label={`Vehicles with ${part.name}`}
+        votes={part.is_public ? { partId: part.id, canVote: !part.is_mine } : undefined}
+      />
       <FormError error={remove.error} />
     </li>
   );

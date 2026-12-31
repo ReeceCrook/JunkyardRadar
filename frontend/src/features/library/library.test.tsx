@@ -27,7 +27,10 @@ describe('library page', () => {
     const [fitment] = libraryPart().fitments;
     if (!fitment) throw new Error('no fitment');
     const sample = { ...fitment, confidence: 'sample' as const };
-    mockWanted([], [libraryPart({ is_shared: true, is_sample: true, fitments: [sample] })]);
+    mockWanted(
+      [],
+      [libraryPart({ is_shared: true, is_mine: false, is_sample: true, fitments: [sample] })],
+    );
     renderRoute('/library');
     expect(await screen.findByText('Sample data, not real')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
@@ -93,6 +96,42 @@ describe('library page', () => {
   });
 });
 
+describe('sharing', () => {
+  it('is off unless chosen', async () => {
+    const backend = mockWanted([], [libraryPart()]);
+    renderRoute('/library/50');
+    const share = await screen.findByLabelText('Share with other users');
+    expect(share).not.toBeChecked();
+    await screen.findByRole('option', { name: 'Chevelle (1964–1977)' });
+    await userEvent.click(share);
+    await userEvent.click(screen.getByRole('button', { name: 'Save to library' }));
+    await screen.findByRole('heading', { name: 'Part library' });
+    expect(backend.requests[0]?.body).toMatchObject({ is_public: true });
+  });
+
+  it('lets others vote on a fit and take the vote back, but not edit it', async () => {
+    const backend = mockWanted([], [libraryPart({ is_public: true, is_mine: false })]);
+    renderRoute('/library');
+    expect(await screen.findByText('Shared by a user')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
+    const fits = () => screen.getByRole('button', { name: /^It fits: Chevrolet Chevelle/ });
+    await userEvent.click(fits());
+    expect(await screen.findByText(/1 say it fits/)).toBeInTheDocument();
+    expect(fits()).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(fits());
+    expect(await screen.findByText(/0 say it fits/)).toBeInTheDocument();
+    expect(backend.requests.map((r) => r.body)).toEqual([{ fits: true }, { fits: null }]);
+  });
+
+  it('shows the owner the votes without letting them vote', async () => {
+    mockWanted([], [libraryPart({ is_public: true })]);
+    renderRoute('/library');
+    expect(await screen.findByText('You share this')).toBeInTheDocument();
+    expect(screen.getByText(/0 say it fits/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^It fits/ })).not.toBeInTheDocument();
+  });
+});
+
 describe('using a library part on the wanted list', () => {
   it('is enough by itself', async () => {
     const backend = mockWanted([], [libraryPart()]);
@@ -130,7 +169,7 @@ describe('using a library part on the wanted list', () => {
     const gone = libraryPart({ is_retired: true, is_shared: true, fitments: [] });
     mockWanted([savedPart({ interchange_part: gone })]);
     renderRoute('/wanted');
-    expect(await screen.findByText(/was withdrawn from the part library/)).toBeInTheDocument();
+    expect(await screen.findByText(/is no longer in the part library/)).toBeInTheDocument();
   });
 });
 
