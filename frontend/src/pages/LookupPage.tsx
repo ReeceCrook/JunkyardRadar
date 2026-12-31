@@ -145,6 +145,10 @@ function NumberMatchCard({ match }: { match: NumberMatch }) {
           </li>
         ))}
       </ul>
+      <p className="mt-1 text-sm text-stone-600">
+        These are the cars recorded so far. A year or model that isn&apos;t listed may just not have
+        been checked yet.
+      </p>
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer font-medium text-amber-700">
           Sources, and what to check on the car
