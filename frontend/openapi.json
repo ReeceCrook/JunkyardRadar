@@ -929,6 +929,11 @@
             "title": "Id",
             "type": "integer"
           },
+          "is_new": {
+            "description": "Not yet marked as seen by the user",
+            "title": "Is New",
+            "type": "boolean"
+          },
           "parts": {
             "items": {
               "$ref": "#/components/schemas/MatchedPart"
@@ -945,6 +950,7 @@
         },
         "required": [
           "id",
+          "is_new",
           "vehicle",
           "yard",
           "parts"
@@ -996,10 +1002,15 @@
           "total": {
             "title": "Total",
             "type": "integer"
+          },
+          "unseen": {
+            "title": "Unseen",
+            "type": "integer"
           }
         },
         "required": [
           "total",
+          "unseen",
           "by_yard"
         ],
         "title": "MatchSummary",
@@ -1397,6 +1408,24 @@
           "password"
         ],
         "title": "RegisterRequest",
+        "type": "object"
+      },
+      "SeenIn": {
+        "properties": {
+          "ids": {
+            "description": "Matches the user has on screen",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 100,
+            "title": "Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "SeenIn",
         "type": "object"
       },
       "TokenResponse": {
@@ -3122,6 +3151,46 @@
           }
         ],
         "summary": "List Matches",
+        "tags": [
+          "matches"
+        ]
+      }
+    },
+    "/api/v1/matches/seen": {
+      "post": {
+        "description": "These cars have been shown to the user, so they no longer count as new.",
+        "operationId": "mark_matches_seen",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Mark Matches Seen",
         "tags": [
           "matches"
         ]

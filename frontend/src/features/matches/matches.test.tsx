@@ -111,6 +111,15 @@ describe('matches page', () => {
     expect(await cars()).toHaveLength(1);
   });
 
+  it('counts new cars in the menu until they’ve been on screen', async () => {
+    mockMatches({ matches: [match(1, { isNew: true }), match(2)], yards: [yard(1)] });
+    renderRoute('/');
+    await userEvent.click(await screen.findByRole('link', { name: 'Matches 1 new' }));
+    expect(await cars()).toHaveLength(2);
+    expect(screen.getAllByText('New')).toHaveLength(1);
+    expect(await screen.findByRole('link', { name: 'Matches' })).toBeInTheDocument();
+  });
+
   it('says so when the feed fails', async () => {
     server.use(
       http.get('*/api/v1/matches', () =>

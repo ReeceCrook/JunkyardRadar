@@ -19,6 +19,11 @@ export function MatchCard({ match }: { match: Match }) {
     <li className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 className="text-lg font-semibold">{vehicleName(vehicle)}</h3>
+        {match.is_new && !vehicle.removed_at && (
+          <span className="mr-auto rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold">
+            New
+          </span>
+        )}
         {vehicle.removed_at ? (
           <span className="rounded bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-700">
             Left {formatDay(vehicle.removed_at)}

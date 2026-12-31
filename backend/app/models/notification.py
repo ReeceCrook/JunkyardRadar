@@ -39,6 +39,9 @@ class Notification(Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
 
+    # When the user first had this car on screen in their matches. NULL = new to them.
+    seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     # Claimed (and committed) just before sending, `emailed_at` set just after. Claimed but
     # never emailed means we can't tell whether it went out, so it isn't sent again.
     email_claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -55,6 +58,7 @@ class Notification(Base):
     __table_args__ = (
         UniqueConstraint("user_id", "yard_vehicle_id"),
         Index("ix_notifications_unsent", "user_id", postgresql_where="email_claimed_at IS NULL"),
+        Index("ix_notifications_unseen", "user_id", postgresql_where="seen_at IS NULL"),
     )
 
 

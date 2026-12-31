@@ -1,6 +1,6 @@
 from typing import Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.db.geo import meters_to_miles
 from app.models.interchange import PartFitment
@@ -64,6 +64,7 @@ class MatchOut(BaseModel):
     """A car that suits one or more of the user's active wanted parts."""
 
     id: int
+    is_new: bool = Field(description="Not yet marked as seen by the user")
     vehicle: YardVehicleOut
     yard: MatchYard
     parts: list[MatchedPart]
@@ -73,6 +74,7 @@ class MatchOut(BaseModel):
         n, yard = m.notification, m.notification.yard_vehicle.yard
         return cls(
             id=n.id,
+            is_new=n.seen_at is None,
             vehicle=YardVehicleOut.from_model(n.yard_vehicle),
             yard=MatchYard(
                 id=yard.id,
@@ -99,6 +101,10 @@ class MatchPage(BaseModel):
     offset: int
 
 
+class SeenIn(BaseModel):
+    ids: list[int] = Field(max_length=100, description="Matches the user has on screen")
+
+
 class YardMatches(BaseModel):
     yard_id: int
     count: int
@@ -108,11 +114,13 @@ class MatchSummary(BaseModel):
     """Cars in yards now that suit the user's active parts."""
 
     total: int
+    unseen: int
     by_yard: list[YardMatches]
 
     @classmethod
     def from_counts(cls, counts: list[YardMatchCount]) -> Self:
         return cls(
             total=sum(c.count for c in counts),
+            unseen=sum(c.unseen for c in counts),
             by_yard=[YardMatches(yard_id=c.yard_id, count=c.count) for c in counts],
         )

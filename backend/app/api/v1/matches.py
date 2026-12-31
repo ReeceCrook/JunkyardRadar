@@ -1,9 +1,9 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, status
 
 from app.api.deps import CurrentUser, DbSession
-from app.schemas.match import MatchOut, MatchPage, MatchSummary
+from app.schemas.match import MatchOut, MatchPage, MatchSummary, SeenIn
 from app.services import matches as match_service
 from app.services.matches import MatchFilters
 
@@ -33,3 +33,9 @@ def list_matches(
 @router.get("/summary")
 def get_match_summary(user: CurrentUser, db: DbSession) -> MatchSummary:
     return MatchSummary.from_counts(match_service.count_by_yard(db, user))
+
+
+@router.post("/seen", status_code=status.HTTP_204_NO_CONTENT)
+def mark_matches_seen(body: SeenIn, user: CurrentUser, db: DbSession) -> None:
+    """These cars have been shown to the user, so they no longer count as new."""
+    match_service.mark_seen(db, user, body.ids)

@@ -312,6 +312,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/matches/seen': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Mark Matches Seen
+     * @description These cars have been shown to the user, so they no longer count as new.
+     */
+    post: operations['mark_matches_seen'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/matches/summary': {
     parameters: {
       query?: never;
@@ -779,6 +799,11 @@ export interface components {
     MatchOut: {
       /** Id */
       id: number;
+      /**
+       * Is New
+       * @description Not yet marked as seen by the user
+       */
+      is_new: boolean;
       /** Parts */
       parts: components['schemas']['MatchedPart'][];
       vehicle: components['schemas']['YardVehicleOut'];
@@ -804,6 +829,8 @@ export interface components {
       by_yard: components['schemas']['YardMatches'][];
       /** Total */
       total: number;
+      /** Unseen */
+      unseen: number;
     };
     /** MatchYard */
     MatchYard: {
@@ -938,6 +965,14 @@ export interface components {
       email: string;
       /** Password */
       password: string;
+    };
+    /** SeenIn */
+    SeenIn: {
+      /**
+       * Ids
+       * @description Matches the user has on screen
+       */
+      ids: number[];
     };
     /** TokenResponse */
     TokenResponse: {
@@ -1829,6 +1864,37 @@ export interface operations {
         content: {
           'application/json': components['schemas']['MatchPage'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  mark_matches_seen: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SeenIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { useMatches } from '@/api/matches';
+import { useMarkSeen, useMatches } from '@/api/matches';
 import { useWantedParts } from '@/api/wanted';
 import { useYards } from '@/api/yards';
 import { FormError, SelectField } from '@/components/form';
@@ -32,6 +33,13 @@ export function MatchesPage() {
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
   });
+
+  const { mutate: markSeen } = useMarkSeen();
+  const shown = matches.data?.items;
+  useEffect(() => {
+    const unseen = shown?.filter((m) => m.is_new).map((m) => m.id) ?? [];
+    if (unseen.length > 0) markSeen(unseen);
+  }, [shown, markSeen]);
 
   const update = (key: string, value: string) => {
     setParams((prev) => {

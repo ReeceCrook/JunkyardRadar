@@ -1,8 +1,9 @@
 """Read side of matching: the cars in yards now (or once) that suit a user's active parts."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
-from sqlalchemy import ColumnElement, Date, Float, and_, cast, func, null, select
+from sqlalchemy import ColumnElement, Date, Float, and_, cast, func, null, select, update
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models.interchange import PartFitment
@@ -29,6 +30,7 @@ class MatchWithDistance:
 class YardMatchCount:
     yard_id: int
     count: int
+    unseen: int
 
 
 def _conditions(user: User, filters: MatchFilters) -> list[ColumnElement[bool]]:
@@ -96,7 +98,7 @@ def list_matches(
 def count_by_yard(db: Session, user: User) -> list[YardMatchCount]:
     """How many matching cars are in each yard right now. Yards without any are left out."""
     rows = db.execute(
-        select(Yard.id, func.count())
+        select(Yard.id, func.count(), func.count().filter(Notification.seen_at.is_(None)))
         .select_from(Notification)
         .join(Notification.yard_vehicle)
         .join(YardVehicle.yard)
@@ -104,4 +106,19 @@ def count_by_yard(db: Session, user: User) -> list[YardMatchCount]:
         .group_by(Yard.id)
         .order_by(Yard.id)
     ).all()
-    return [YardMatchCount(yard_id, n) for yard_id, n in rows]
+    return [YardMatchCount(yard_id, n, unseen) for yard_id, n, unseen in rows]
+
+
+def mark_seen(db: Session, user: User, ids: Sequence[int]) -> None:
+    """The user has these cars on screen. Ids that aren't theirs are ignored."""
+    db.execute(
+        update(Notification)
+        .where(
+            Notification.id.in_(ids),
+            Notification.user_id == user.id,
+            Notification.seen_at.is_(None),
+        )
+        .values(seen_at=func.now())
+        .execution_options(synchronize_session=False)
+    )
+    db.commit()

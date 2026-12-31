@@ -45,6 +45,11 @@ class Feed:
         body: dict[str, Any] = self.api.get(f"{URL}/summary", headers=self.headers).json()
         return body
 
+    def seen(self, *ids: int) -> int:
+        return self.api.post(
+            f"{URL}/seen", headers=self.headers, json={"ids": list(ids)}
+        ).status_code
+
 
 @pytest.fixture
 def feed(api: TestClient, auth_headers: dict[str, str]) -> Feed:
@@ -58,7 +63,7 @@ def test_requires_sign_in(api: TestClient) -> None:
 
 def test_a_new_user_has_no_matches(feed: Feed) -> None:
     assert feed.page() == {"items": [], "total": 0, "limit": 25, "offset": 0}
-    assert feed.summary() == {"total": 0, "by_yard": []}
+    assert feed.summary() == {"total": 0, "unseen": 0, "by_yard": []}
 
 
 def test_a_match_carries_the_car_yard_and_parts(world: World, owner: User, feed: Feed) -> None:
@@ -120,6 +125,7 @@ def test_filters(
     assert feed.stock(wanted_part_id=seventy.id, yard=other.slug) == ["ELSEWHERE"]
     assert feed.summary() == {
         "total": 3,
+        "unseen": 3,
         "by_yard": [
             {"yard_id": world.yard.id, "count": 2},
             {"yard_id": other.id, "count": 1},
@@ -173,3 +179,34 @@ def test_users_see_only_their_own_matches(
     other = Feed(api, {"Authorization": f"Bearer {create_access_token(stranger.id)}"})
     assert other.stock() == [] == other.stock(wanted_part_id=part.id)
     assert other.summary()["total"] == 0
+
+
+def test_a_car_is_new_until_seen_and_stays_seen(
+    db: Session, world: World, owner: User, feed: Feed
+) -> None:
+    part = world.want(owner, world.chevelle())
+    world.arrive(car("A"), car("B"))
+    match_pending(db)
+    first = feed.page()["items"][0]
+    assert first["is_new"] and feed.summary()["unseen"] == 2
+    assert feed.seen(first["id"]) == 204
+    assert {m["id"]: m["is_new"] for m in feed.page()["items"]}[first["id"]] is False
+    assert feed.summary()["unseen"] == 1
+    # Editing the part rebuilds its reasons, which doesn't make the same car news again.
+    world.edit(owner, part, criteria=[world.chevelle(1969, 1971)])
+    assert feed.summary()["unseen"] == 1
+    # A car that has left isn't news either.
+    world.arrive(car("A"))
+    world.arrive()
+    assert feed.summary()["unseen"] == 0
+
+
+def test_nobody_can_mark_someone_elses_matches(
+    db: Session, world: World, owner: User, api: TestClient, feed: Feed, make_user: UserFactory
+) -> None:
+    world.arrive(car("A"))
+    world.want(owner, world.chevelle())
+    stranger = Feed(api, {"Authorization": f"Bearer {create_access_token(make_user().id)}"})
+    assert stranger.seen(feed.page()["items"][0]["id"]) == 204
+    assert feed.summary()["unseen"] == 1
+    assert api.post(f"{URL}/seen", json={"ids": [1]}).status_code == 401
