@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -112,8 +113,15 @@ def test_vehicle_listing_pagination_filters_and_removed(
     ingest_yard(db, yard.id, now=NOW + timedelta(days=5))
     url = f"/api/v1/yards/{yard.slug}/vehicles"
 
-    page1 = api.get(url, headers=auth_headers, params={"limit": 20}).json()
-    page2 = api.get(url, headers=auth_headers, params={"limit": 20, "offset": 20}).json()
+    def page(**params: int | bool) -> dict[str, Any]:
+        resp = api.get(url, headers=auth_headers, params=params)
+        # Include the body in the failure message: this test once failed without saying why.
+        assert resp.status_code == 200, f"{resp.status_code}: {resp.text}"
+        body: dict[str, Any] = resp.json()
+        return body
+
+    page1 = page(limit=20)
+    page2 = page(limit=20, offset=20)
     assert len(page1["items"]) == len(page2["items"]) == 20
     assert {v["id"] for v in page1["items"]}.isdisjoint(v["id"] for v in page2["items"])
     assert all(v["removed_at"] is None for v in page1["items"])
@@ -121,10 +129,9 @@ def test_vehicle_listing_pagination_filters_and_removed(
     seen = [v["first_seen_at"] for v in page1["items"]]
     assert seen == sorted(seen, reverse=True)
 
-    with_removed = api.get(url, headers=auth_headers, params={"include_removed": True}).json()
-    assert with_removed["total"] > page1["total"]
+    assert page(include_removed=True)["total"] > page1["total"]
 
-    classics = api.get(url, headers=auth_headers, params={"year_max": 1979, "limit": 200}).json()
+    classics = page(year_max=1979, limit=200)
     assert classics["items"] and all(v["year"] <= 1979 for v in classics["items"])
 
     first = page1["items"][0]

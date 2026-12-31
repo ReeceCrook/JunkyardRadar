@@ -1,7 +1,7 @@
 import { type SubmitEvent, useState } from 'react';
 
 import { type User, useSetLocation } from '@/api/me';
-import { Field, FormError, SubmitButton } from '@/components/form';
+import { Field, FormError, SelectField, SubmitButton } from '@/components/form';
 
 const RADIUS_CHOICES = [25, 50, 100, 150, 250, 500] as const;
 
@@ -85,25 +85,23 @@ export function LocationForm({ user, submitLabel, onSaved }: Props) {
         </div>
       )}
 
-      <label className="block">
-        <span className="text-sm font-medium text-stone-700">Search radius</span>
-        <select
-          className="mt-1 block rounded-md border border-stone-300 px-3 py-2"
-          value={radius}
-          onChange={(e) => {
-            setRadius(Number(e.target.value));
-          }}
-        >
-          {/* Keep a custom saved value selectable even if it isn't a preset. */}
-          {[...new Set([...RADIUS_CHOICES, radius])]
-            .sort((a, b) => a - b)
-            .map((miles) => (
-              <option key={miles} value={miles}>
-                {miles} miles
-              </option>
-            ))}
-        </select>
-      </label>
+      <SelectField
+        label="Search radius"
+        className="w-40"
+        value={radius}
+        onChange={(e) => {
+          setRadius(Number(e.target.value));
+        }}
+      >
+        {/* Keep a custom saved value selectable even if it isn't a preset. */}
+        {[...new Set([...RADIUS_CHOICES, radius])]
+          .sort((a, b) => a - b)
+          .map((miles) => (
+            <option key={miles} value={miles}>
+              {miles} miles
+            </option>
+          ))}
+      </SelectField>
 
       <FormError error={geoError ?? mutation.error} />
       <SubmitButton busy={mutation.isPending}>{submitLabel}</SubmitButton>

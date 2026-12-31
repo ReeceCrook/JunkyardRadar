@@ -8,6 +8,8 @@ import { OnboardingPage } from './pages/OnboardingPage';
 import { Placeholder } from './pages/Placeholder';
 import { RegisterPage } from './pages/RegisterPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { WantedListPage } from './pages/WantedListPage';
+import { WantedPartPage } from './pages/WantedPartPage';
 
 // Exported as data (not JSX <Routes>) so tests can mount the exact same tree
 // with a memory router.
@@ -28,7 +30,9 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <Placeholder title="Dashboard" milestone="M6" /> },
           { path: 'onboarding', element: <OnboardingPage /> },
-          { path: 'wanted', element: <Placeholder title="Wanted list" milestone="M4" /> },
+          { path: 'wanted', element: <WantedListPage /> },
+          { path: 'wanted/new', element: <WantedPartPage /> },
+          { path: 'wanted/:id', element: <WantedPartPage /> },
           { path: 'map', element: <Placeholder title="Map" milestone="M6" /> },
           { path: 'matches', element: <Placeholder title="Matches" milestone="M5" /> },
           { path: 'settings', element: <SettingsPage /> },

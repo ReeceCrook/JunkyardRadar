@@ -12,6 +12,7 @@ from app.models.catalog import (
     Platform,
 )
 from app.models.user import RefreshToken, User
+from app.models.wanted import WantedPart, WantedPartCriterion
 from app.models.yard import IngestionRun, Yard, YardVehicle
 from app.models.zip_code import ZipCode
 
@@ -28,6 +29,8 @@ __all__ = [
     "Platform",
     "RefreshToken",
     "User",
+    "WantedPart",
+    "WantedPartCriterion",
     "Yard",
     "YardVehicle",
     "ZipCode",
