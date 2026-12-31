@@ -5,11 +5,10 @@ import { type LibraryPart, useDeleteLibraryPart, useLibrary } from '@/api/librar
 import { Field, FormError } from '@/components/form';
 import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
-import { searchLibrary } from '@/features/library/fitmentDraft';
+import { MANY_FITMENTS, searchLibrary, vehicleCount } from '@/features/library/fitmentDraft';
 import { FitmentList } from '@/features/library/FitmentList';
 
 const PAGE = 20;
-const MANY_FITMENTS = 6;
 
 export function LibraryPage() {
   const library = useLibrary();
@@ -81,15 +80,6 @@ function SearchableParts({ parts }: { parts: LibraryPart[] }) {
       )}
     </div>
   );
-}
-
-/** "Fits 9 models, 1972–1974" */
-function vehicleCount({ fitments }: LibraryPart): string {
-  const models = new Set(fitments.map((f) => f.model?.id)).size;
-  const from = Math.min(...fitments.map((f) => f.year_start));
-  const to = Math.max(...fitments.map((f) => f.year_end));
-  const years = from === to ? String(from) : `${String(from)}–${String(to)}`;
-  return `Fits ${String(models)} ${models === 1 ? 'model' : 'models'}, ${years}`;
 }
 
 function LibraryCard({ part }: { part: LibraryPart }) {

@@ -1100,6 +1100,12 @@ parts:
     part_number: "3683969"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes, late-1972 one-piece hub and disc."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-3"
@@ -1125,6 +1131,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. The book lists the housing only, and right and left differ."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The book lists the housing only, and right and left differ."
   - slug: mopar-3580854-5
     name: "Disc brake caliper housing, B-body"
     part_number: "3580854 / 3580855"
@@ -1135,6 +1147,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. The book lists the housing only, and right and left differ."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes with pin-type calipers. Some 1974 cars have the slider type. The book lists the housing only, and right and left differ."
   - slug: mopar-3744478-9
     name: "Disc brake caliper housing, C-body and Imperial"
     part_number: "3744478 / 3744479"
@@ -1146,7 +1164,7 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. The book lists the housing only, and right and left differ."
   - slug: mopar-3580778-9
-    name: "Disc brake adapter, A-body"
+    name: "Disc brake adapter, A-body and 1974 B-body"
     part_number: "3580778 / 3580779"
     fitments:
       - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
@@ -1155,6 +1173,18 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. Right and left differ."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes with slider-type calipers. Some 1974 cars have the pin type. Right and left differ."
   - slug: mopar-3580839
     name: "Disc brake adapter, B- and E-body"
     part_number: "3580839"
@@ -1165,10 +1195,28 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes with pin-type calipers. Some 1974 cars have the slider type."
   - slug: mopar-3461755
     name: "Disc brake adapter, C-body"
     part_number: "3461755"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. The 1972 book also lists adapter 2925209 for these cars, so compare."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1185,10 +1233,22 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "Front disc brakes. Right and left differ."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes. Right and left differ."
   - slug: mopar-3580830-1
     name: "Disc brake splash shield, C-body"
     part_number: "3580830 / 3580831"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Front disc brakes, with the late-1972 one-piece hub and disc. Right and left differ."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1215,20 +1275,44 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-5"
         source_url: https://mymopar.com/parts-manuals/
         check: "10 in. front drum brakes."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 in. front drum brakes."
   - slug: mopar-2880568-9
     name: "Rear brake backing plate, 9 in."
     part_number: "2880568 / 2880569"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-5"
         source_url: https://mymopar.com/parts-manuals/
         check: "9 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 in. rear brakes. Right and left differ."
   - slug: mopar-2880602-3
     name: "Rear brake backing plate, 10 x 2 1/2 in."
     part_number: "2880602 / 2880603"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1240,6 +1324,12 @@ parts:
     part_number: "2880626 / 2880627"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. rear brakes. Right and left differ."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-5"
@@ -1249,6 +1339,12 @@ parts:
     name: "Rear brake backing plate, 11 x 2 1/2 in."
     part_number: "2880646 / 2880647"
     fitments:
+      - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-4"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes. Right and left differ."
       - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1265,6 +1361,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) disc brakes."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) disc brakes."
   - slug: mopar-3580112
     name: "Brake master cylinder, A-body power disc"
     part_number: "3580112"
@@ -1273,6 +1375,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power disc brakes."
   - slug: mopar-3580184
@@ -1285,20 +1393,44 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) disc brakes."
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) disc brakes."
   - slug: mopar-3461176
     name: "Brake master cylinder, B-, C- and E-body power disc"
     part_number: "3461176"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner, Fury], Dodge: [Challenger, Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country, Imperial] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Disc brakes."
       - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner, Fury], Dodge: [Challenger, Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country, Imperial] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power disc brakes."
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes."
   - slug: mopar-3580027
     name: "Brake master cylinder, A-body 9 in. drum"
     part_number: "3580027"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 in. drum brakes."
       - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1313,6 +1445,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 in. drum brakes."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 5, text page 5-7"
         source_url: https://mymopar.com/parts-manuals/
         check: "10 in. drum brakes."
   - slug: mopar-3580083
@@ -1340,6 +1478,12 @@ parts:
     part_number: "3579267"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 5, text page 5-11"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power disc brakes, automatic transmission, and not a station wagon."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 5, text page 5-10"
@@ -1349,26 +1493,56 @@ parts:
     name: "Rear brake drum, 9 in."
     part_number: "3580549"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart, Demon] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 in. brakes."
       - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "9 in. brakes."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "9 in. brakes."
   - slug: mopar-3580553
     name: "Rear brake drum, 10 x 2 1/2 in."
     part_number: "3580553"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
       - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/2 in. rear brakes."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. rear brakes."
   - slug: mopar-3549843
     name: "Rear brake drum, 11 x 2 in."
     part_number: "3549843"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 in. rear brakes."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1379,6 +1553,12 @@ parts:
     name: "Rear brake drum, 11 x 2 1/2 in."
     part_number: "3549842"
     fitments:
+      - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "11 x 2 1/2 in. rear brakes."
       - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1405,10 +1585,22 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "10 x 2 1/2 in. front drum brakes."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "10 x 2 1/2 in. front drum brakes."
   - slug: mopar-3549059
     name: "Rear leaf spring, A-body 340 and E-body"
     part_number: "3549059"
     fitments:
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 17, text page 17-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Heavy-duty suspension."
       - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1453,8 +1645,14 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-2"
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-door with a six-cylinder engine."
+      - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Fastback (Duster or Dart Sport) with a six-cylinder engine and standard suspension."
   - slug: mopar-3744415
-    name: "Rear leaf spring, A-body two-door hardtop 318"
+    name: "Rear leaf spring, A-body two-door 318"
     part_number: "3744415"
     fitments:
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
@@ -1463,8 +1661,14 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-2"
         source_url: https://mymopar.com/parts-manuals/
         check: "Two-door hardtop (Scamp or Swinger) with a 318."
+      - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Fastback (Duster or Dart Sport) with a 318 and standard suspension."
   - slug: mopar-3744416
-    name: "Rear leaf spring, A-body four-door 318"
+    name: "Rear leaf spring, A-body four-door 318 and 1974 hardtop"
     part_number: "3744416"
     fitments:
       - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
@@ -1473,6 +1677,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-2"
         source_url: https://mymopar.com/parts-manuals/
         check: "Four-door with a 318."
+      - vehicles: { Plymouth: [Valiant], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-2"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Two-door hardtop (Scamp or Swinger) with a 318 and standard suspension. Not a Brougham or Special Edition."
   - slug: mopar-3744421
     name: "Rear leaf spring, A-body fastback 318"
     part_number: "3744421"
@@ -1493,14 +1703,38 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-6"
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
   - slug: mopar-2835862
-    name: "Front sway bar, E-body"
+    name: "Front sway bar, E-body and 1972 B-body"
     part_number: "2835862"
     fitments:
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
       - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
   - slug: mopar-3402891
@@ -1513,6 +1747,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-6"
         source_url: https://mymopar.com/parts-manuals/
         check: "Not with a 400 or 440 engine, and not a station wagon. The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not with a 400 or 440 engine, and not a station wagon. The car must have a sway bar; not all do."
   - slug: mopar-3722411
     name: "Front sway bar, B-body 400, 440 and wagons"
     part_number: "3722411"
@@ -1523,10 +1763,22 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-6"
         source_url: https://mymopar.com/parts-manuals/
         check: "400 or 440 engine, or any station wagon. The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-8"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 or 440 engine, or any station wagon, and not a police car. The car must have a sway bar; not all do."
   - slug: mopar-2462603
     name: "Front sway bar, C-body"
     part_number: "2462603"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Not a station wagon. The car must have a sway bar; not all do."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1538,15 +1790,33 @@ parts:
     part_number: "3402049"
     fitments:
       - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 17, text page 17-7"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "The car must have a sway bar; not all do."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 17, text page 17-8"
         source_url: https://mymopar.com/parts-manuals/
         check: "The car must have a sway bar; not all do."
   - slug: mopar-3643980
     name: "Rear sway bar, B-body without rear isolators"
     part_number: "3643980"
     fitments:
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 17, text page 17-6"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Cars built after about January 1972, and not with a 9 3/4 in. axle. The car must have a sway bar; not all do."
       - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1573,10 +1843,22 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 19, text page 19-2 (manual steering)"
         source_url: https://mymopar.com/parts-manuals/
         check: "Manual (not power) steering."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 19, text page 19-2 (manual steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
   - slug: mopar-2267550
     name: "Manual steering gear, C-body"
     part_number: "2267550"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 19, text page 19-1 (manual steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Manual (not power) steering."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1593,6 +1875,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 19, text page 19-2 (power steering)"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power steering."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 19, text page 19-2 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
   - slug: mopar-3643029
     name: "Power steering gear, C-body, early 1973"
     part_number: "3643029"
@@ -1604,7 +1892,7 @@ parts:
         source_url: https://mymopar.com/parts-manuals/
         check: "Power steering, on cars built up to about January 4, 1973."
   - slug: mopar-3643030
-    name: "Power steering gear, C-body, late 1973, and Imperial"
+    name: "Power steering gear, C-body and Imperial, late 1973 on"
     part_number: "3643030"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
@@ -1619,6 +1907,12 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 19, text page 19-2 (power steering)"
         source_url: https://mymopar.com/parts-manuals/
         check: "Power steering."
+      - vehicles: { Plymouth: [Fury], Dodge: [Monaco], Chrysler: [Newport, New Yorker, Town & Country, Imperial] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 19, text page 19-2 (power steering)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Power steering."
   - slug: mopar-3681817
     name: "Three-speed manual transmission A-230, A-body"
     part_number: "3681817"
@@ -1627,6 +1921,12 @@ parts:
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 21, text page 21-2 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "198, 225 or 318 engine, column shift. Check it is an A-230."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 21, text page 21-2 (manual transmission)"
         source_url: https://mymopar.com/parts-manuals/
         check: "198, 225 or 318 engine, column shift. Check it is an A-230."
   - slug: mopar-3637983
@@ -1639,18 +1939,36 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 21, text page 21-2 (manual transmission)"
         source_url: https://mymopar.com/parts-manuals/
         check: "198 or 225 six. Check it is an A-250."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 21, text page 21-2 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "198 or 225 six. Check it is an A-250."
   - slug: mopar-3410759
-    name: "Four-speed manual transmission A-833, A-body 340"
+    name: "Four-speed manual transmission A-833, A-body 340 and 360"
     part_number: "3410759"
     fitments:
+      - vehicles: { Plymouth: [Duster], Dodge: [Demon] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "340 engine with a four-speed."
       - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 21, text page 21-2 (manual transmission)"
         source_url: https://mymopar.com/parts-manuals/
         check: "340 engine with a four-speed."
+      - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 21, text page 21-2 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "360 engine with a four-speed."
   - slug: mopar-3681818
-    name: "Three-speed floor-shift transmission A-230, A-body 340"
+    name: "Three-speed floor-shift transmission A-230, A-body 340 and 360"
     part_number: "3681818"
     fitments:
       - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
@@ -1659,20 +1977,56 @@ parts:
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 21, text page 21-2 (manual transmission)"
         source_url: https://mymopar.com/parts-manuals/
         check: "340 engine with a three-speed floor shift."
+      - vehicles: { Plymouth: [Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 21, text page 21-2 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "360 engine with a three-speed floor shift."
   - slug: mopar-3681834
-    name: "Three-speed manual transmission A-230, B- and E-body"
+    name: "Three-speed manual transmission A-230, B-, C- and E-body"
     part_number: "3681834"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 or 318 engine with a three-speed, on cars built after about November 30, 1971."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine with a three-speed column shift, on cars built after about November 30, 1971."
       - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 21, text page 21-2 (manual transmission)"
         source_url: https://mymopar.com/parts-manuals/
         check: "225 or 318 engine with a three-speed."
+      - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 21, text page 21-2 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine with a three-speed."
+      - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 21, text page 21-2 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 or 318 engine with a three-speed."
   - slug: mopar-3410763
     name: "Four-speed manual transmission A-833, B- and E-body small block"
     part_number: "3410763"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Road Runner], Dodge: [Challenger, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "340 engine with a four-speed."
       - vehicles: { Plymouth: [Barracuda], Dodge: [Challenger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1689,6 +2043,12 @@ parts:
     name: "Four-speed manual transmission A-833, B-body 400"
     part_number: "3515857"
     fitments:
+      - vehicles: { Plymouth: [Road Runner], Dodge: [Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (manual transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 four-barrel engine with a four-speed."
       - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1699,6 +2059,18 @@ parts:
     name: "Automatic transmission A-904, slant six"
     part_number: "3681061"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart, Demon] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "198 or 225 one-barrel six. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
+      - vehicles: { Plymouth: [Satellite], Dodge: [Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 one-barrel six. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1715,6 +2087,12 @@ parts:
     name: "Automatic transmission A-904, 318"
     part_number: "3681063"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Fury], Dodge: [Dart, Demon, Challenger, Coronet, Charger, Polara] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine. The 318 also came with a bigger A-727. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner, Fury], Dodge: [Dart, Challenger, Coronet, Charger, Polara] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1725,6 +2103,12 @@ parts:
     name: "Automatic transmission A-727, 340"
     part_number: "3681052"
     fitments:
+      - vehicles: { Plymouth: [Duster, Barracuda, Road Runner], Dodge: [Demon, Challenger, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "340 engine. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Duster, Barracuda, Road Runner], Dodge: [Dart, Challenger, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1735,6 +2119,24 @@ parts:
     name: "Automatic transmission A-727, 318 and 360"
     part_number: "3681053"
     fitments:
+      - vehicles: { Plymouth: [Satellite], Dodge: [Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 engine with the A-727, not the A-904. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "318 or 360 engine with the A-727, not the A-904. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
+      - vehicles: { Chrysler: [Newport] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "360 engine. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Satellite, Road Runner], Dodge: [Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1751,6 +2153,12 @@ parts:
     name: "Automatic transmission A-727, 400 two-barrel"
     part_number: "3681054"
     fitments:
+      - vehicles: { Plymouth: [Satellite, Fury], Dodge: [Coronet, Charger, Polara], Chrysler: [Newport] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 two-barrel engine. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Satellite, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1761,6 +2169,12 @@ parts:
     name: "Automatic transmission A-727, 400 four-barrel"
     part_number: "3681055"
     fitments:
+      - vehicles: { Plymouth: [Road Runner, Fury], Dodge: [Charger, Polara] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "400 four-barrel engine. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1771,6 +2185,12 @@ parts:
     name: "Automatic transmission A-727, 440 high-performance"
     part_number: "3681057"
     fitments:
+      - vehicles: { Plymouth: [Road Runner, Fury], Dodge: [Charger, Polara] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "High-performance 440 with one four-barrel. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1781,6 +2201,12 @@ parts:
     name: "Automatic transmission A-727, standard 440"
     part_number: "3681056"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara], Chrysler: [Newport, New Yorker, Town & Country, Imperial] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "Standard 440 four-barrel engine. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country, Imperial] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1791,6 +2217,12 @@ parts:
     name: "Automatic transmission A-727, 225 six"
     part_number: "3681051"
     fitments:
+      - vehicles: { Plymouth: [Satellite, Fury], Dodge: [Coronet, Polara] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 21, text page 21-1 (automatic transmission)"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "225 six with the A-727, not the A-904; mostly heavy-duty use. Late 1972 type. Earlier 1972 cars have a different number. The transmission number is on the oil pan rail."
       - vehicles: { Dodge: [Dart, Coronet, Polara], Plymouth: [Satellite, Fury] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1801,20 +2233,44 @@ parts:
     name: "Steel wheel, 14 x 4 1/2 in. painted"
     part_number: "3621951"
     fitments:
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart, Demon] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 4 1/2 in. painted. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 4 1/2 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Valiant, Duster], Dodge: [Dart] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 4 1/2 in. painted. Check the size stamped on the wheel."
   - slug: mopar-3621953
     name: "Steel wheel, 14 x 5 1/2 in. painted"
     part_number: "3621953"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. painted. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 1/2 in. painted. Check the size stamped on the wheel."
   - slug: mopar-3621952
@@ -1822,25 +2278,55 @@ parts:
     part_number: "3621952"
     fitments:
       - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda, Satellite, Road Runner], Dodge: [Dart, Challenger, Coronet, Charger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 in. painted. Check the size stamped on the wheel."
   - slug: mopar-3580058
     name: "Steel wheel, 14 x 5 1/2 in. styled, class 1"
     part_number: "3580058"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. styled, class 1. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Valiant, Duster, Barracuda], Dodge: [Dart, Challenger] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "14 x 5 1/2 in. styled, class 1. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Valiant, Duster, Barracuda], Dodge: [Dart, Challenger] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "14 x 5 1/2 in. styled, class 1. Check the size stamped on the wheel."
   - slug: mopar-3580071
     name: "Steel wheel, 15 x 7 in. styled, class 1"
     part_number: "3580071"
     fitments:
+      - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 7 in. styled, class 1. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Barracuda, Satellite, Road Runner], Dodge: [Challenger, Coronet, Charger] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1852,6 +2338,12 @@ parts:
     part_number: "3580063"
     fitments:
       - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in. painted, heavy duty. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
@@ -1861,16 +2353,34 @@ parts:
     name: "Steel wheel, 15 x 6 1/2 in. painted"
     part_number: "3621956"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 1/2 in. painted. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "15 x 6 1/2 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Satellite, Road Runner, Fury], Dodge: [Coronet, Charger, Monaco], Chrysler: [Newport, New Yorker, Town & Country, Imperial] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 1/2 in. painted. Check the size stamped on the wheel."
   - slug: mopar-3621955
     name: "Steel wheel, 15 x 6 in. painted"
     part_number: "3621955"
     fitments:
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 6 in. painted. Check the size stamped on the wheel."
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
@@ -1882,8 +2392,20 @@ parts:
     part_number: "3621957"
     fitments:
       - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1972, 1972]
+        source_kind: factory_book
+        source: "1972 Chrysler Corp. Passenger Car Parts Catalog (Nov 1972), group 22, text page 22-1"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 5 1/2 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Fury], Dodge: [Polara, Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
         years: [1973, 1973]
         source_kind: factory_book
         source: "1973 Chrysler Corp. Passenger Car Parts Catalog (Dec 1973), group 22, text page 22-3"
+        source_url: https://mymopar.com/parts-manuals/
+        check: "15 x 5 1/2 in. painted. Check the size stamped on the wheel."
+      - vehicles: { Plymouth: [Fury], Dodge: [Monaco], Chrysler: [Newport, New Yorker, Town & Country] }
+        years: [1974, 1974]
+        source_kind: factory_book
+        source: "1974 Chrysler Corp. Passenger Car Parts Catalog (Nov 1974), group 22, text page 22-3"
         source_url: https://mymopar.com/parts-manuals/
         check: "15 x 5 1/2 in. painted. Check the size stamped on the wheel."

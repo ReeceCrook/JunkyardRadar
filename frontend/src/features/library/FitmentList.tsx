@@ -23,7 +23,6 @@ function byReason(fitments: Fitment[]): Fitment[][] {
 export function FitmentList({ fitments, label, votes }: Props) {
   if (votes === undefined) {
     // One book page often covers a dozen models: say why once.
-
     return (
       <ul className="space-y-3 text-sm" aria-label={label}>
         {byReason(fitments).map((group) => (

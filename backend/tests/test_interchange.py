@@ -473,3 +473,12 @@ def test_wanted_parts_linked_to_a_withdrawn_part_say_so(
     assert wanted["interchange_part"]["is_retired"] is True
     assert wanted["interchange_part"]["fitments"] == []
     assert db.scalar(select(func.count(WantedPart.id))) == 1
+
+
+def test_the_whole_library_is_sent_compressed(
+    db: Session, api: TestClient, auth_headers: dict[str, str]
+) -> None:
+    load_library(db)
+    response = api.get(API, headers=auth_headers)
+    assert response.headers["content-encoding"] == "gzip"
+    assert len(response.json()) == len(read_library().parts)

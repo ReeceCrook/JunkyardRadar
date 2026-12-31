@@ -11,6 +11,7 @@ import {
 import { FormError } from '@/components/form';
 import { PageHeading } from '@/components/PageHeading';
 import { Spinner } from '@/components/Spinner';
+import { MANY_FITMENTS, vehicleCount } from '@/features/library/fitmentDraft';
 import { FitmentList } from '@/features/library/FitmentList';
 
 const MAX_COVERS_SHOWN = 6;
@@ -133,7 +134,10 @@ function LibraryLine({ linked }: { linked: LibraryPart }) {
         <span className="font-medium">Same part in other vehicles: {linked.name}</span>
         <span className="text-stone-500">
           {' '}
-          · {linked.fitments.map((f) => f.summary).join('; ')}
+          ·{' '}
+          {linked.fitments.length > MANY_FITMENTS
+            ? vehicleCount(linked)
+            : linked.fitments.map((f) => f.summary).join('; ')}
         </span>
       </summary>
       <div className="mt-2 border-l-2 border-stone-200 pl-3">

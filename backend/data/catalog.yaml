@@ -570,6 +570,9 @@ makes:
         generations:
           - { years: [1971, 1972], platform: MOPAR-A }
       # The 4x4 (W) and 2WD (D) trucks are separate models here because their axles differ.
+      # Checked 2026-12-31. 1957-71: vintagepowerwagons.com. D100 to 1980 and 1984-89, Ramcharger,
+      # Trail Duster: Wikipedia. W100 to 1978: dot.report. W100 1986-89: Haynes. The last years of
+      # the first W100 run are the least certain; no part fitment depends on them.
       - name: D100
         aliases: [D-100]
         generations:
@@ -580,8 +583,8 @@ makes:
         aliases: [W-100]
         generations:
           - { years: [1957, 1971] }
-          - { years: [1972, 1980] }
-          - { years: [1987, 1989] }
+          - { years: [1972, 1978] }
+          - { years: [1986, 1989] }
       - name: Ramcharger
         aliases: [RAM CHARGER]
         generations:

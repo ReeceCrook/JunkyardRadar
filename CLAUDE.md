@@ -111,7 +111,8 @@ To rebuild the committed CSV from a newer Census Gazetteer: `scripts/build_zip_d
 - **Sharing:** other users can link a public part and vote on each fitment (`fitment_votes`), but
   never edit it. A stranger's claim shows as "low" until `VOTES_NEEDED` (2) others confirm it,
   whatever source they typed, and their link isn't shown. `DISPUTES_TO_STOP` (2) or more
-  disputes, if they aren't outnumbered, stop it matching for anyone. Owners' names are never shown.
+  disputes, if they outnumber the confirmations, stop it matching for anyone but the owner.
+  Owners' names are never shown.
 - There's no reporting, moderation or fake-account protection yet. Add it before a public launch.
 - Sample data lives in `data/interchange_sample.yaml`: names start with "SAMPLE ", `is_sample` is
   set, only `make seed` loads it, and never when `ENV=prod`.

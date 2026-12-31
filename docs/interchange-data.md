@@ -48,14 +48,16 @@ was first compared by eye on four pages (about 150 rows):
 - One book covers one year. A part gains other years only when their books list the same number.
 
 **The first batch** (2026-12-31) covers axles, brakes, suspension, steering, transmissions and steel
-wheels on 17 models. All 136 parts were read from the 1973 book. The axle and front suspension
-pages of the 1972 and 1974 books were read too, which gave 51 parts more than one year. The
-other groups haven't been checked in those books, so those parts claim 1973 only.
+wheels on 17 models. All 136 parts were read from the 1973 book. The same groups in the 1972
+and 1974 books were then read by eye for those numbers, which gave 116 parts more than one year.
+A part that shows only 1973 had no match on those pages, or one that wasn't clear.
 
 - Each entry was read from the page image, then compared with the machine's separate reading of
   the 1973 page. Where the machine disagreed or missed a row, the page was looked at again.
 - A car line covers several models. If the page's condition rules one out (a four-door spring on
   a Duster, a 340 gearbox on a Satellite), it's left out, using the book's own model chart.
+- The 1972 model chart has no engines. A 1972 engine or gearbox entry names a model only when the
+  chart or the rear spring page shows it came with that engine, so some models are missing.
 - Left out as unclear: 1974 strut 3402863 (overwritten by hand), 1974 carrier 3723072 (listed for
   cars whose housing isn't), and some 1972 carriers marked "P2, D2".
 

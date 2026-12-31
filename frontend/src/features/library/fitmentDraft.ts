@@ -108,3 +108,15 @@ export function partsFitting(library: LibraryPart[], drafts: CriterionDraft[]): 
     ),
   );
 }
+
+/** With more than this, show the count and let the user open the list. */
+export const MANY_FITMENTS = 6;
+
+/** "Fits 9 models, 1972–1974" */
+export function vehicleCount({ fitments }: LibraryPart): string {
+  const models = new Set(fitments.map((f) => f.model?.id)).size;
+  const from = Math.min(...fitments.map((f) => f.year_start));
+  const to = Math.max(...fitments.map((f) => f.year_end));
+  const years = from === to ? String(from) : `${String(from)}–${String(to)}`;
+  return `Fits ${String(models)} ${models === 1 ? 'model' : 'models'}, ${years}`;
+}

@@ -192,6 +192,15 @@ describe('using a library part on the wanted list', () => {
     expect(screen.getByRole('list', { name: 'Also matches' })).toBeInTheDocument();
   });
 
+  it('sums up a long list of vehicles', async () => {
+    const [fit] = libraryPart().fitments;
+    if (!fit) throw new Error('no fitment');
+    const fitments = Array.from({ length: 7 }, (_, i) => ({ ...fit, id: 600 + i }));
+    mockWanted([savedPart({ interchange_part: libraryPart({ fitments }) })]);
+    renderRoute('/wanted');
+    expect(await screen.findByText(/Fits 1 model, 1970–1972/)).toBeInTheDocument();
+  });
+
   it('warns when the linked part has been withdrawn', async () => {
     const gone = libraryPart({ is_retired: true, is_shared: true, fitments: [] });
     mockWanted([savedPart({ interchange_part: gone })]);
