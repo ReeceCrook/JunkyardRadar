@@ -78,7 +78,7 @@ export function WantedPartForm({ initial, submitLabel, busy, serverError, onSubm
         />
       </label>
 
-      <LibraryPicker value={libraryId} drafts={criteria} onChange={setLibraryId} />
+      <LibraryPicker name={name} value={libraryId} drafts={criteria} onChange={setLibraryId} />
 
       <div className="space-y-3">
         <h2 className="text-sm font-semibold text-stone-800">

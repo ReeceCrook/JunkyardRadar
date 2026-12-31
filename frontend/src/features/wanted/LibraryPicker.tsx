@@ -2,12 +2,16 @@ import { Link } from 'react-router';
 
 import { useLibrary } from '@/api/library';
 import { FormError, SelectField } from '@/components/form';
-import { partsFitting } from '@/features/library/fitmentDraft';
+import { closestFirst, partsFitting } from '@/features/library/fitmentDraft';
 import { FitmentList } from '@/features/library/FitmentList';
 
 import type { CriterionDraft } from './criterionDraft';
 
+const MAX_SUGGESTED = 6;
+
 interface Props {
+  /** What the user calls the part, to put likely suggestions first. */
+  name: string;
   value: number | null;
   /** The vehicles picked so far, to suggest library parts that fit them. */
   drafts: CriterionDraft[];
@@ -15,11 +19,15 @@ interface Props {
 }
 
 /** Link the wanted part to a library part, to match every vehicle that carries it. */
-export function LibraryPicker({ value, drafts, onChange }: Props) {
+export function LibraryPicker({ name, value, drafts, onChange }: Props) {
   const library = useLibrary();
   const parts = library.data ?? [];
   const chosen = parts.find((p) => p.id === value);
-  const suggested = partsFitting(parts, drafts).filter((p) => p.id !== value);
+  const fitting = closestFirst(
+    partsFitting(parts, drafts).filter((p) => p.id !== value),
+    name,
+  );
+  const suggested = fitting.slice(0, MAX_SUGGESTED);
 
   return (
     <div className="space-y-3 rounded-lg border border-stone-200 bg-white p-4">
@@ -60,6 +68,11 @@ export function LibraryPicker({ value, drafts, onChange }: Props) {
               </li>
             ))}
           </ul>
+          {fitting.length > suggested.length && (
+            <p className="mt-1 text-stone-600">
+              {fitting.length - suggested.length} more in the list above.
+            </p>
+          )}
         </div>
       )}
       {chosen ? (

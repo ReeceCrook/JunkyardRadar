@@ -74,6 +74,23 @@ export function toFitmentIn(d: FitmentDraft, n: number): FitmentIn | string {
   };
 }
 
+/** Library parts that contain every word of the search, in their name, number or vehicles. */
+export function searchLibrary(library: LibraryPart[], search: string): LibraryPart[] {
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  return library.filter((p) => {
+    const vehicles = p.fitments.map((f) => f.summary);
+    const text = [p.name, p.part_number, ...vehicles].join(' ').toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+}
+
+/** The parts that share the most words with a name first, keeping the order otherwise. */
+export function closestFirst(parts: LibraryPart[], name: string): LibraryPart[] {
+  const words = name.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [];
+  const score = (p: LibraryPart) => words.filter((w) => p.name.toLowerCase().includes(w)).length;
+  return parts.toSorted((a, b) => score(b) - score(a));
+}
+
 /** Library parts with a fitment for a vehicle the user has picked in the wanted-part form. */
 export function partsFitting(library: LibraryPart[], drafts: CriterionDraft[]): LibraryPart[] {
   return library.filter((part) =>

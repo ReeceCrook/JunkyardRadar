@@ -23,6 +23,33 @@ describe('library page', () => {
     expect(list).toHaveTextContent('Check on the car: Lug count');
   });
 
+  it('finds parts by name and vehicle, a page at a time', async () => {
+    const many = Array.from({ length: 25 }, (_, i) =>
+      libraryPart({ id: 100 + i, name: `Shaft ${String(i)}` }),
+    );
+    mockWanted([], [libraryPart({ name: 'Steering knuckle' }), ...many]);
+    renderRoute('/library');
+    expect(await screen.findByText('26 parts')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(20);
+    await userEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(26);
+    await userEvent.type(screen.getByLabelText(/^Search/), 'chevelle knuckle');
+    expect(screen.getByText('1 part')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Steering knuckle' })).toBeInTheDocument();
+  });
+
+  it('gives the reason once for vehicles that share it', async () => {
+    const [f] = libraryPart().fitments;
+    if (!f) throw new Error('no fitment');
+    const other = { ...f, id: 501, summary: 'Chevrolet Malibu, 1972' };
+    mockWanted([], [libraryPart({ fitments: [f, other] })]);
+    renderRoute('/library');
+    expect(
+      await screen.findByText('Chevrolet Chevelle, 1970–1972; Chevrolet Malibu, 1972'),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Factory parts book')).toHaveLength(1);
+  });
+
   it('labels samples and offers no way to edit shared parts', async () => {
     const [fitment] = libraryPart().fitments;
     if (!fitment) throw new Error('no fitment');
