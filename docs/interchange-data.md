@@ -20,16 +20,46 @@ covering 1973 turned up.
 
 ## Needs money or an agreement
 
-- **Hollander Interchange** is the standard the yards use. It's copyrighted and licensed, and
-  [Car-Part.com's notice](https://car-part.com/copy) forbids copying or recreating a substantial
-  part of it. An [FTC order](https://www.ftc.gov/sites/default/files/documents/cases/1997/10/autoinfo_0.htm)
-  that once forced some licensing ended in 2017. No public price was found.
+- **Hollander Interchange** is the standard the yards use. See [below](#hollander-in-detail).
 - **Old printed Hollander manuals** aren't a way round that. US works from 1964–77 are
   [protected for 95 years](https://www.copyright.gov/circs/circ15a.pdf). Editions from before 1964
   may have lapsed if they weren't renewed, which needs a renewal search for each edition, and they
   can't cover a 1973 truck.
 - **Auto Care Association VCdb/ACES** lists vehicles and the format for fitment data. Its page
   doesn't mention interchange. From [$2,500 a year for members, $4,410 for others](https://www.autocare.org/subscriptions/).
+
+### Hollander in detail
+
+Checked 2026-12-31. No one at Hollander has been contacted.
+
+- **Coverage:** Hollander says it tracks [mechanical and body parts "from the 1920s until
+  today"](https://hollandersolutions.com/?p=74). One software vendor describes the database as
+  [mostly cars and light trucks since 1965](https://wikido.isoftdata.com/index.php/Hollander_Interchange).
+  Not confirmed: that the licensed database includes the 1973 W100, or its axles.
+- **Do they license it?** Yes, to other companies. The FTC said in 2013 that Hollander
+  [maintains the database and licenses it to third parties](https://www.ftc.gov/news-events/news/press-releases/2013/07/ftc-order-restores-competition-market-software-used-automotive-recycling).
+  The known cases are yard software. No example of a license for a small consumer app was found.
+- **No right to one:** the 1997 FTC order that required some licensing ended in 2017. A
+  [2013 order](https://ftc.gov/sites/default/files/documents/cases/131024solerado.pdf) covered one
+  named company and ended in October 2023.
+- **Price of a data license:** not published. Quotes depend on the products and business size.
+- **Terms:** the only public contract found is [Hollander Australia's](https://hollanderau.com/terms/),
+  so US terms may differ. It allows internal business use only. It bars third-party access without
+  written consent and any derivative works, renews yearly, lets Hollander end it on 30 days'
+  notice, and requires all copies returned or destroyed. Terms like those would rule out this app
+  without a negotiated exception.
+- **Books they sell:** [Hollander's eBay store](https://www.ebay.com/usr/hollandersales) listed Classic
+  Search Volume IV (1965–1979) at $166 and an eBook at $820 (years not given) on 2026-12-21. Buying
+  a book gives someone a reference to read. It isn't permission to load its contents into the app.
+- **Contact:** sales@hollanderparts.com, 800-825-0092 ([their site](https://www.hollandersolutions.com)).
+
+Questions to ask them:
+
+1. Do you license Interchange data to a small consumer app, not a yard or yard software?
+2. Does it cover 1965–1979 light trucks, such as a 1973 Dodge W100 rear axle?
+3. May the app's users see which vehicles match, or only the results of a match?
+4. What are the setup, yearly and per-user costs, and the minimum term?
+5. How is it delivered and updated, and what must be deleted if the license ends?
 
 ## Not usable
 
