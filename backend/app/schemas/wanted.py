@@ -4,9 +4,11 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.wanted import WantedPart, WantedPartCriterion
-from app.schemas.catalog import CoveredModelOut
+from app.schemas.catalog import CoveredModelOut, Ref
+from app.schemas.interchange import InterchangePartOut
 from app.services import wanted as wanted_service
 from app.services.catalog import CatalogIndex
+from app.services.vehicles import describe
 from app.services.wanted import MAX_CRITERIA_PER_PART, CriterionInput
 
 
@@ -44,7 +46,14 @@ class _PartFields(BaseModel):
 
 
 class WantedPartCreate(_PartFields):
-    criteria: list[CriterionIn] = Field(min_length=1, max_length=MAX_CRITERIA_PER_PART)
+    interchange_part_id: int | None = Field(
+        default=None, description="Also match every vehicle this library part fits"
+    )
+    criteria: list[CriterionIn] = Field(
+        default_factory=list,
+        max_length=MAX_CRITERIA_PER_PART,
+        description="May be empty only with an interchange part",
+    )
 
 
 class WantedPartUpdate(BaseModel):
@@ -55,14 +64,8 @@ class WantedPartUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
     notes: str | None = Field(default=None, max_length=2000)
     is_active: bool | None = None
-    criteria: list[CriterionIn] | None = Field(
-        default=None, min_length=1, max_length=MAX_CRITERIA_PER_PART
-    )
-
-
-class Ref(BaseModel):
-    id: int
-    name: str
+    interchange_part_id: int | None = None
+    criteria: list[CriterionIn] | None = Field(default=None, max_length=MAX_CRITERIA_PER_PART)
 
 
 class PlatformRef(Ref):
@@ -99,7 +102,7 @@ class CriterionOut(BaseModel):
             year_end=c.year_end,
             body_style=Ref(id=bs.id, name=bs.name) if bs else None,
             engine=Ref(id=en.id, name=en.name) if en else None,
-            summary=wanted_service.describe(idx, c),
+            summary=describe(idx, c),
             covers=[
                 CoveredModelOut.model_validate(cm, from_attributes=True)
                 for cm in wanted_service.coverage(idx, c)
@@ -115,6 +118,7 @@ class WantedPartOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     criteria: list[CriterionOut]
+    interchange_part: InterchangePartOut | None
 
     @classmethod
     def build(cls, idx: CatalogIndex, part: WantedPart) -> Self:
@@ -126,4 +130,7 @@ class WantedPartOut(BaseModel):
             created_at=part.created_at,
             updated_at=part.updated_at,
             criteria=[CriterionOut.build(idx, c) for c in part.criteria],
+            interchange_part=InterchangePartOut.build(idx, part.interchange_part)
+            if part.interchange_part
+            else None,
         )

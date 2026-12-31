@@ -1,0 +1,124 @@
+from typing import Annotated, Self
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter, field_validator
+
+from app.models.interchange import InterchangePart, PartFitment
+from app.schemas.catalog import Ref
+from app.services import interchange
+from app.services.catalog import CatalogIndex
+from app.services.interchange import MAX_FITMENTS, Confidence, FitmentInput, SourceKind
+from app.services.vehicles import VehicleSpec, describe
+
+_URL: TypeAdapter[HttpUrl] = TypeAdapter(HttpUrl)
+Year = Annotated[int, Field(ge=1900, le=2100)]
+
+
+class FitmentIn(BaseModel):
+    """A model and years that carry the part. The source is required."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    make_id: int
+    model_id: int
+    year_start: Year
+    year_end: Year
+    body_style_id: int | None = None
+    source_kind: SourceKind = Field(
+        description="factory_book: the maker's parts book lists the same part number. "
+        "first_hand: someone swapped or compared it. secondhand: an article, forum or hearsay."
+    )
+    source: str = Field(min_length=3, max_length=300, description="Book and page, or who and when")
+    source_url: str | None = Field(default=None, max_length=500)
+    check_note: str | None = Field(
+        default=None, max_length=300, description="What year, make and model can't settle"
+    )
+
+    @field_validator("source_url")
+    @classmethod
+    def _web_link(cls, v: str | None) -> str | None:
+        """It's shown as a link, so only http(s) will do."""
+        if not v:
+            return None
+        _URL.validate_python(v)
+        return v
+
+    @field_validator("check_note")
+    @classmethod
+    def _blank_is_none(cls, v: str | None) -> str | None:
+        return v or None
+
+    def to_input(self) -> FitmentInput:
+        return FitmentInput(**self.model_dump())
+
+
+class InterchangePartIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    name: str = Field(min_length=1, max_length=120)
+    part_number: str | None = Field(default=None, max_length=60)
+    notes: str | None = Field(default=None, max_length=2000)
+    fitments: list[FitmentIn] = Field(min_length=1, max_length=MAX_FITMENTS)
+
+
+class FitmentOut(BaseModel):
+    id: int
+    make: Ref | None = Field(description="Null if the catalog no longer has it")
+    model: Ref | None
+    year_start: int
+    year_end: int
+    body_style: Ref | None
+    summary: str = Field(description='E.g. "Dodge W100, 1973–1974"')
+    source_kind: SourceKind
+    confidence: Confidence
+    source: str
+    source_url: str | None
+    check_note: str | None
+
+    @classmethod
+    def build(cls, idx: CatalogIndex, part: InterchangePart, f: PartFitment) -> Self:
+        make, model = idx.makes.get(f.make_id), idx.models.get(f.model_id)
+        body = idx.body_styles.get(f.body_style_id) if f.body_style_id else None
+        return cls(
+            id=f.id,
+            make=Ref(id=make.id, name=make.name) if make else None,
+            model=Ref(id=model.id, name=model.name) if model else None,
+            year_start=f.year_start,
+            year_end=f.year_end,
+            body_style=Ref(id=body.id, name=body.name) if body else None,
+            summary=describe(
+                idx,
+                VehicleSpec(
+                    f.year_start, f.year_end,
+                    make_id=f.make_id, model_id=f.model_id, body_style_id=f.body_style_id,
+                ),
+            ),
+            source_kind=f.source_kind,
+            confidence=interchange.confidence(part, f),
+            source=f.source,
+            source_url=f.source_url,
+            check_note=f.check_note,
+        )  # fmt: skip
+
+
+class InterchangePartOut(BaseModel):
+    id: int
+    name: str
+    part_number: str | None
+    notes: str | None
+    is_sample: bool = Field(description="Made up to show the feature: never act on it")
+    is_shared: bool = Field(description="From the shared library, so not editable")
+    is_retired: bool = Field(description="Withdrawn from the shared library: matches nothing")
+    fitments: list[FitmentOut]
+
+    @classmethod
+    def build(cls, idx: CatalogIndex, part: InterchangePart) -> Self:
+        return cls(
+            id=part.id,
+            name=part.name,
+            part_number=part.part_number,
+            notes=part.notes,
+            is_sample=part.is_sample,
+            is_shared=part.owner_id is None,
+            is_retired=part.retired_at is not None,
+            fitments=[FitmentOut.build(idx, part, f) for f in part.fitments],
+        )

@@ -3,9 +3,32 @@ from typing import Self
 from pydantic import BaseModel
 
 from app.db.geo import meters_to_miles
+from app.models.interchange import PartFitment
 from app.models.notification import NotificationMatch
 from app.schemas.yard import YardVehicleOut
+from app.services import interchange
 from app.services.matches import MatchWithDistance, YardMatchCount
+
+
+class MatchFit(BaseModel):
+    """The interchange fitment that says this car carries the part."""
+
+    part_name: str
+    confidence: interchange.Confidence
+    source: str
+    source_url: str | None
+    #: What year, make and model can't settle, e.g. the gear ratio.
+    check_note: str | None
+
+    @classmethod
+    def from_model(cls, f: PartFitment) -> Self:
+        return cls(
+            part_name=f.interchange_part.name,
+            confidence=interchange.confidence(f.interchange_part, f),
+            source=f.source,
+            source_url=f.source_url,
+            check_note=f.check_note,
+        )
 
 
 class MatchedPart(BaseModel):
@@ -13,10 +36,19 @@ class MatchedPart(BaseModel):
     name: str
     #: The part asks for a body style or engine that the yard's listing doesn't mention.
     unconfirmed: bool
+    #: The user named this vehicle themselves. If not, `fit` says why it's here.
+    listed: bool
+    fit: MatchFit | None
 
     @classmethod
     def from_model(cls, m: NotificationMatch) -> Self:
-        return cls(id=m.wanted_part.id, name=m.wanted_part.name, unconfirmed=m.unconfirmed)
+        return cls(
+            id=m.wanted_part.id,
+            name=m.wanted_part.name,
+            unconfirmed=m.unconfirmed,
+            listed=m.listed,
+            fit=MatchFit.from_model(m.fitment) if m.fitment else None,
+        )
 
 
 class MatchYard(BaseModel):

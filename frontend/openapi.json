@@ -281,6 +281,207 @@
         "title": "ErrorResponse",
         "type": "object"
       },
+      "FitmentIn": {
+        "description": "A model and years that carry the part. The source is required.",
+        "properties": {
+          "body_style_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body Style Id"
+          },
+          "check_note": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What year, make and model can't settle",
+            "title": "Check Note"
+          },
+          "make_id": {
+            "title": "Make Id",
+            "type": "integer"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "integer"
+          },
+          "source": {
+            "description": "Book and page, or who and when",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Source",
+            "type": "string"
+          },
+          "source_kind": {
+            "description": "factory_book: the maker's parts book lists the same part number. first_hand: someone swapped or compared it. secondhand: an article, forum or hearsay.",
+            "enum": [
+              "factory_book",
+              "first_hand",
+              "secondhand"
+            ],
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "year_end": {
+            "maximum": 2100.0,
+            "minimum": 1900.0,
+            "title": "Year End",
+            "type": "integer"
+          },
+          "year_start": {
+            "maximum": 2100.0,
+            "minimum": 1900.0,
+            "title": "Year Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "make_id",
+          "model_id",
+          "year_start",
+          "year_end",
+          "source_kind",
+          "source"
+        ],
+        "title": "FitmentIn",
+        "type": "object"
+      },
+      "FitmentOut": {
+        "properties": {
+          "body_style": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "check_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Note"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "sample"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "make": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null if the catalog no longer has it"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "source_kind": {
+            "enum": [
+              "factory_book",
+              "first_hand",
+              "secondhand"
+            ],
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "summary": {
+            "description": "E.g. \"Dodge W100, 1973\u20131974\"",
+            "title": "Summary",
+            "type": "string"
+          },
+          "year_end": {
+            "title": "Year End",
+            "type": "integer"
+          },
+          "year_start": {
+            "title": "Year Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "make",
+          "model",
+          "year_start",
+          "year_end",
+          "body_style",
+          "summary",
+          "source_kind",
+          "confidence",
+          "source",
+          "source_url",
+          "check_note"
+        ],
+        "title": "FitmentOut",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -387,6 +588,123 @@
         "title": "IngestionResultOut",
         "type": "object"
       },
+      "InterchangePartIn": {
+        "properties": {
+          "fitments": {
+            "items": {
+              "$ref": "#/components/schemas/FitmentIn"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Fitments",
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "part_number": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Number"
+          }
+        },
+        "required": [
+          "name",
+          "fitments"
+        ],
+        "title": "InterchangePartIn",
+        "type": "object"
+      },
+      "InterchangePartOut": {
+        "properties": {
+          "fitments": {
+            "items": {
+              "$ref": "#/components/schemas/FitmentOut"
+            },
+            "title": "Fitments",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_retired": {
+            "description": "Withdrawn from the shared library: matches nothing",
+            "title": "Is Retired",
+            "type": "boolean"
+          },
+          "is_sample": {
+            "description": "Made up to show the feature: never act on it",
+            "title": "Is Sample",
+            "type": "boolean"
+          },
+          "is_shared": {
+            "description": "From the shared library, so not editable",
+            "title": "Is Shared",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "part_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "part_number",
+          "notes",
+          "is_sample",
+          "is_shared",
+          "is_retired",
+          "fitments"
+        ],
+        "title": "InterchangePartOut",
+        "type": "object"
+      },
       "LocationUpdate": {
         "description": "Set home location by ZIP *or* by coordinates (e.g. from the browser's geolocation).",
         "properties": {
@@ -477,6 +795,60 @@
           "name"
         ],
         "title": "MakeOut",
+        "type": "object"
+      },
+      "MatchFit": {
+        "description": "The interchange fitment that says this car carries the part.",
+        "properties": {
+          "check_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Note"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "sample"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "part_name": {
+            "title": "Part Name",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          }
+        },
+        "required": [
+          "part_name",
+          "confidence",
+          "source",
+          "source_url",
+          "check_note"
+        ],
+        "title": "MatchFit",
         "type": "object"
       },
       "MatchOut": {
@@ -609,9 +981,23 @@
       },
       "MatchedPart": {
         "properties": {
+          "fit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MatchFit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "id": {
             "title": "Id",
             "type": "integer"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "boolean"
           },
           "name": {
             "title": "Name",
@@ -625,7 +1011,9 @@
         "required": [
           "id",
           "name",
-          "unconfirmed"
+          "unconfirmed",
+          "listed",
+          "fit"
         ],
         "title": "MatchedPart",
         "type": "object"
@@ -1074,13 +1462,25 @@
       "WantedPartCreate": {
         "properties": {
           "criteria": {
+            "description": "May be empty only with an interchange part",
             "items": {
               "$ref": "#/components/schemas/CriterionIn"
             },
             "maxItems": 10,
-            "minItems": 1,
             "title": "Criteria",
             "type": "array"
+          },
+          "interchange_part_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Also match every vehicle this library part fits",
+            "title": "Interchange Part Id"
           },
           "is_active": {
             "default": true,
@@ -1107,8 +1507,7 @@
           }
         },
         "required": [
-          "name",
-          "criteria"
+          "name"
         ],
         "title": "WantedPartCreate",
         "type": "object"
@@ -1130,6 +1529,16 @@
           "id": {
             "title": "Id",
             "type": "integer"
+          },
+          "interchange_part": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InterchangePartOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "is_active": {
             "title": "Is Active",
@@ -1163,7 +1572,8 @@
           "is_active",
           "created_at",
           "updated_at",
-          "criteria"
+          "criteria",
+          "interchange_part"
         ],
         "title": "WantedPartOut",
         "type": "object"
@@ -1178,7 +1588,6 @@
                   "$ref": "#/components/schemas/CriterionIn"
                 },
                 "maxItems": 10,
-                "minItems": 1,
                 "type": "array"
               },
               {
@@ -1186,6 +1595,17 @@
               }
             ],
             "title": "Criteria"
+          },
+          "interchange_part_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interchange Part Id"
           },
           "is_active": {
             "anyOf": [
@@ -2072,6 +2492,238 @@
         "summary": "Readiness",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/interchange-parts": {
+      "get": {
+        "operationId": "list_interchange_parts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InterchangePartOut"
+                  },
+                  "title": "Response List Interchange Parts",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Interchange Parts",
+        "tags": [
+          "interchange"
+        ]
+      },
+      "post": {
+        "operationId": "create_interchange_part",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterchangePartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterchangePartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Interchange Part",
+        "tags": [
+          "interchange"
+        ]
+      }
+    },
+    "/api/v1/interchange-parts/{part_id}": {
+      "delete": {
+        "operationId": "delete_interchange_part",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "title": "Part Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "The shared library can't be edited here"
+          },
+          "404": {
+            "description": "No such part (or not yours)"
+          },
+          "409": {
+            "description": "Still linked from the wanted list"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Interchange Part",
+        "tags": [
+          "interchange"
+        ]
+      },
+      "get": {
+        "operationId": "get_interchange_part",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "title": "Part Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterchangePartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No such part (or not yours)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Interchange Part",
+        "tags": [
+          "interchange"
+        ]
+      },
+      "put": {
+        "operationId": "replace_interchange_part",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "title": "Part Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterchangePartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterchangePartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "The shared library can't be edited here"
+          },
+          "404": {
+            "description": "No such part (or not yours)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Replace Interchange Part",
+        "tags": [
+          "interchange"
         ]
       }
     },

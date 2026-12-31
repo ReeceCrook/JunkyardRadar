@@ -556,6 +556,23 @@ makes:
       - name: Demon
         generations:
           - { years: [1971, 1972], platform: MOPAR-A }
+      # The 4x4 (W) and 2WD (D) trucks are separate models here because their axles differ.
+      - name: D100
+        aliases: [D-100]
+        generations:
+          - { years: [1957, 1971] }
+          - { years: [1972, 1980] }
+          - { years: [1984, 1989] }
+      - name: W100
+        aliases: [W-100]
+        generations:
+          - { years: [1957, 1971] }
+          - { years: [1972, 1980] }
+          - { years: [1987, 1989] }
+      - name: Ramcharger
+        aliases: [RAM CHARGER]
+        generations:
+          - { years: [1974, 1993] }
       - name: D150
         aliases: [D-150, RAM 150, W150]
         scoped_aliases:
@@ -618,6 +635,10 @@ makes:
       - name: Duster
         generations:
           - { years: [1970, 1976], platform: MOPAR-A }
+      - name: Trail Duster
+        aliases: [TRAILDUSTER]
+        generations:
+          - { years: [1974, 1981] }
       - name: Valiant
         generations:
           - { years: [1960, 1976], platform: MOPAR-A }

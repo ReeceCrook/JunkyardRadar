@@ -1,0 +1,30 @@
+# The shared part library: which vehicles carry the same part. Loaded on every backend start.
+#
+# IT IS EMPTY ON PURPOSE. A wrong entry sends someone to a yard for a part that doesn't fit,
+# so nothing goes in from memory, from a guess, or because two trucks look alike.
+# docs/interchange-data.md covers which sources may be used and why.
+#
+# The rules, briefly:
+# - Every fitment names its source precisely enough to check: the book, its years and the page.
+# - source_kind sets how sure the app says it is:
+#     factory_book  the maker's own parts book lists the SAME part number for each vehicle
+#     first_hand    someone swapped the part, or compared the two side by side
+#     secondhand    an article, a forum post, word of mouth
+# - Not from Hollander or another commercial interchange, a yard's website, a parts retailer
+#   or an employer's catalog.
+# - `check` says what year, make and model can't settle (ratio, lug pattern, 2WD or 4WD).
+#   Listings don't mention these, so the user is told to look.
+# - Vehicles are looked up in catalog.yaml, and must have been built in the years given.
+#
+# Example (the numbers and the page are placeholders):
+#   - slug: example-axle-shaft
+#     name: Rear axle shaft
+#     part_number: "0000000"
+#     fitments:
+#       - make: Dodge
+#         model: W100
+#         years: [1973, 1974]
+#         source_kind: factory_book
+#         source: "Dodge truck parts catalog, 19XX-XX, group 3, page X"
+#         check: 5-lug or 8-lug, and which side of the axle
+parts: []

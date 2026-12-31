@@ -1,0 +1,25 @@
+# MADE UP. Shows how the part library works; none of this is a claim about real cars.
+# `make seed` loads it, never in production, and the app labels it as sample data everywhere.
+# Every name must start with "SAMPLE " and every source must say it's invented.
+parts:
+  - slug: sample-bracket
+    name: SAMPLE bracket (invented)
+    notes: Invented to show how a library part widens a search. Don't use it to buy anything.
+    fitments:
+      - make: Chevrolet
+        model: Monte Carlo
+        years: [1978, 1988]
+        source_kind: factory_book
+        source: Invented for the demo. No such book page exists.
+      - make: Oldsmobile
+        model: Cutlass Supreme
+        years: [1978, 1988]
+        source_kind: first_hand
+        source: Invented for the demo. Nobody tested this.
+        check: "Invented example: count the bolt holes"
+      - make: Buick
+        model: Regal
+        years: [1978, 1987]
+        source_kind: secondhand
+        source: Invented for the demo. No such report exists.
+        check: "Invented example: only on cars with air conditioning"

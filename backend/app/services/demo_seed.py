@@ -11,11 +11,13 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db.geo import make_point
 from app.models.catalog import BodyStyle, Make, Model, Platform
+from app.models.interchange import InterchangePart
 from app.models.user import User
 from app.models.yard import Yard, YardVehicle
 from app.services import users, wanted
 from app.services.auth import register_user
 from app.services.catalog import CatalogIndex
+from app.services.interchange_loader import load_samples
 from app.services.wanted import CriterionInput
 from app.sources.fake.adapter import FakeYardAdapter
 
@@ -105,7 +107,9 @@ class DemoPart(BaseModel):
     name: str
     notes: str | None = None
     is_active: bool = True
-    vehicles: list[DemoVehicle]
+    vehicles: list[DemoVehicle] = Field(default_factory=list)
+    #: Slug of a part in interchange_sample.yaml.
+    sample_part: str | None = None
 
 
 class DemoUser(BaseModel):
@@ -138,6 +142,12 @@ def seed_demo_user(db: Session, spec: DemoUser | None = None) -> User | None:
     # Resolve everything first, so a bad name doesn't leave a half-made account behind.
     criteria = [[v.to_criterion(db) for v in part.vehicles] for part in spec.wanted_parts]
     users.lookup_zip(db, spec.zip)
+    load_samples(db)
+    sample_ids = {
+        slug: db.scalars(select(InterchangePart.id).where(InterchangePart.slug == slug)).one()
+        for slug in {p.sample_part for p in spec.wanted_parts}
+        if slug is not None
+    }
 
     user = register_user(
         db, email=spec.email, password=spec.password, display_name=spec.display_name
@@ -149,5 +159,6 @@ def seed_demo_user(db: Session, spec: DemoUser | None = None) -> User | None:
         wanted.create_part(
             db, user, idx,
             name=part.name, notes=part.notes, is_active=part.is_active, criteria=vehicles,
+            interchange_part_id=sample_ids.get(part.sample_part) if part.sample_part else None,
         )  # fmt: skip
     return user

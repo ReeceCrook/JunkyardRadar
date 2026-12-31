@@ -75,8 +75,8 @@ def test_a_match_carries_the_car_yard_and_parts(world: World, owner: User, feed:
     assert (vehicle["color"], vehicle["row"], vehicle["stall"]) == ("RED", "12", "4")
     assert yard["name"] == "Tumbleweed Auto" and 14 < yard["distance_miles"] < 16
     assert match["parts"] == [
-        {"id": sure.id, "name": "Part", "unconfirmed": False},
-        {"id": unsure.id, "name": "Part", "unconfirmed": True},
+        {"id": sure.id, "name": "Part", "unconfirmed": False, "listed": True, "fit": None},
+        {"id": unsure.id, "name": "Part", "unconfirmed": True, "listed": True, "fit": None},
     ]
 
 
