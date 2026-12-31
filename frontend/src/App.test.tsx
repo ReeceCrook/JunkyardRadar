@@ -3,12 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 
 import { mockBackend } from './test/mockBackend';
+import { mockMatches } from './test/mockMatches';
+import { mockWanted } from './test/mockWanted';
 import { renderRoute } from './test/render';
 import { server } from './test/server';
 
 describe('app shell (signed in)', () => {
   beforeEach(() => {
     mockBackend({ loggedIn: true });
+    mockWanted();
+    mockMatches();
   });
 
   it('renders the dashboard and reports the API as online', async () => {

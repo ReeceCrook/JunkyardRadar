@@ -1,0 +1,49 @@
+import { Link } from 'react-router';
+
+import type { Match } from '@/api/matches';
+
+import { arrivalDay, formatDay, formatMiles, spotInYard, vehicleName } from './format';
+
+export function MatchCard({ match }: { match: Match }) {
+  const { vehicle, yard, parts } = match;
+  const details = [
+    vehicle.color?.toLowerCase(),
+    vehicle.body_style,
+    spotInYard(vehicle),
+    `Stock number ${vehicle.external_id}`,
+  ].filter(Boolean);
+  const place = [`${yard.city}, ${yard.state}`, formatMiles(yard.distance_miles)].filter(Boolean);
+
+  return (
+    <li className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="text-lg font-semibold">{vehicleName(vehicle)}</h3>
+        {vehicle.removed_at ? (
+          <span className="rounded bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-700">
+            Left {formatDay(vehicle.removed_at)}
+          </span>
+        ) : (
+          <span className="text-sm text-stone-500">Arrived {arrivalDay(vehicle)}</span>
+        )}
+      </div>
+      <p className="text-sm">
+        <Link
+          to={`/matches?yard=${encodeURIComponent(yard.slug)}`}
+          className="font-medium text-amber-700 hover:underline"
+        >
+          {yard.name}
+        </Link>
+        <span className="text-stone-600"> · {place.join(' · ')}</span>
+      </p>
+      <p className="mt-1 text-sm text-stone-600">{details.join(' · ')}</p>
+      <ul className="mt-3 flex flex-wrap gap-2 text-sm" aria-label="Wanted parts">
+        {parts.map((part) => (
+          <li key={part.id} className="rounded bg-amber-100 px-2 py-0.5 text-amber-900">
+            {part.name}
+            {part.unconfirmed && <span> (check body style or engine)</span>}
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}

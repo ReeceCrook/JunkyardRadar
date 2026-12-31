@@ -2,7 +2,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from './client';
 import { toApiError } from './errors';
+import { matchesKey } from './matches';
 import type { components } from './schema';
+import { yardsKey } from './yards';
 
 export type User = components['schemas']['UserResponse'];
 export type LocationUpdate = components['schemas']['LocationUpdate'];
@@ -32,6 +34,9 @@ export function useSetLocation() {
     },
     onSuccess: (user) => {
       queryClient.setQueryData(meQueryKey, user);
+      // Different yards may be in range now.
+      void queryClient.invalidateQueries({ queryKey: yardsKey });
+      void queryClient.invalidateQueries({ queryKey: matchesKey });
     },
   });
 }

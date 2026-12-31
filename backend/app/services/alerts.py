@@ -2,7 +2,7 @@
 
 Everything waiting for a user goes in one email, so a broad new wanted part that matches
 forty cars sends one message rather than forty. Every car is described in full, however many
-there are: this email is the only time the user is told about them.
+there are.
 
 Email can't take part in a database transaction, so a crash around the moment of sending
 leaves a choice between maybe sending twice and maybe not sending. Users must never be
@@ -139,6 +139,7 @@ def _compose(db: Session, user_id: int, ids: Sequence[int]) -> EmailMessage:
         "",
         "Cars can go quickly, so call the yard before you drive out.",
         "",
+        f"See all your matches: {settings.frontend_url}/matches",
         f"Your wanted list: {settings.frontend_url}/wanted",
         f"Turn these emails off: {settings.frontend_url}/settings",
     ]

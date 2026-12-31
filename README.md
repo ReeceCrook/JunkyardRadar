@@ -7,7 +7,7 @@ Save a wanted list ("12-bolt rear end from a 1968–1972 GM A-body"), set your h
 location and radius, and Junkyard Radar watches yard inventory and notifies you, in the
 app and by email, when a match arrives.
 
-> Status: early development (milestone 5 of 7). Inventory is simulated by a fake yard
+> Status: early development (milestone 6 of 7). Inventory is simulated by a fake yard
 > adapter; no real yard sites are scraped.
 
 ## Quick start

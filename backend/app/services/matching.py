@@ -142,14 +142,16 @@ def _match_part_batch(db: Session, user_id: int | None = None) -> MatchingResult
     ).all()
     if not ids:
         return None
-    # An edited part may no longer match cars it used to. Drop those reasons while they're
-    # still unsent; once emailed, they're a record of what we told the user.
+    # An edited part (or one whose owner moved) may no longer match cars it used to, so
+    # rebuild its reasons. The notification rows stay, which is what prevents a second email.
+    # Cars that have left can't be matched again, so theirs are kept as history.
     db.execute(
         delete(NotificationMatch)
         .where(
             NotificationMatch.wanted_part_id.in_(ids),
             NotificationMatch.notification_id == Notification.id,
-            Notification.email_claimed_at.is_(None),
+            Notification.yard_vehicle_id == YardVehicle.id,
+            YardVehicle.removed_at.is_(None),
         )
         .execution_options(synchronize_session=False)
     )

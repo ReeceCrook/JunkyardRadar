@@ -215,6 +215,43 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/matches': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Matches
+     * @description Cars that suit the user's active wanted parts, newest arrivals first.
+     */
+    get: operations['list_matches'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/matches/summary': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Match Summary */
+    get: operations['get_match_summary'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/me': {
     parameters: {
       query?: never;
@@ -497,6 +534,63 @@ export interface components {
       /** Name */
       name: string;
     };
+    /**
+     * MatchOut
+     * @description A car that suits one or more of the user's active wanted parts.
+     */
+    MatchOut: {
+      /** Id */
+      id: number;
+      /** Parts */
+      parts: components['schemas']['MatchedPart'][];
+      vehicle: components['schemas']['YardVehicleOut'];
+      yard: components['schemas']['MatchYard'];
+    };
+    /** MatchPage */
+    MatchPage: {
+      /** Items */
+      items: components['schemas']['MatchOut'][];
+      /** Limit */
+      limit: number;
+      /** Offset */
+      offset: number;
+      /** Total */
+      total: number;
+    };
+    /**
+     * MatchSummary
+     * @description Cars in yards now that suit the user's active parts.
+     */
+    MatchSummary: {
+      /** By Yard */
+      by_yard: components['schemas']['YardMatches'][];
+      /** Total */
+      total: number;
+    };
+    /** MatchYard */
+    MatchYard: {
+      /** City */
+      city: string;
+      /** Distance Miles */
+      distance_miles: number | null;
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Slug */
+      slug: string;
+      /** State */
+      state: string;
+    };
+    /** MatchedPart */
+    MatchedPart: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Unconfirmed */
+      unconfirmed: boolean;
+    };
     /** ModelOut */
     ModelOut: {
       /** Id */
@@ -719,6 +813,13 @@ export interface components {
       slug: string;
       /** State */
       state: string;
+    };
+    /** YardMatches */
+    YardMatches: {
+      /** Count */
+      count: number;
+      /** Yard Id */
+      yard_id: number;
     };
     /** YardSummary */
     YardSummary: {
@@ -1132,6 +1233,63 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ReadinessResponse'];
+        };
+      };
+    };
+  };
+  list_matches: {
+    parameters: {
+      query?: {
+        wanted_part_id?: number | null;
+        /** @description Yard slug */
+        yard?: string | null;
+        /** @description Also list cars that have left the yard */
+        include_departed?: boolean;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MatchPage'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_match_summary: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MatchSummary'];
         };
       };
     };
